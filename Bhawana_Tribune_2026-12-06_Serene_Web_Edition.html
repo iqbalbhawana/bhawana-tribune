@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhawana Tribune — Serene Web-Magazine Edition (SUNDAY, DECEMBER 06, 2026)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400;1,600;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #060a12;
+    color: #e2e8f0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+    padding: 24px 16px 64px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  /* Top Masthead */
+  .masthead {
+    background: linear-gradient(180deg, #0b1326 0%, #080e1e 100%);
+    border: 1px solid rgba(217, 119, 6, 0.35);
+    border-radius: 28px;
+    padding: 32px 40px;
+    margin-bottom: 28px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .masthead-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 20px;
+  }
+
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .seal-svg {
+    width: 64px;
+    height: 64px;
+    filter: drop-shadow(0 4px 12px rgba(217, 119, 6, 0.4));
+  }
+
+  .brand-title {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #f8fafc;
+    line-height: 1;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  }
+
+  .brand-tagline {
+    font-size: 13px;
+    font-weight: 600;
+    color: #f59e0b;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  .edition-badge {
+    background: rgba(217, 119, 6, 0.12);
+    border: 1px solid rgba(217, 119, 6, 0.4);
+    color: #fbbf24;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 18px;
+    border-radius: 9999px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-family: monospace;
+  }
+
+  .lang-switcher {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(15, 26, 54, 0.85);
+    border: 1px solid rgba(217, 119, 6, 0.4);
+    padding: 4px;
+    border-radius: 9999px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  }
+
+  .lang-btn {
+    padding: 6px 16px;
+    border-radius: 9999px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .lang-btn.active {
+    background: #f59e0b;
+    color: #050a14;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
+  }
+
+  .lang-btn.inactive {
+    color: #94a3b8;
+  }
+
+  .lang-btn.inactive:hover {
+    color: #fbbf24;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  /* Navigation Pills */
+  .desk-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .desk-pill {
+    background: #0d172e;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #94a3b8;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .desk-pill:hover {
+    border-color: rgba(245, 158, 11, 0.5);
+    color: #f8fafc;
+  }
+
+  .desk-pill.active {
+    background: #f59e0b;
+    border-color: #f59e0b;
+    color: #050a14;
+    font-weight: 800;
+    box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
+  }
+
+  /* Active Desk Hero Showcase */
+  .desk-card {
+    background: linear-gradient(180deg, #091024 0%, #060b18 100%);
+    border: 1px solid rgba(217, 119, 6, 0.28);
+    border-radius: 32px;
+    padding: 48px 56px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .desk-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, rgba(217, 119, 6, 0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .meta-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .tag-pill {
+    background: #f59e0b;
+    color: #050a14;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 6px 14px;
+    border-radius: 9999px;
+  }
+
+  .category-pill {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #fbbf24;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 9999px;
+  }
+
+  .date-text {
+    color: #94a3b8;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .hero-headline {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #ffffff;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+  }
+
+  .hero-deck {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-style: italic;
+    color: #cbd5e1;
+    line-height: 1.6;
+    border-left: 3.5px solid #f59e0b;
+    padding-left: 20px;
+    margin-bottom: 32px;
+  }
+
+  .hero-body {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    color: #e2e8f0;
+    font-size: 17.5px;
+    line-height: 1.85;
+    margin-bottom: 36px;
+  }
+
+  /* Quote Callout Box */
+  .quote-box {
+    background: rgba(3, 7, 18, 0.85);
+    border: 1px solid rgba(217, 119, 6, 0.35);
+    border-radius: 20px;
+    padding: 28px 32px;
+    margin: 32px 0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+
+  .quote-text {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: 21px;
+    color: #fde68a;
+    line-height: 1.5;
+  }
+
+  .quote-author {
+    font-size: 13.5px;
+    color: #94a3b8;
+    margin-top: 10px;
+    font-style: normal;
+    display: block;
+    letter-spacing: 0.5px;
+  }
+
+  /* Page 1 Standalone Founder's Editorial Special Box (Distinct Playfair Display + Lora Typography & Royal Burgundy-Gold Accent) */
+  .editorial-special {
+    background: linear-gradient(180deg, rgba(28, 18, 28, 0.94) 0%, rgba(15, 23, 42, 0.95) 100%);
+    border: 2px solid #d97706;
+    border-top: 6px solid #9f1239;
+    border-radius: 20px;
+    padding: 36px 40px;
+    margin: 36px 0;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+  }
+
+  .editorial-special-title {
+    font-family: 'Playfair Display', 'Cinzel', Georgia, serif;
+    font-size: 26px;
+    color: #fcd34d;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    margin-bottom: 10px;
+  }
+
+  .editorial-special-deck {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 20px;
+    font-style: italic;
+    color: #fde68a;
+    border-left: 3px solid #d97706;
+    padding-left: 14px;
+    margin-bottom: 22px;
+    line-height: 1.5;
+  }
+
+  .editorial-special-body p {
+    font-family: 'Lora', Georgia, serif;
+    margin-bottom: 15px;
+    font-size: 16.8px;
+    line-height: 1.85;
+    color: #f8fafc;
+  }
+
+  /* Secondary Items Grid */
+  .secondary-section {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 36px;
+    margin-top: 40px;
+  }
+
+  .secondary-heading {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #f59e0b;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .secondary-heading::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(217, 119, 6, 0.3);
+  }
+
+  .secondary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  .secondary-card {
+    background: rgba(13, 23, 46, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 20px;
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.2s ease;
+  }
+
+  .secondary-card:hover {
+    border-color: rgba(245, 158, 11, 0.4);
+    transform: translateY(-2px);
+  }
+
+  .card-head {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.35;
+    margin-bottom: 12px;
+  }
+
+  .card-body {
+    font-size: 14.5px;
+    color: #94a3b8;
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .card-body p {
+    margin-bottom: 10px;
+  }
+
+  .card-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  .card-source {
+    font-size: 12px;
+    font-weight: 600;
+    color: #f59e0b;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: monospace;
+  }
+
+  /* Legal Disclaimer & Limitation of Liability Banner (Desk 6) */
+  .legal-disclaimer-card {
+    background: linear-gradient(180deg, #0b1328 0%, #070d1c 100%);
+    border: 1px solid rgba(217, 119, 6, 0.4);
+    border-left: 4px solid #d97706;
+    border-radius: 20px;
+    padding: 30px 36px;
+    margin-top: 40px;
+  }
+
+  .legal-disclaimer-title {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 17px;
+    color: #fbbf24;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .legal-disclaimer-text {
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: #cbd5e1;
+    margin-bottom: 12px;
+  }
+
+  .legal-disclaimer-text b {
+    color: #f1f5f9;
+  }
+
+  .advisory-gratis-pill {
+    display: inline-block;
+    background: rgba(217, 119, 6, 0.15);
+    border: 1px solid #d97706;
+    color: #fbbf24;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 4px 14px;
+    border-radius: 9999px;
+    margin: 10px 0 14px;
+    text-transform: uppercase;
+  }
+
+  .legal-contacts-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 13px;
+    color: #94a3b8;
+    margin-top: 10px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .legal-contacts-row a {
+    color: #38bdf8;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .legal-contacts-row a:hover {
+    text-decoration: underline;
+  }
+
+  /* Footer Navigation */
+  .footer-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 13px;
+    color: #64748b;
+  }
+
+  .nav-btn {
+    background: #0f1a36;
+    border: 1px solid rgba(217, 119, 6, 0.3);
+    color: #fbbf24;
+    padding: 10px 22px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .nav-btn:hover {
+    background: #f59e0b;
+    color: #050a14;
+  }
+
+  /* Interactive News Links & External Icons */
+  .hero-headline-link {
+    color: #ffffff;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    display: inline;
+  }
+  .hero-headline-link:hover {
+    color: #fbbf24;
+    text-shadow: 0 0 14px rgba(245, 158, 11, 0.4);
+  }
+  .card-head-link {
+    color: #ffffff;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  .card-head-link:hover {
+    color: #fbbf24;
+    text-decoration: underline;
+  }
+  .ext-link-arrow {
+    display: inline-block;
+    color: #f59e0b;
+    font-size: 0.82em;
+    margin-left: 5px;
+    transition: transform 0.2s ease;
+    font-weight: 700;
+  }
+  .secondary-card:hover .ext-link-arrow,
+  .hero-headline-link:hover .ext-link-arrow {
+    transform: translate(2px, -2px);
+  }
+  .source-link {
+    color: #cda851;
+    text-decoration: none;
+    border-bottom: 1px dotted rgba(205, 168, 81, 0.6);
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+  .source-link:hover {
+    color: #fbbf24;
+    border-bottom-color: #fbbf24;
+  }
+
+  /* Weather & Logistics Bar */
+  .weather-forecast-bar {
+    margin-top: 18px;
+    padding: 16px 22px;
+    background: rgba(10, 18, 38, 0.85);
+    border: 1px solid rgba(217, 119, 6, 0.3);
+    border-radius: 16px;
+    backdrop-filter: blur(8px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  .weather-bar-title {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #fbbf24;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .weather-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+  }
+  .weather-card {
+    background: rgba(15, 26, 54, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: all 0.2s ease;
+  }
+  .weather-card:hover {
+    border-color: rgba(217, 119, 6, 0.4);
+    background: rgba(18, 32, 68, 0.8);
+  }
+  .weather-date-cond {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    color: #f59e0b;
+    font-family: monospace;
+    letter-spacing: 0.5px;
+  }
+  .weather-temp {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .weather-pop {
+    font-size: 11px;
+    color: #94a3b8;
+    line-height: 1.4;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="masthead-header">
+      <div class="brand-group">
+        <svg class="seal-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="100" r="92" stroke="#d97706" stroke-width="3" fill="none"/>
+          <circle cx="100" cy="100" r="86" stroke="#b45309" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
+          <circle cx="100" cy="100" r="82" fill="#080e1e"/>
+          <line x1="68" y1="92" x2="132" y2="92" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+          <line x1="100" y1="65" x2="100" y2="138" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="100" cy="92" r="4" fill="#fbbf24"/>
+          <path d="M 52 148 Q 100 162 148 148 Q 138 160 100 162 Q 62 160 52 148 Z" fill="#d97706"/>
+          <text x="100" y="157" fill="#fbbf24" font-size="8" font-weight="bold" font-family="serif" text-anchor="middle" letter-spacing="1.2">VERITAS & LEX</text>
+        </svg>
+        <div>
+          <h1 class="brand-title">Bhawana Tribune</h1>
+          <div class="brand-tagline">Serene Web-Magazine Edition • Founder: Muhammad Iqbal Bhawana</div>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+        <div class="lang-switcher">
+          <span class="lang-btn active">English</span>
+          <a href="./urdu.html" class="lang-btn inactive" id="urduSwitchLink" title="اردو نستعلیق ایڈیشن میں پڑھیں">اردو</a>
+        </div>
+        <div class="edition-badge">SUNDAY, DECEMBER 06, 2026</div>
+      </div>
+    </div>
+
+    <!-- Desk Navigation -->
+    <div class="desk-pills" id="deskPills">
+      <!-- Injected via JavaScript -->
+    </div>
+
+    <!-- Regional Logistics & Weather Forecast Bar -->
+    <div class="weather-forecast-bar">
+      <div class="weather-bar-title">
+        <span>⛅</span> REGIONAL WEATHER & PORT FREIGHT TELEMETRY · 5-DAY VERIFIED OBSERVATIONS
+      </div>
+      <div class="weather-grid" id="weatherGrid">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Desk Card Presentation Stage -->
+  <main id="deskStage">
+    <!-- Rendered dynamically -->
+  </main>
+
+  <footer class="footer-bar">
+    <div>Bhawana Tribune • Global Digital Sovereign Master Edition • Verified Gazette Ledger</div>
+    <div>100% Artificially Generated Open Access Research Journal</div>
+  </footer>
+</div>
+
+<script>
+const DESKS = [{"id": 1, "desk": "Customs, Revenue & Trade Strategy", "category": "Statutory Directive", "readTime": "4 min read", "date": "SUNDAY, DECEMBER 06, 2026", "headline": "Pakistan Customs detects Rs10 million tax evasion in truck tyre imports", "deck": "Pakistan Customs has detected tax evasion of Rs10 million in imports of truck tyres at Karachi, where consignments were cleared on declarations that did not match the true description and classification of the cargo.", "author": "Muhammad Iqbal Bhawana", "authorRole": "Senior Member, Pakistan Customs Service (Retd.) \u00b7 Founder", "hero_source": "PKRevenue.com Wire", "hero_url": "https://pkrevenue.com/customs-truck-tyre-misdeclaration-karachi/", "body": ["The finding has turned attention once again to the tyre trade, a segment long viewed by revenue authorities as vulnerable to misdeclaration, undervaluation and wrong tariff classification at the point of import.", "Misdeclaration in tyre imports typically involves a wrong statement of the goods on the declaration, an under-statement of quantity or value, or the routing of consignments under tariff headings that carry lower rates of customs duty, sales tax and associated levies than those applicable to the actual cargo. Truck tyres serve the heavy transport and logistics sector and attract high tariff protection, which leaves a ready margin for manipulation. Physical examination of cargo against declared particulars remains the principal instrument through which such divergences surface at the ports.", "The Rs10 million evaded amount represents duty and taxes that would otherwise have accrued to the federal exchequer. Under the Customs Act, 1969, misdeclaration exposes importers to recovery of the short-levied revenue, confiscation of goods, redemption or penalty proceedings and, in cases of deliberate false declaration, prosecution. Pakistan Customs operates under the Federal Board of Revenue, and its Karachi formations handle the bulk of the country's seaborne containerised trade, making the port city the natural venue for examinations of high-risk tariff lines such as tyres.", "The detection carries commercial significance beyond the immediate recovery of Rs10 million. Importers who pay duties in full are undercut by cargo cleared on false declarations, while leakage at the border erodes the protection intended for local tyre manufacturing. Revenue authorities present accurate classification and assessment as a fairness measure both for the exchequer and for compliant traders, and recoveries of this kind signal that declared particulars are being tested against the consignments actually landed.", "Enforcement in the segment rests on container scanning, post-clearance audit and risk-management systems that flag anomalies in high-risk tariff codes, with tyres a standing entry on that list. Where examination establishes that declarations were false, the short-levied duty and taxes are demanded from the importers concerned, and further proceedings follow under the customs law. The Rs10 million detected in the truck tyre case underlines that scrutiny of tyre consignments at Karachi remains an active frontier of revenue protection."], "quote": "Pakistan does not suffer from a broken Customs Service; it suffers from a broken direct-taxation regime and an unaccountable generalist bureaucracy determined to protect its turf by sabotaging specialist institutions.", "secondary_title": "Customs Valuation, SRO Gazettes & Tax Compliance Telemetry", "secondary_items": [{"head": "Pakistan Customs seizes Toyota Corolla carrying Rs3.81m smuggled goods", "body": "Customs Enforcement recovers Indian gutka, foreign cigarettes and other contraband in Karachi\u2019s Manghopir area following an operation based on intelligence inputs.\n\nKARACHI, December 5, 2026: Pakistan Customs (Enforcement), Indus, has foiled a smuggling attempt in Karachi\u2019s Manghopir area, seizing a Toyota Corolla carrying foreign-origin contraband goods worth Rs3.81 million.\n\nAccording to a Customs statement, the Mobile Squad of MES Mai-Garhi conducted the operation on December 4 following surveillance and intelligence reports about the suspicious movement of a vehicle.\n\nDuring the operation, a group of individuals allegedly attacked the Customs team and attempted to obstruct its officials. However, the personnel overcame the resistance, seized the vehicle and recovered the smuggled goods.\n\nThe seized items included 1,000 packets of Indian gutka of different brands, including Adaab, Safina and J.M., 57 packets of Tara Filter and 110 outers of foreign-made Pine and Milano cigarettes.\n\nCustoms officials estimated the value of the seized contraband at Rs2.11 million, while the 2006-model Toyota Corolla was valued at approximately Rs1.70 million.\n\nThe situation was brought under control without any loss of life. The seized vehicle and contraband have been secured for further legal proceedings.", "source": "PKRevenue.com Wire", "url": "https://pkrevenue.com/pakistan-customs-smuggling-seizure-karachi/"}, {"head": "Payoneer honours Pakistan\u2019s export champions", "body": "LAHORE: With Pakistan\u2019s services exports reaching a record $10 billion in FY2025-26, Payoneer has recognised leading exporters, technology firms, freelancers and women entrepreneurs for their contributions to the country\u2019s growing cross-border economy at its sixth annual Cross-Border Excellence Awards 2026. Held in Lahore under the theme \u201cCelebrating the Champions of Pakistan\u2019s Export Revolution\u201d, the awards recognised achievements across eight categories, with winners selected by an independent jury. Addressing the ceremony, Nagesh Devata, Senior Vice President and Head of Asia Pacific at Payoneer, said, Pakistan\u2019s services exports grew around 19 percent to USD10 billion during FY26, while IT and IT-enabled services exports increased 21 percent to a record USD4.6 billion, accounting for nearly half of total services exports. He said Pakistani entrepreneurs and innovators had taken their products and services to international markets, creating opportunities and contributing to economic growth. Pakistan Software Export Board (PSEB) CEO Faisal Jeddy said the board intended to strengthen collaboration with platforms such as Payoneer to facilitate the repatriation of export earnings. P@SHA Chairman Dr Shoaib Ahmed Khan stressed the need for supportive technology policies, skills development and investment to help startups expand and established technology companies compete internationally. A panel discussion titled \u201cBanking the Export Economy: Pakistan\u2019s Path to USD15 Billion\u201d examined digital payment infrastructure, faster settlements, onshore currency conversion and improved banking services for exporters. The awards introduced two new categories, AI Innovation and Women in Export. Easezen Solutions won the AI Innovation Award, while Gamivision was named Gaming Studio of the Year. ICall International won Software Development, and One-Off Studios LLC received the Digital Marketing Agency Award. Maria. B and Iznik shared the eCommerce award, LAAM Technologies won the D2C category, Barrister Hamna & Attorneys received Woman Entrepreneur of the Year, and Bilal Haider of Theepa Studio was named Freelancer of the Year.", "source": "Business Recorder", "url": "https://www.brecorder.com/news/40452238/payoneer-honours-pakistans-export-champions"}, {"head": "Pakistan forms two committees to drive local currency bond market reforms", "body": "Pakistan has constituted two committees to drive reforms in its local currency bond market, a move aimed at deepening government and corporate financing channels and reducing the economy's reliance on external borrowing. The panels will steer structural work on the domestic debt market, long identified by policymakers and multilateral lenders as an unfinished priority of financial sector reform.\n\nPakistan's domestic debt remains concentrated in short-tenor Treasury bills and floating-rate instruments sold mainly to banks, while the fixed-rate Pakistan Investment Bond market and the corporate bond segment stay thin. A deeper local currency bond market would lengthen maturities, widen the investor base beyond commercial banks and give the federal government a more stable funding profile, easing rollover pressure on the banking system.\n\nA deeper rupee bond market is viewed as central to cutting financing costs, reducing vulnerability to exchange rate movements and lowering dependence on foreign currency debt, whose servicing burden rises sharply whenever the rupee depreciates. The committee work is also directed at strengthening benchmark yield curves, improving market infrastructure and broadening participation by pension funds, insurers and other institutional investors.", "source": "PKRevenue.com Wire", "url": "https://pkrevenue.com/pakistan-local-currency-bond-market-reforms/"}, {"head": "Kayani reviews export facilitation scheme reforms to support SMEs", "body": "Kayani, Chairman of the Federal Board of Revenue (FBR), has reviewed a set of reforms to the Export Facilitation Scheme (EFS) intended to widen support for small and medium enterprises (SMEs) engaged in export manufacturing. The scheme, administered through the customs apparatus under the FBR, permits registered exporters to import inputs, packing materials and machinery without immediate payment of duties and taxes, provided the goods are used in the manufacture of exports. The review examined how the regime's procedures can be adjusted so that smaller exporters, who operate on thinner margins and shorter order books than large industrial houses, can use the facility with fewer procedural hurdles.\n\nThe reform package under review covers simplification of approvals and documentation, smoother digital processing of authorisations, and closer alignment of the scheme's compliance conditions with the capacity of smaller firms. The Export Facilitation Scheme has historically been used predominantly by large export houses, particularly in textiles, while smaller enterprises have generally found the storage, reporting and guarantee requirements attached to duty-free imports harder to meet. Broadening access is positioned in the reform work as a route to diversify the country's export base and draw small manufacturers into formal, duty-efficient supply chains.\n\nSMEs account for a substantial share of the country's manufacturing base, yet their participation in duty- and tax-free import regimes has lagged that of larger exporters. The FBR treats export facilitation as part of its mandate to strengthen export competitiveness, and the review led by Kayani situates the EFS reforms within that broader effort to reduce the cost and friction of exporting for smaller firms.", "source": "PKRevenue.com Wire", "url": "https://pkrevenue.com/export-facilitation-scheme-reforms-support-smes/"}, {"head": "China\u2019s Modern Farming Group Joins hand with Cloud Agri Pakistan to Transform Pakistan\u2019s Dairy Farming Sector", "body": "Cloud Agri Pakistan has announced a strategic partnership with Modern Farming (Group) Co., Ltd., China, a leading dairy farming enterprise in China, managing approximately 660,000 (6.6 lakh) dairy cattle. Modern Farming Group, in partnership with Cloud Agri Pakistan, will introduce world-class, integrated turnkey dairy farm solutions in Pakistan. The collaboration aims to modernise the country\u2019s dairy farming sector through advanced and precision technologies, international expertise, and sustainable farming practices. As part of this initiative, a three-member delegation of Chinese technical experts specialising in dairy farm financial modelling, master planning and layout, engineering, supply chain management, equipment integration, construction and turnkey project execution is visiting Pakistan to engage with leading corporate and commercial dairy farmers through Cloud Agri Pakistan. The delegation will share its international experience and explore opportunities to develop high-performance commercial dairy farms tailored to Pakistan\u2019s climatic and economic conditions. Established in 2005, with its parent company listed on the Hong Kong Stock Exchange since 2010, Modern Farming Group is a pioneer in large-scale commercial and corporate dairy farming. The Group operates approximately 100 large-scale corporate dairy farms across China and oversees a herd of approximately 6600,000 (6.6 lakh) dairy cattle. Its integrated dairy value chain encompasses dairy farming, animal nutrition, forage production, bovine genetics, digital farm management, precision technologies and sustainable farming practices.", "source": "ProPakistani \u00b7 Business Web Desk", "url": "https://propakistani.pk/2026/12/04/chinas-modern-farming-group-joins-hand-with-cloud-agri-pakistan-to-transform-pakistans-dairy-farming-sector/"}, {"head": "UN\u2019s Food and Agriculture Organisation adds Pakistan to its \u2019Global Emergency and Resilience Appeal'", "body": "The Food and Agriculture Organisation (FAO), the United Nations (UN) agency for food security and agriculture, has added Pakistan to its Global Emergency and Resilience Appeal, placing the country among the recipients of the organisation\u2019s consolidated request for humanitarian funding. The inclusion brings Pakistan into a global framework through which the Rome-headquartered agency solicits donor contributions for emergency agricultural assistance and resilience-building in countries confronting crises that threaten food production and rural livelihoods.\n\nThe Global Emergency and Resilience Appeal is the FAO\u2019s principal vehicle for mobilising resources from member states and institutional donors to protect agriculture-dependent communities in crisis-affected countries. Programming under such appeals typically spans the distribution of quality seeds and tools, animal feed and livestock support, cash assistance linked to farming, and anticipatory actions designed to cushion vulnerable families before shocks deepen into broader food crises. By listing Pakistan, the FAO brings the country\u2019s agricultural emergency requirements before international donors alongside those of other nations facing comparable situations.\n\nInclusion in the appeal provides Pakistan with an additional multilateral route for financing agricultural recovery and long-term resilience at a time when food security and rural livelihoods remain under strain. The UN agency has consistently emphasised that agriculture is a frontline of humanitarian response, since crop, livestock and irrigation losses in farming communities directly undermine national food supply chains. For Pakistan, where the sector anchors food availability, export earnings and the bulk of the rural economy, access to the appeal\u2019s funding window strengthens the link between domestic recovery needs and the UN system\u2019s agriculture-focused emergency financing.", "source": "Dawn Business", "url": "https://www.dawn.com/news/2049180/uns-food-and-agriculture-organisation-adds-pakistan-to-its-global-emergency-and-resilience-appeal"}, {"head": "Auto part vendors decry gift scheme misuse", "body": "KARACHI: Auto parts vendors appear frustrated by the continued rise in used car imports under the gift scheme. Citing official figures, they said used car imports under the gift scheme in November rose to 2,374 from 2,037 in October, 2,238 in September, 1,408 in August, 1,876 in July, 806 in June and seven units in May. In January, the government imposed tough restrictions on imports, but it appeared that the scheme for overseas Pakistanis was being misused, they feared. Pakistan Association of Automotive Parts and Accessories Manufacturers (Paapam) Chairman Abdul Rehman Aizaz expressed frustration over the government\u2019s inability to curb the misuse of import schemes originally intended for overseas Pakistanis. Imports seen as commercial deals via hawala He questioned why, following the abolition of the Personal Baggage Scheme, all vehicle imports immediately shifted to the Gift Scheme. This suggests the vehicles may not be genuine gifts but rather commercial transactions financed through illegal hawala channels originating in Pakistan. Calling the practice a \u201cparking lot for black money,\u201d he noted that the 2,374 vehicles imported in November alone represent nearly Rs12 billion in untraceable transactions at an average of Rs5 million per unit. He claimed that, unlike local assemblers, importers sell these used cars for cash without leaving a banking trail or reporting the sales to the Federal Board of Revenue (FBR). Mr Aizaz also warned of a massive influx of used vehicles under the commercial import scheme, which was opened at the behest of the International Monetary Fund (IMF) following its May 2025 review. He claimed that over 15,000 used vehicles have already been booked for commercial import via Letters of Credit (LCs) and contracts through local banks, a move that would drain precious foreign exchange and cause widespread job losses. The Paapam chief pointed to an Engineering Development Board (EDB) notification dated Sept 30, which relaxed most conditions for commercial imports. This policy change allows any sole proprietorship or partnership firm to import and sell used vehicles commercially in the Pakistani market. He noted that among more than 30 automobile-manufacturing countries, Pakistan is the only one that permits the import of used vehicles. While government policies have successfully attracted over 13 assemblers to establish local plants, allowing used car imports directly undermines the substantial investments made by both assemblers and component manufacturers. He questioned the wisdom of this strategy for a nation of 250 million people, where 65pc of the population is under 35, 40pc live below the poverty line, and 25m children are out of school. He emphasised that Pakistan urgently needs to create factory jobs for local workers and technicians\u2014a goal achievable only through domestic manufacturing, not imports. Meanwhile, All Pakistan Motor Dealers Association Chairman H.M. Shahzad said that after the discontinuation of used car imports under the baggage scheme, imports under the gift scheme are gradually rising. However, imports under the gift scheme are still negligible. Earlier, imports under the baggage scheme accounted for over 80 per cent of total used car imports. Published in Dawn, December 5th, 2026", "source": "Dawn Business", "url": "https://www.dawn.com/news/2049149/auto-part-vendors-decry-gift-scheme-misuse"}, {"head": "Taylor Swift\u2019s Husband Calls Pakistani Man\u2019s Incredible Catch the Greatest He\u2019s Ever Seen", "body": "American football superstar Travis Kelce, husband of global pop icon Taylor Swift, has become the latest international celebrity to praise Pakistani cricket fan Mehran Khan\u2019s incredible catch from the back of a moving motorcycle. Reacting to the footage on the New Heights podcast alongside his brother Jason Kelce and Brandon Borders, the Kansas City Chiefs star described it as the greatest catch he had ever seen. \u201cThat is the greatest catch I\u2019ve ever seen in my life,\u201d Kelce said. The NFL star was even more impressed after watching the replay and realizing that Mehran was sitting on the back of the motorcycle rather than driving it. His brother Jason was equally amazed by the catch. The incident occurred during a Swat Premier League (SPL) match between Swat Strikers and GKR Dir in Mingora when batter Abrar Lala struck a six over the extra-cover boundary.", "source": "ProPakistani \u00b7 National Desk", "url": "https://propakistani.pk/2026/12/05/taylor-swifts-husband-calls-pakistani-mans-incredible-catch-the-greatest-hes-ever-seen/"}, {"head": "Aurangzeb wraps up key economic meetings in US", "body": "\u2022 Outlines G-24 chair priorities, discusses climate financing, Borrowers\u2019 Forum with secretariat head \u2022 Proposes hosting technical meeting in early February \u2022 Highlights energy, critical minerals in talks with Bessent; thanks Washington for IMF backing WASHINGTON: Finance Minister Muhammad Aurangzeb concluded a three-day visit to Washington on Friday after meetings with senior International Monetary Fund officials, US Treasury Secretary Scott Bessent and the G-24 Secretariat, focusing on economic reforms and bilateral ties. The visit came ahead of an IMF executive board meeting on Dec 11 expected to consider Pakistan\u2019s 2026 Article IV consultation, the fourth review of its $7 billion Extended Fund Facility and the third review of its $1.4bn Resilience and Sustainability Facility. Approval of both programme reviews would release about $1.21bn in fresh financing. At IMF headquarters, Mr Aurangzeb met with First Deputy Managing Director Dan Katz and senior management of the fund\u2019s Middle East and Central Asia Department to discuss Pakistan\u2019s economic performance and progress on reforms agreed under the lending programme. The finance minister briefed officials on government measures and the pace of implementation. In response, IMF management reiterated its policy advice, stressing the need for a proactive and flexible approach to handle economic shocks and navigate an uncertain global environment. The talks followed <a href=\" the IMF and Pakistani authorities on both programme reviews. Subject to board approval, Pakistan would receive about $1bn under the Extended Fund Facility and another $210 million under the Resilience and Sustainability Facility. The disbursements would bring total payments under both arrangements to about $5.7bn. Alongside his IMF engagements, Mr Aurangzeb met with Bessent to discuss Pakistan\u2019s economic reform programme, regional developments and opportunities to expand bilateral economic cooperation. He outlined government reform efforts in taxation, energy and privatization, highlighted Pakistan\u2019s return to international capital markets and discussed investment opportunities in energy and critical minerals. Mr Aurangzeb thanked Bessent for conveying continued US support for Pakistan\u2019s IMF programme and welcomed financing support from the US Export-Import Bank and the US International Development Finance Corporation for American investors in Pakistan. Separately, Mr Aurangzeb visited the G-24 Secretariat at IMF headquarters, where he met with its director, Iyabo Masha, to discuss priorities for Pakistan\u2019s According to an update from the Pakistani Embassy in Washington, the discussions covered the upcoming IMF programme reviews, climate financing and the Borrowers\u2019 Forum.", "source": "Dawn Business", "url": "https://www.dawn.com/news/2049093/aurangzeb-wraps-up-key-economic-meetings-in-us"}, {"head": "India\u2019s finance minister confident of meeting FY27 fiscal deficit target", "body": "NEW DELHI: India is confident of meeting its fiscal deficit target of 4.3 percent of GDP for 2026-27, Finance Minister Nirmala Sitharaman told reporters on Saturday. India will meet revenue targets as projected in the FY27 budget, she said. India\u2019s net tax revenue target is 28.7 trillion rupees (USD308.64 billion) for FY27. India\u2019s fiscal deficit is projected to narrow marginally to 4.3 percent of GDP in 2026/27 from 4.4 percent in the previous fiscal year. Inflation needs to be addressed and the government is taking supply side measures, Sitharaman said. India is also studying inputs from stakeholders on tax changes for foreign portfolio investors, the finance minister said. The finance minister said she met her UK counterpart on Friday to discuss the scotch whisky imports issue. The India-UK trade pact faces an early test as New Delhi and liquor companies clash over duties on imported whisky concentrates. It is in the interest of the two countries to smoothly address the matter, she said. Sitharaman will meet UK Chancellor John Healey again on December 10 for the India- UK Economic Financial Dialogue, she said. INDIA TO DECIDE ON EXTENDING USE OF IMPORTED SOLAR CELLS IN SOLAR MODULES India will decide this week whether to extend the use of imported solar cells from China in solar panels beyond December 31, its clean energy secretary Santosh Kumar Sarangi said on Tuesday. Mandatory use of cells made in India took effect on June 1, but the government had allowed imported cells to be used until December 31 for some projects. The government will hold consultations with solar cell and module manufacturers in coming days to discuss a further extension to allow usage of imported solar cells, mainly from China, for some government and industrial projects, Sarangi said on the sidelines of a Confederation of Indian Industry event.", "source": "Business Recorder", "url": "https://www.brecorder.com/news/40452251/indias-finance-minister-confident-of-meeting-fy27-fiscal-deficit-target"}], "editorial": {"title": "Hands Off Pakistan Customs: Don't Fix What Ain't Broken\u2014Fix Direct Taxation and End the PAS Monopoly", "deck": "Dismantling the Federal Board of Revenue to strip Pakistan Customs of its anti-smuggling and enforcement wings is bureaucratic vandalism dressed up as reform. Global customs doctrine proves assessment and enforcement are indivisible; Pakistan's real fiscal crisis lies in untaxed wealth and a generalist PAS establishment that has failed every ministry it has captured.", "paragraphs": ["An old maxim of sound governance warns: do not fix what is not broken. Yet Islamabad's recurring obsession with bureaucratic surgery appears poised to violate that elementary rule at immense cost to the national exchequer. Across successive reform cycles\u2014from the caretaker government's unbundling blueprint championed under Dr. Shamshad Akhtar, to the Prime Minister's high-level FBR restructuring task forces, steering committees, and McKinsey-assisted transformation plans\u2014a deeply dangerous design keeps resurfacing: dismantling the Federal Board of Revenue (FBR) and carving up Pakistan Customs. Under the most reckless variants of these proposals, Pakistan Customs would be stripped of its anti-smuggling and enforcement mandate in favour of the Ministry of Interior, the Pakistan Customs Tariff would be handed over to the Ministry of Commerce, other core functions would be parcelled out to the Ministry of Finance and allied ministries, and the FBR would be left holding a hollowed-out shell of routine appraisement.", "Such fragmentation is not reform; it is institutional sabotage. It reflects the classic instinct of generalist bureaucrats who, having failed to build competence in the ministries they already control, seek to dismember the one federal service in Pakistan that actually works.", "Why Assessment and Enforcement Are Indivisible Worldwide", "Every credible international authority on border governance affirms a simple operational truth: customs assessment and customs enforcement are two halves of a single intelligence loop. You cannot detect under-invoicing, misdeclaration of Harmonized System (HS) codes, origin fraud, or contraband concealment if the officers who examine cargo, audit declarations, and build risk profiles are severed from the officers who interdict smuggling and conduct post-clearance investigations.", "Pakistan Customs did not invent this principle in isolation; it has consistently aligned its laws, clearance architecture, and anti-smuggling doctrine with the World Customs Organization (WCO)\u2014including the Revised Kyoto Convention (RKC), the SAFE Framework of Standards, the WCO Compliance and Enforcement Package, and Article 7.4 of the WTO Trade Facilitation Agreement. Across the world's leading trading nations, customs administrations integrate fiscal assessment with border enforcement rather than scattering them across rival ministries:", "United States: U.S. Customs and Border Protection (CBP) unites border control, physical interdiction, intelligence-led targeting through the 24/7 National Targeting Center, and commercial tariff assessment under a single unified command.", "Canada: The Canada Border Services Agency (CBSA) integrates customs clearance, trade compliance, and border enforcement under one operational roof.", "South Korea: Widely regarded as a global benchmark for trade facilitation and digital governance, the Korea Customs Service (KCS) pairs automated clearance with in-house customs investigation, anti-smuggling, and post-clearance audit powers.", "WCO and IMF Warnings: Both the WCO (in its International Survey on Customs Administrations and Coordinated Border Management guidance) and the International Monetary Fund (IMF) have repeatedly cautioned against sweeping structural splits that subordinate customs enforcement to interior or purely security-focused ministries. IMF fiscal specialists specifically warn that when customs functions are absorbed into security agencies lacking technical mastery of tariff valuation, classification, rules of origin, and commercial fraud, state revenue suffers. Even in the United Kingdom\u2014one of the rare jurisdictions to split physical border checks (UK Border Force under the Home Office) from fiscal compliance (HMRC)\u2014the separation has required elaborate inter-agency memoranda just to prevent operational blind spots. Importing a fractured model into Pakistan's porous border environment would hand smuggling cartels a bureaucratic paradise.", "Pakistan's Only True Pioneer in Risk Profiling and Decision-Making", "Far from being a laggard in need of external demolition, Pakistan Customs was the first public-sector institution in the country to embrace automated risk management and digital trade governance. As early as 2005, through the Pakistan Customs Computerized System (PaCCS) and subsequently through the indigenously developed, 24/7 Web-Based One Customs (WeBOC) platform built with PRAL, Pakistan Customs pioneered electronic Goods Declarations (GDs), automated screening, and a rules-based Risk Management System (RMS) routing cargo into Green, Yellow, and Red channels based on compliance history, origin, HS code, and valuation risk\u2014a digital foundation that later enabled the Pakistan Single Window (PSW).", "Equally decisive is the human capital that Pakistan Customs forges. No other civil service in Pakistan puts its young officers through such a rigorous daily crucible of statutory responsibility. From their earliest postings as Assistant and Deputy Collectors, Customs officers evaluate, decide, and finalize hundreds of live Goods Declarations, valuation disputes, and enforcement actions every day. They operate under strict statutory timelines, commercial scrutiny, and judicial review. That daily discipline trains them to think analytically, grasp complex economic and legal realities rapidly, and\u2014crucially\u2014say \"no\" on merit to scores of influential vested interests every week, refusing to bend even under pressure from superiors.", "Ending the PAS Generalist Monopoly", "Contrast that record with the Pakistan Administrative Service (PAS)\u2014the entrenched generalist cadre whose members are routinely parachuted into the chairmanship of the FBR and the leadership of virtually every critical economic ministry in Islamabad and the provinces.", "What is the actual operational grounding of a typical PAS officer? Early career stints as Assistant Commissioner and Deputy Commissioner handling routine district administration, protocol, and minor local land-revenue matters. Yet, armed with zero technical mastery of international trade, fiscal law, sovereign finance, energy markets, or industrial policy, these career generalists\u2014classic jacks of all trades and masters of none\u2014are thrust into heading the Ministries of Finance, Commerce, Petroleum, Power, and Mining. Worse still, decades of politicized district postings have conditioned much of the generalist bureaucracy to yield reflexively to political patrons, acting as pliant facilitators for extractive elites rather than independent custodians of the public interest.", "Pakistan's chronic governance paralysis is the direct harvest of this generalist monopoly. With breathtaking irony, the very PAS mandarins who now presume to lecture revenue officers on \"efficiency\" and \"reform\" are the architects of Pakistan's most catastrophic economic self-inflicted wounds. It was generalist PAS secretaries who negotiated and signed off on ruinous sovereign power-sector agreements with Independent Power Producers (IPPs)\u2014locking a cash-strapped nation into guaranteed capacity payments and lavish returns even when plants sit idle and produce not a single megawatt of electricity\u2014while presiding over bottomless wasteful expenditure across virtually every ministry they have ever headed.", "Allowing PAS officers\u2014who have done untold damage outside the FBR\u2014to now occupy the FBR and dictate the dismemberment of Pakistan Customs is indefensible. PAS officers must be barred from holding any office in the Federal Board of Revenue. Career officers of Pakistan Customs\u2014and, for that matter, Income Tax\u2014undergo 20 to 25 years of rigorous, specialized statutory and operational training before assuming senior policy assignments at FBR Headquarters. They know the exact mechanics of field workflows from the ground up. A seasoned Customs officer has spent decades mastering tariff classification under the Pakistan Customs Tariff (PCT), determining customs value strictly under Section 25 of the Customs Act, 1969 and its sequential statutory valuation methods, patrolling highways and border corridors in anti-smuggling operations, drafting legally airtight Contravention Reports, and pinpointing the exact statutory breaches involved. An outsider PAS officer\u2014whose career has been spent managing district protocol and serving the interests of political bosses\u2014has not the faintest inkling of how these statutory workflows operate.", "Nothing exposes this outsider ignorance more starkly than the recent fanfare surrounding the so-called \"Faceless Customs Assessment\" system, paraded before the nation and the world as some groundbreaking innovation. What the current outsider leadership at the FBR does not even know is that Pakistan Customs introduced a genuinely faceless electronic clearance system way back in 2005. Under that original architecture, neither importers nor clearing agents had physical access to assessment officers; the vast majority of consignments cleared automatically through the Green Channel on risk parameters; and assessments were completed electronically by the Appraiser, with structured review tiers escalating on merit to the Principal Appraiser (first review), the Deputy Collector (second review), the Additional Collector, and ultimately the Collector, without any taxpayer interference.", "Yet, through years of practical evolution, Pakistan Customs learned a vital operational truth: structured, transparent input from importers, exporters, and Customs House Agents (clearing agents) is essential to accurate assessment and fair adjudication. Thousands upon thousands of specialized commercial goods enter the country every week; traders and their agents possess indispensable knowledge of their purchases, technical specifications, and transaction values. Without hearing their point of view, assessments risk becoming arbitrary and detached from commercial reality. On a personal note, having served extensively in Appraisement Collectorates and for years as an Adjudication Officer, I can attest from direct experience that the legal quality, fairness, and precision of my own orders in WeBOC became markedly stronger whenever importers and exporters were allowed to explain their case and place the commercial facts on record.", "Because the FBR's current leadership comes from outside Pakistan Customs, it lacks this institutional memory\u2014and in chasing headlines, its repackaged \"faceless\" slogan has wrecked an evolved success story that every importer, exporter, and trade body in Pakistan understood worked. Today, when an importer genuinely disagrees with an assessment, the review mechanism offers little real relief: demoralized officers lack institutional confidence and routinely rubber-stamp the appraiser's assessment. Worse still, field collectorates are crippled by an acute shortage of senior supervisory officers\u2014Deputy Collectors and Additional Collectors. Had the Chairman FBR been a career officer from Pakistan Customs, he would have understood the operational choke points immediately and posted sufficient officers to ensure assessments are finalized accurately and on time.", "History already offers a clear warning against parachuting outsiders into the FBR. For years in the past, successive governments inducted external \"so-called technical experts\" as Members of the FBR at exorbitant public cost. Every one of them eventually had to be sent packing\u2014having delivered nothing while consuming scarce state resources\u2014while the real work of revenue administration and collection was carried out, as always, by the career officers of Pakistan Customs and Income Tax.", "Every administrative experiment conducted in Pakistan by the PAS establishment and its political benefactors has ended in documented failure. It is time for deep national reflection and an unambiguous governing rule: officers must be entrusted with assignments strictly within their own discipline\u2014men and women, like Pakistan Customs officers, who possess full, lived command of the operational workflow. Going further, if Pakistan is serious about merit-based statecraft, at least 50 percent of all Secretary-level and senior leadership posts across the Federal Secretariat, the provincial secretariats, and key economic ministries\u2014particularly Commerce, Industries, and Finance\u2014should be allocated to officers of the Pakistan Customs Service (and to a far lesser extent from Income Tax, since Income Tax already has far too much on its hands and its officers cannot be spared from the singular national duty of collecting direct taxes). Trained in statutory objectivity, commercial comprehension, and institutional independence, Customs officers would bring decisive, rules-based execution to the economic ministries that PAS generalists have run into the ground.", "The Real Reform Pakistan Needs: Fixing Direct Taxation", "None of this means the FBR should escape reform. On the contrary, the FBR requires urgent, surgical restructuring\u2014focused squarely on its one catastrophic failure: the collapse of direct taxation.", "Both the IMF and the World Bank (including through the Pakistan Raises Revenue diagnostics and FBR's own Tax Gap and Tax Expenditure reports) have documented the same glaring injustice year after year. Trillions of rupees in untaxed wealth sit sheltered inside Pakistan's real estate and property cartels, untaxed large-scale contractors, and wholesale and retail empires, while exemptions and revenue foregone drain roughly 2 to 2.5 percent of GDP annually. Because the state refuses to collect direct income and wealth taxes from these entrenched mafias, the entire fiscal burden has been shifted onto ordinary citizens\u2014forcing wage earners and poor households to pay the exact same regressive indirect taxes on food, electricity, fuel, and everyday necessities as the country's richest tycoons.", "The institutional remedy is clear, logical, and workable:", "1. Create an Independent Indirect Taxes Authority: Unite Pakistan Customs, Sales Tax, and Federal Excise Duty under a single, autonomous Indirect Taxes organization. These consumption and trade-linked levies share supply-chain data, import-stage valuation trails, and automated risk-profiling mechanics that Customs already administers better than any other agency in Pakistan.", "2. Focus the 20,000-Strong Income Tax Workforce Solely on Direct Taxation: Free the approximately 20,000 personnel of the Income Tax / direct-tax apparatus from indirect-tax distractions and assign them one singular, non-negotiable national mandate: closing Pakistan's direct tax gap by bringing untaxed real estate fortunes, contractors, commercial cartels, and non-filers into the income tax net.", "3. Institute Individual Annual Accountability: Measure every officer and official on the direct-tax side annually against clear, auditable benchmarks of their individual contribution to broadening the direct tax base and recovering evaded direct revenue\u2014with career progression, rewards, and retention tied strictly to verified performance.", "Leave Customs Alone\u2014Guard Integrity at the Top, and Let Merit Lead", "When led by honest, diligent career officers, Pakistan Customs is uniquely capable of generating maximum lawful revenue for the nation. To unlock that full potential, there is only one internal discipline that truly needs fixing within Customs: insulating senior postings from political interference and ensuring that only officers of unimpeachable integrity man top positions. The cautionary lesson is already before the country in the fate of Customs Intelligence\u2014a century-old, storied institution that was hollowed out and dismantled not because its mandate was flawed, but because political interference placed officers of questionable reputation at its helm who exploited their office for personal ends rather than the national cause. That aberration must never be confused with the service as a whole: 99 percent of Pakistan Customs officers enjoy an exemplary reputation. In operational efficiency, statutory comprehension, and decisive judgment, there is simply no comparison between Pakistan Customs and the generalist amateurs of PAS; wherever Customs officers have served across the state, they have stood taller and served with distinction.", "Pakistan does not suffer from a broken Customs Service; it suffers from a broken direct-taxation regime and an unaccountable generalist bureaucracy determined to protect its turf by sabotaging specialist institutions. Stripping Pakistan Customs of its anti-smuggling and enforcement wings to appease interior or generalist bureaucracies will not collect a single extra rupee from property barons or tax-evading cartels\u2014it will only cripple border revenue, embolden smugglers, and destroy the finest operational service the country possesses.", "The Prime Minister and his economic team must reject the self-serving machinations of PAS task forces, leave Pakistan Customs intact and unified under leaders of unimpeachable integrity, separate and hold accountable the direct-tax machinery, and open half of Pakistan's federal and provincial secretariats to the proven professionals of the Pakistan Customs Service. That is the reform that will finally put Pakistan on the path to fiscal justice and national solvency."]}}, {"id": 2, "desk": "Provincial Revenue & Global Markets", "category": "Bilateral Capital & Banking", "readTime": "4 min read", "date": "SUNDAY, DECEMBER 06, 2026", "headline": "Nepra rejects costly coal deal at Port Qasim plant", "deck": "Amid growing scrutiny of high fuel cost adjustments (FCAs) in power bills, the National Electric Power Regulatory Authority (Nepra) has rejected a request by the Port Qasim Electric Power Company (PQEPC) for the continuation of previous coal supply agreements (CSAs) carrying higher coal prices, and directed that fair and competitive bidding should ensure the lowest fuel cost. In a letter to PQEPC, which operates a 1,320-megawatt coal-based power plant at Port Qasim, the regulator decided to decline the requested extension and maintain its earlier decision of June 18, under which all coal procurements from South Africa ordered after Sept 18, 2026 would be assessed on the basis of the highest applicable discount offered by other power plants \u2014 $7.12 per tonne provided by a Karachi-based coal supplier. The authority also asked PQEPC to correct its coal procurement process, which is currently impacting electricity consumers.", "hero_source": "Dawn Business", "hero_url": "https://www.dawn.com/news/2049152/nepra-rejects-costly-coal-deal-at-port-qasim-plant", "author": "Provincial Revenue & Banking Desk", "authorRole": "Financial Intelligence", "body": ["In the case of Indonesian coal, Nepra held that the revised discount of $0.30 per tonne offered by Awan Trading, being the highest among other power plants, shall be applicable, and that these discounts would remain in force until the conclusion of the bidding process. The same discounts shall also apply in the case of spot purchases, the regulator ruled. It also censured the power plant\u2019s management for misrepresentation and warned of action.", "The censure follows PQEPC\u2019s submission of bidding results on Oct 27, 2026, seeking approval for a discount of $2.10 per tonne on API-4 and a premium of $5.45 per tonne on ICI-3, while pursuing an extension of the old CSA. The regulator found that Awan Trading had revised its bid discount for South African coal on Oct 23, 2026, from $2.10 per tonne to $5.66 per tonne at PQEPC\u2019s own request, but this was not reported to Nepra. PQEPC\u2019s justification that revised offers could not be considered after the closure of the bidding process was held to be contradictory, since the company itself had approached shortlisted suppliers after the process closed to obtain revised pricing terms for Indonesian coal \u2014 a step that produced Awan Trading\u2019s increased offer of $5.66 per tonne under its own email. Such conduct raises serious questions regarding the consistency, transparency and competitiveness of the bidding process within the framework of the request for proposals (RFP), the authority observed, directing PQEPC to refrain from such practices, complete the bidding at the earliest, and give equal opportunity to other bidders to match or exceed Awan Trading\u2019s revised discount of $5.66 per tonne on API-4."], "quote": "Bilateral instant payment corridors provide structural protection for worker remittances while reducing dependency on informal cash channels. \u2014 SBP Telemetry", "secondary_title": "Provincial Authorities, Banking APIs & Global Market Indicators", "secondary_items": [{"head": "PAFLA to launch portal for real estate investment", "body": "KARACHI: Pakistan Freelancers Association (PAFLA) will set up a digital portal for freelancers to facilitate them invest in quality real estate investment opportunities and build long-term wealth. In this regard, PAFLA and Arif Habib Dolmen REIT Management Limited (AHDRML) have signed a Memorandum of Understanding (MoU) to provide Pakistan\u2019s freelancing community with access to affordable, transparent and professionally managed real estate investment opportunities through PropertyShare. Speaking on the occasion, Muhammad Ejaz, Chief Executive Officer of Arif Habib Dolmen REIT Management Limited, said that Pakistan\u2019s freelancers are among the most inspiring contributors to our nation\u2019s economic progress. Through their talent, dedication and entrepreneurial spirit, they are not only bringing valuable foreign exchange into the country but also strengthening Pakistan\u2019s position in the global digital economy. Their success deserves recognition, encouragement and opportunities to build a financially secure future, he added. \u201cThrough our partnership with PAFLA, we aim to empower this dynamic community to transform their hard-earned income into lasting wealth. PropertyShare offers an accessible, transparent and professionally managed avenue for real estate investment, enabling freelancers to invest with greater confidence and work towards long-term financial independence. We believe that those who are contributing to Pakistan\u2019s economic future should also have the opportunity to secure their own,\u201d he said. Expressing his views on the collaboration, Ibrahim Amin, Co-Founder and Chairman of PAFLA, said that at PAFLA, our vision goes beyond helping freelancers earn a livelihood; we aspire to empower them to build a prosperous and financially independent future. Pakistan\u2019s freelancers have demonstrated their ability to earn globally, and it is equally important that they are provided with credible opportunities to invest locally and create lasting wealth for themselves and their families. Our collaboration with Arif Habib Dolmen REIT Management Limited reflects PAFLA\u2019s continued commitment to the financial well-being of Pakistan\u2019s freelancing community. Through our upcoming digital investment platform, we encourage our members to explore PropertyShare as an accessible and professionally managed real estate investment opportunity. \u201cPAFLA will continue to forge meaningful partnerships that empower freelancers, promote financial literacy and open new avenues for their economic prosperity. We want our freelancers not only to become successful earners but also confident investors and wealth creators\u201d, he added.", "source": "Business Recorder", "url": "https://www.brecorder.com/news/40452241/pafla-to-launch-portal-for-real-estate-investment"}, {"head": "5,000 businesses not accepting payments digitally in Punjab", "body": "LAHORE: As many as 5,000 businesses across the province are not accepting payments digitally forcing customers to pay in cash and thus defying the government\u2019s laws, rules and regulations. It was revealed in a meeting of the Punjab Revenue Authority (PRA) wherein the officers concerned revealed that the authority had identified 5,000 businesses refusing payments online or digitally. The participants of the meeting, presided over by PRA Chairman Moazzam Iqbal Sipra, decided to take strict action against businesses failing to comply with digital payment requirements. The PRA Special Monitoring Unit has also compiled comprehensive data on business establishments refusing to accept digital payments. Speaking on the occasion, the chairman directed the officers concerned to issue notices with immediate effect to unregistered business establishments, requiring them to register with the PRA without delay. He further stated that businesses would also be held accountable for the misuse of point of sale (POS) machines and the entry of incorrect computerised national identity card (CNIC) numbers. Entering incorrect CNIC information into POS machines and concealing business details constitute violations of the law, he emphasised. The chairman said that heavy penalties would be imposed on businesses refusing digital payments or violating tax laws. He directed all commissionerates to accelerate enforcement actions against business establishments involved in tax evasion and financial irregularities. He also stressed the need to further strengthen the system of digital payments through banks and tax collection across 14 different sectors. He further stated that all business establishments were legally required to maintain complete records of cash sales and accurately declare them in their tax returns. \u201cThose concealing cash sales or providing incorrect information in monthly tax returns will be taken to task,\u201d he warned, directing the officers concerned to constitute teams to launch a crackdown on such businesses. Published in Dawn, December 5th, 2026", "source": "Dawn Business", "url": "https://www.dawn.com/news/2049072/5000-businesses-not-accepting-payments-digitally-in-punjab"}, {"head": "Pakistan\u2019s Car Gift Scheme Faces Serious Allegations of Misuse", "body": "Pakistan\u2019s car Gift Scheme, originally designed to allow overseas Pakistanis to send vehicles to their families, is facing serious allegations of being misused for commercial transactions involving billions of rupees, with auto parts manufacturers raising concerns over illegal money transfers and unreported cash dealings. The allegations come as Pakistan imported 9,933 used cars under the scheme in just five months, from July to November. According to official figures cited by auto industry representatives, imports under the scheme reached 2,374 vehicles in November, up from 2,037 in October and 2,238 in September. The number stood at 1,408 in August and 1,876 in July, taking the five-month total to 9,933 vehicles. Pakistan Association of Automotive Parts and Accessories Manufacturers (PAAPAM) Chairman Abdul Rehman Aizaz expressed frustration over the government\u2019s inability to prevent the alleged misuse of vehicle import schemes. He questioned why imports shifted almost entirely to the Gift Scheme immediately after the government abolished the Personal Baggage Scheme, suggesting that some transactions may be commercial deals financed through illegal hawala channels. Aizaz described the scheme as a potential \u201cparking lot for black money,\u201d estimating that the 2,374 vehicles imported in November represented nearly Rs. 12 billion in transactions, based on an average price of Rs. 5 million per vehicle. He alleged that used car importers sell vehicles for cash without leaving a banking trail or reporting the transactions to the Federal Board of Revenue.", "source": "ProPakistani \u00b7 Business Desk", "url": "https://propakistani.pk/2026/12/05/pakistans-car-gift-scheme-faces-serious-allegations-of-misuse/"}, {"head": "US suffers surprise job losses", "body": "WASHINGTON: The US economy unexpectedly shed jobs in November and employment gains in the prior two months were revised lower, but economists viewed the labour market as stable and believed the Federal Reserve would remain focused on bringing inflation under control. The Labour Department\u2019s closely watched employment report on Friday also showed the unemployment rate falling to a near two-year low of 4.0 percent last month from 4.1 percent in October, though that was mostly because of people dropping out of the labour force. Economists described the report as confusing and difficult to reconcile with other indicators of labour market conditions. They said it also highlighted labour supply constraints resulting from accelerating retirements and the Trump administration\u2019s immigration crackdown. The government this week reported a jump in job openings to a near 2-1/2-year high in October, while first-time applications for unemployment benefits fell to a 57-1/2-year low last week. Financial markets still expected the US central bank to raise interest rates next Wednesday, but were now pricing only two additional increases in 2027 instead of three that had been anticipated prior to the report. \u201cWhile counterintuitive, the monthly churn in the labour market is what full employment looks like under current demographic and policy conditions,\u201d said Joseph Brusuelas, chief economist at RSM.", "source": "Business Recorder", "url": "https://www.brecorder.com/news/40452250/us-suffers-surprise-job-losses"}, {"head": "UBL Loses Over Rs. 200 Billion in Market Value After UAE Troubles", "body": "United Bank Limited (PSX:UBL) has lost around Rs. 201.4 billion in market value in just two trading sessions, as its shares plunged nearly 19 percent amid growing concerns over regulatory action against its UAE operations. UBL\u2019s share price fell from Rs. 423.30 on Wednesday, December 2, to Rs. 342.87 on Friday, December 4, marking a decline of Rs. 80.43 per share. The stock hit the Pakistan Stock Exchange\u2019s 10 percent lower circuit on both Thursday and Friday, losing 10 percent in each session. Based on its 2.504 billion outstanding shares, UBL\u2019s market capitalization fell from approximately Rs. 1.06 trillion on December 2 to Rs. 858.63 billion on December 4. This represents a loss of around Rs. 201.42 billion in market value over two trading sessions. The market capitalization figures are calculated using the bank\u2019s outstanding shares and closing share prices reported by the PSX. The sell-off also weighed heavily on the broader stock market. UBL\u2019s declining share price contributed more than 2,500 points to the KSE-100 Index\u2019s cumulative fall of over 3,300 points across the two sessions, according to Business Recorder. On Thursday alone, UBL accounted for nearly 47 percent of the benchmark index\u2019s decline.\n\nWho Is Omer Farooq Butt? Pakistani UBL UAE employee sanctioned by US over Iran links\n\nUBL UAE branches to continue operations despite US money laundering concerns", "source": "ProPakistani \u00b7 Business Desk", "url": "https://propakistani.pk/2026/12/05/ubl-loses-over-rs-200-billion-in-market-value-after-uae-troubles/"}]}, {"id": 3, "desk": "AI Frontier Models & Developer Infrastructure", "category": "Frontier Architectures", "readTime": "5 min read", "date": "SUNDAY, DECEMBER 06, 2026", "headline": "One confidently wrong answer can drive employees away from AI. Here\u2019s how a VC firm built its Claude integration around that risk", "deck": "Fifty-seven percent of enterprises have watched an AI agent be confidently wrong, according to VentureBeat's own survey of 101 companies this year.", "hero_source": "VentureBeat Feed", "hero_url": "https://venturebeat.com/orchestration/one-confidently-wrong-answer-can-drive-employees-away-from-ai-heres-how-a-vc-firm-built-its-claude-integration-around-that-risk", "author": "AI Systems & Frontier Tech Desk", "authorRole": "Technical Intelligence", "body": ["I would guess the real number is higher, because the wrong answers that matter are the ones nobody reports. Someone asks, gets a confident answer, acts on it, finds out later, and quietly stops using the tool. No ticket, no post-mortem. The tool just goes quiet.", "I run into this from an unusual seat. I am an investor at a venture capital firm, and over the past months I connected an AI to everything the firm knows. Not a demo. The records partners use before they walk into a founder meeting. That changed what I thought the hard problem was.", "Draper Associates manages $2.3 billion across more than 400 companies. Behind that sit more than 15,000 contacts, 4,900 co-investors and 1,900 meeting notes, spread over a CRM, a shared drive and transcribed meetings, plus a licensed market dataset for companies we have never met. I wired all of it into Claude through an MCP server, which is the open standard for letting a model call tools over your own systems. The whole investment team uses it every day. Ask \"what did we discuss with this company last time\" and the answer is there before the call starts."], "quote": "Empirical benchmarks and transparent system architecture define durable AI progress.", "secondary_title": "Compute Pods, Sandboxing Protocols & Silicon Telemetry", "secondary_items": [{"head": "OpenAI and Anthropic say newfound cryptography vulnerabilities \u2018aren\u2019t an immediate threat\u2019", "body": "OpenAI and Anthropic issued a joint statement on 5 December 2026 in which the rival artificial intelligence (AI) companies said newly uncovered cryptography vulnerabilities \u2018aren\u2019t an immediate threat\u2019, addressing recent research that apparently set off alarms at federal security agencies. The statement discussed the research and its implications, framing the newly found weaknesses as a development that warrants monitoring rather than alarm.\n\nCryptography underpins the confidentiality of digital communications, financial transactions and government networks, so freshly surfaced weaknesses in those protections draw close scrutiny from security officials. The statement followed recent research into the vulnerabilities that stood behind the apparent alarm within federal security agencies, which watch frontier AI laboratories closely. OpenAI and Anthropic argued in their joint assessment that the findings do not call for emergency measures in the near term.\n\nThe joint response also underlined the significance both companies attach to the debate over cryptographic capabilities, as their decision to speak with one voice indicates the matter was treated as important enough to warrant direct clarification. For officials weighing the security implications of advanced AI models, the message was unambiguous \u2014 the newly surfaced weaknesses are real, but they do not threaten the integrity of protected systems in the immediate term.", "source": "TechCrunch Wire", "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/"}, {"head": "China Is Building AI Robots That Could Replace Intimate Partners", "body": "Chinese manufacturers are developing increasingly lifelike robots powered by artificial intelligence (AI) that can simulate affection, respond to physical contact and adapt to their owners' personal preferences. The technology is moving artificial relationships beyond smartphone applications and virtual chatbots, introducing a physical dimension to AI-powered companionship that screen-based services have never offered.\n\nThe devices are built on traditional adult dolls fitted with conversational AI, animated facial expressions, moving lips and advanced sensors. Unlike conventional dolls, the robots can hold conversations, remember personal information and develop customized personalities based on their interactions with users, allowing each device to evolve a distinct character tuned to its owner over time.\n\nSome customers are already using generative AI applications to create personalized romantic partners, and several have described emotional attachments that extend beyond physical intimacy. The shift from text and voice-based chatbots to embodied, responsive companions signals a new phase in how AI is being packaged for personal and emotional use.", "source": "ProPakistani \u00b7 National Desk", "url": "https://propakistani.pk/2026/12/05/china-is-building-ai-robots-that-could-replace-intimate-partners/"}, {"head": "Instagram\u2019s AI Crackdown Could Affect Even Your Real Photos", "body": "Instagram and Facebook have introduced new restrictions on artificial intelligence (AI)-generated content that could affect the reach of an entire account, including genuine photographs and videos. Under Meta\u2019s updated policy, realistic AI-generated content that does not carry the required disclosure will become ineligible for recommendations. Affected posts will no longer appear in Instagram\u2019s Explore section, Reels suggestions or Feed recommendations, although they will remain visible to existing followers.\n\nThe changes also raise concerns about Instagram\u2019s ability to accurately identify AI-generated content, particularly given its history of incorrectly labeling real photographs. Authentic posts could be swept into the new regime if the platform\u2019s detection systems misclassify genuine photographs and videos as synthetic, cutting them off from discovery surfaces despite full compliance by the account holder.\n\nMore importantly, accounts that repeatedly publish undisclosed realistic AI content could lose recommendation eligibility across their entire profile, extending the penalty beyond individual posts. In that scenario, even genuine photographs and videos uploaded by the same account could be excluded from Explore, Reels and Feed recommendations, leaving distribution limited to existing followers and narrowing the account\u2019s overall reach.", "source": "ProPakistani \u00b7 National Desk", "url": "https://propakistani.pk/2026/12/05/instagrams-ai-crackdown-could-affect-even-your-real-photos/"}, {"head": "Pebble\u2019s $75 ring puts AI agents at your fingertips", "body": "Pebble is staking its claim in the mainstream wearables market with the Index 01, a $75 ring that puts artificial intelligence (AI) agents within literal reach of the wearer\u2019s finger. Priced well below the levels typical of premium smart rings, the device is positioned as an accessible on-ramp for consumers who want AI assistance close at hand without committing to a high-end gadget.\n\nAt its core, the Index 01 handles two everyday jobs with dependable competence: capturing notes and logging reminders. That balance matters, because the ring\u2019s usefulness does not hinge on the wearer embracing conversational agents. Someone who never activates the AI features still ends up with a discreet tool for fixing thoughts and to-do items the moment they surface \u2014 precisely the habit most productivity wearables struggle to build.\n\nThe broader significance lies in the price tag. By pushing AI hardware down to $75, Pebble is testing whether agents can move off screens and into ordinary routines, where assistance is summoned in a gesture rather than an app switch. For a market still searching for a form factor that makes AI feel genuinely useful rather than experimental, the Index 01 offers an unusually low-risk way for users to find out.", "source": "TechCrunch Wire", "url": "https://techcrunch.com/2026/12/05/pebbles-75-ring-puts-ai-agents-at-your-fingertips/"}, {"head": "YouTube says it\u2019s cutting off \u2018fully AI\u2019 tracks from subscription payouts", "body": "YouTube will stop paying subscription royalties on tracks generated entirely by artificial intelligence. The platform said music made \u2018fully\u2019 with AI tools will be cut off from the revenue pool fed by subscription fees and shared among artists and rights holders on YouTube Premium and YouTube Music, although fully AI-generated recordings will remain available on the service.\n\nThe company stopped short of removing such tracks or demonetizing them outright. Recordings produced entirely by AI can still be uploaded and listened to, and the change does not strip them of income altogether; it singles out the subscription royalty stream. The restriction targets tracks with no human authorship, while songs in which people compose, perform or produce with the help of AI tools fall outside the new treatment.\n\nSubscription royalties work differently from advertising income: fees collected from Premium and Music subscribers are pooled and divided among rights holders in proportion to each track\u2019s share of listening. Excluding fully synthetic recordings redirects those payments toward human-made music, addressing industry concern that machine-generated songs crowding streaming catalogues could dilute pools that fund artist payouts. Music companies have pressed platforms for tighter boundaries around AI content as generative tools spread across the industry.", "source": "TechCrunch Wire", "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/"}]}, {"id": 4, "desk": "Screen, Sound, Creators & Global Entertainment", "category": "Studio Regulation & Music Charts", "readTime": "4 min read", "date": "SUNDAY, DECEMBER 06, 2026", "headline": "Drake\u2019s \u2018Fortnite\u2019 Concert Draws 19 Million Players, Sets Record for Largest Live Event in Game\u2019s History", "deck": "Drake\u2019s one-time concert inside Fortnite, staged as the \u2018Out of Time\u2019 event, drew more than 19 million players on Saturday, setting records for the largest live event in the game\u2019s history and the largest digital concert in the world.", "hero_source": "Variety Global Wire", "hero_url": "https://variety.com/2026/gaming/news/drakes-fortnite-concert-draws-19-million-players-1236966764/", "author": "Culture & Screen Desk", "authorRole": "Global Arts Review", "body": ["Over the course of the virtual set, the Canadian rapper worked through hits including \u2018Shabang,\u2019 \u2018God\u2019s Plan,\u2019 \u2018Hotline Bling\u2019 and \u2018Burning Bridges,\u2019 along with further catalogue highlights, delivering an arena-scale performance inside a game world more usually associated with battle-royale shooting than with live music.", "The event was created with Drake, whose appearance was billed as a single, never-to-be-repeated performance, a scarcity-driven format that pushed simultaneous attendance to unprecedented levels. Players logged in together on Saturday to watch the show unfold around their avatars, with the concert operating as an in-game spectacle rather than a streamed broadcast, its music and visuals synchronised to the game\u2019s real-time engine.", "The milestone overtakes the previous high-water mark for live events in Fortnite: the Astronomical concert series staged by Travis Scott in April 2020, which drew 12.3 million concurrent players at its peak. In the years since, virtual shows by artists including Ariana Grande have made in-game performances a recurring fixture of the platform, but none had reached the scale recorded this weekend.", "The turnout underscores how game platforms have matured into venues of first choice for global acts, converting a free-to-play title into a mass-audience stage capable of concentrating millions of fans into a single shared moment. For Drake, the show extends his reach across digital culture; for Fortnite, the record establishes a new benchmark for what a one-time, in-game spectacle can deliver."], "quote": "Statutory exhibition quotas preserve auteur storytelling while ensuring independent theatrical chains remain viable. \u2014 Exhibition Dispatch", "secondary_title": "Studio Mergers, MTV VMA Honors & Billboard Records", "secondary_items": [{"head": "Variety\u2019s Hitmakers Honorees Speak From the Heart About the Road to the Top and the Fight to Stay There -\u2018Dance Your Ass Off and Have Fun\u2019", "body": "Variety\u2019s annual Hitmakers brunch marked its 10th anniversary in style on Saturday, convening in Los Angeles to honour the artists, musicians, executives and talent reps whose work stands behind every hit song and influential artist. A decade on, the event has hardened into a fixture of the industry calendar \u2014 a true insiders-packed celebration of established leaders and the under-sung heroes of the music business alike. This year\u2019s diamond anniversary edition delivered all that and more, with honorees speaking from the heart about the road to the top and the fight to stay there.\n\nThe afternoon\u2019s centrepiece came when pop singer Jade introduced Katseye, whose members Lara Raj and Megan Skiendiel took the stage to accept Variety\u2019s Hitmakers Group of the Year Award. The pair thanked their fans for their support and reflected on what the global pop group has come to represent, saying they \u201chope people see a little bit of themselves in us.\u201d\n\nThe spirit of the day was distilled in the sentiment carried across the ceremony: \u201cdance your ass off and have fun.\u201d As Hitmakers closes out its first ten years, the brunch\u2019s blend of star power and behind-the-scenes recognition \u2014 honouring executives and reps alongside acts such as Katseye \u2014 remains its defining signature heading into the next decade.", "source": "Variety Global Wire", "url": "https://variety.com/2026/music/news/justin-bieber-raye-variety-hitmakers-cardi-b-rodrigo-duff-1236966758/"}, {"head": "Amanda Seyfried Explains Why She Turned Down \u2018SNL\u2019 Hosting Spot \u201cQuite A Bit Of Times\u201d -\u201cOne Of My Biggest Fears\u201d", "body": "Amanda Seyfried makes her hosting debut on Saturday Night Live (SNL) this weekend, confronting a stage she has long avoided out of fear. The Oscar nominee fronts the latest episode of the National Broadcasting Company (NBC) sketch comedy institution, which also features musical guest Don Toliver. Speaking ahead of tonight\u2019s broadcast, Seyfried said she had turned down invitations to host \u201cquite a bit of times\u201d because \u201clive television\u201d scares her \u2014 a hesitation she has described as \u201cone of my biggest fears\u201d.\n\nThe reluctance, Seyfried explained, stems from the unforgiving nature of a live broadcast, in which sketches unfold in real time before a studio and national television audience, leaving no margin for retakes. Her appearance marks a reversal after years of declining the show\u2019s invitations \u2014 a pattern she has acknowledged rather than concealed \u2014 and it makes the weekend slot a personal milestone as much as a professional booking.\n\nSeyfried, whose screen career spans films including \u201cMean Girls\u201d and \u201cMamma Mia!\u201d and who earned an Academy Award nomination for \u201cMank\u201d, steps into the host\u2019s chair as the show continues its current season, with Toliver supplying the musical segment. The booking closes a long-running loop for the actress, who now faces on live television the very format she spent years sidestepping, this time with the sketch comedy stage finally hers.", "source": "Deadline Hollywood Wire", "url": "https://deadline.com/2026/12/amanda-seyfried-turned-down-snl-quite-bit-times-1237241757/"}, {"head": "\u2018Concrete Land\u2019 and \u2018Fruits of Despair\u2019 Among IDA Award Winners", "body": "Asmahan Bkerat\u2019s \u201cConcrete Land\u201d won best feature documentary and Nima Nassaj\u2019s \u201cFruits of Despair\u201d took best short documentary at the International Documentary Association\u2019s 42nd Annual IDA Documentary Awards, held Friday. Directors Mehrdad Oskouei and Soraya Akhlaghi were also among the winners, receiving the prize for best director.\n\nPresented annually, the IDA Documentary Awards honor achievement in nonfiction filmmaking across feature, short and directing categories. The 42nd edition saw Bkerat\u2019s feature and Nassaj\u2019s short come out on top of their respective fields, while Oskouei and Akhlaghi earned the directing honor in a ceremony that gathered the year\u2019s leading documentary work.\n\nThe wins place \u201cConcrete Land\u201d and \u201cFruits of Despair\u201d at the forefront of this year\u2019s nonfiction honors, while the best director prize adds a further distinction for Oskouei and Akhlaghi. The evening\u2019s results underscored the range of the current cycle in documentary cinema, spanning feature-length storytelling, the short form and the craft of directing itself.", "source": "Variety Global Wire", "url": "https://variety.com/2026/film/news/2026-international-documentary-association-award-winners-1236966750/"}, {"head": "Kate Hudson Teases \u2018How to Lose a Guy in 10 Days\u2019 Sequel Is \u201cCooking\u201d", "body": "Paramount Pictures has moved into development on a sequel to How to Lose a Guy in 10 Days, the 2003 romantic comedy fronted by Kate Hudson as columnist Andie Anderson, with the project at an early stage. Hudson, a two-time Academy Award nominee, has teased that \u201cwe\u2019re cooking\u201d on the followup, confirming the venture is genuine rather than idle talk.\n\nThe original, released in 2003, took its title from Anderson\u2019s ten-day dating experiment and went on to endure as a fixture of early-2000s romantic comedy, finding new audiences through streaming. The sequel remains in early development, and no storyline, returning cast members or release date have yet been attached. Hudson, however, has made clear the project is moving with real intent behind it.\n\nThe remarks arrive as studios continue to mine the romantic comedies of the late 1990s and early 2000s for revivals and reboots, with nostalgia and streaming viewing habits keeping older titles commercially visible. For Hudson, a confirmed followup would mark a return to one of her most recognisable screen roles, more than two decades after the original\u2019s release.", "source": "Deadline Hollywood Wire", "url": "https://deadline.com/2026/12/kate-hudson-how-to-lose-a-guy-in-10-days-sequel-cooking-1237241763/"}, {"head": "Laurence Rosenthal Dies \u2014 Oscar-Nominated Composer Of \u2018Clash of the Titans\u2019 & \u2018Man of La Mancha\u2019 Was 100", "body": "Laurence Rosenthal, the composer who earned Oscar nominations for his music to Clash of the Titans and Man of La Mancha, has died at the age of 100. His daughter announced that he died of \u201cmultiple complications\u201d with old age on Friday at a hospital in Geneva, Switzerland. Even at 100, Rosenthal remained at work, continuing to compose until the week before his death.\n\nA seven-time Emmy winner and a two-time Oscar nominee, Rosenthal built a career that spanned film, television and the theatre, with his scores for Clash of the Titans and Man of La Mancha standing as the work that brought him Academy recognition. His seven Emmy Awards placed him among the most consistently honoured composers working for the screen.\n\nOn Broadway, Rosenthal worked on The Music Man and George M!, adding the New York stage to a name carried from the theatre district to cinema screens worldwide. His death closes a century of near-uninterrupted musical work, one that leaves behind scores familiar to audiences of both film and stage.", "source": "Deadline Hollywood Wire", "url": "https://deadline.com/2026/12/laurence-rosenthal-dies-oscar-nominated-composer-1237241736/"}]}, {"id": 5, "desk": "Travel, Northern Valleys, Heritage & Geopolitics", "category": "Aviation & Multilateral Diplomacy", "readTime": "4 min read", "date": "SUNDAY, DECEMBER 06, 2026", "headline": "UNESCO adds zellige mosaic art to heritage list, reigniting Algerian-Moroccan tensions", "deck": "The United Nations Educational, Scientific and Cultural Organization (Unesco) has added Algeria's zellige mosaic art to its list of intangible cultural heritage, a decision that has swiftly reopened one of North Africa's most spirited cultural disputes.", "hero_source": "France 24 World Wire", "hero_url": "https://www.france24.com/en/unesco-adds-zellige-mosaic-art-to-heritage-list-reigniting-algerian-moroccan-tensions", "author": "Alpine & Sovereign Affairs Desk", "authorRole": "Field Telemetry", "body": ["Zellige is a form of glazed ceramic mosaic art celebrated for its intricate geometric patterns, assembled tile by tile into elaborate surfaces that have adorned monuments, palaces and traditional homes across the region for centuries.", "Algeria's ambassador to the United Nations hailed the announcement, which Algiers has presented as recognition of a living craft tradition. The inscription, however, has also reignited a long-standing cultural row between Algiers and Rabat over the art form's origins, with the two North African neighbours once again advancing rival claims to a craft whose geometric vocabulary is embedded in the historic architecture of the Maghreb.", "Unesco moved to temper the dispute, with a spokesperson saying both countries should \"celebrate this shared heritage\" and stressing that the listing is not a recognition of ownership. The organisation's intangible heritage register is intended to safeguard practices, skills and crafts handed down through generations, and inscriptions are framed as acknowledgements of a tradition's living cultural value rather than as rulings on exclusive national patrimony.", "The decision underscores how cultural heritage has become a diplomatically charged arena between Algiers and Rabat, whose broader relations remain strained. With zellige now inscribed on Unesco's list for Algeria, the challenge for both capitals will be to present the craft as a shared North African inheritance rather than a trophy in a wider contest over cultural prestige."], "quote": "Satellite performance navigation at high-altitude mountain airports bridges pristine alpine valleys with global cultural tourism. \u2014 Aviation Telemetry", "secondary_title": "Northern Valleys Expeditions, Satellite Aviation & UNGA 81", "secondary_items": [{"head": "India deploys snipers, drones, goats in 'man-eater' tiger search", "body": "India\u2019s southernmost state has deployed armed commandos, thermal drones and even goats in a bid to find a tiger that escaped from its zoo enclosure, officials and local media reports said on Saturday. The tiger, named T37, was found missing from its cage at the Arignar Anna Zoological Park in Tamil Nadu state on Saturday morning, state Forest Minister RV Ranjithkumar said. \u201cSearch operations to locate the tiger that went missing \u2026 are being carried out intensively,\u201d he said. Live goats had been placed at various locations as bait, while blood had been sprayed in some areas to lure the tiger, local media reported. T37 was reportedly captured in September in the state\u2019s Nilgiri district after a month-long operation following reports that it had killed two people in separate incidents in the area, according to the Press Trust of India. <path d=\"M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631 View this post on Instagram The big cat has been in captivity ever since, after Indian wildlife officials concluded that it was unfit for release into the wild because of an impaired canine tooth that affected its ability to hunt natural prey. Commandos and snipers have also joined the operation to track down the big cat, with more than 200 personnel mobilised, The New Indian Express newspaper reported. Officials believe the tiger may still be within the zoo grounds, as injuries and swelling in its legs could make it difficult to scale the high compound wall and barbed-wire fencing. \u201cDrones, tranquiliser guns and a veterinary team are in place,\u201d Tamil Nadu Chief Wildlife Warden Rajkumar told reporters. India\u2019s 3,682 tigers account for roughly 70 per cent of the global population, but growing numbers, combined with habitat loss and urban expansion, have also led to increased human-tiger conflict.", "source": "Dawn Latest News", "url": "https://www.dawn.com/news/2049241/india-deploys-snipers-drones-goats-in-man-eater-tiger-search"}, {"head": "Trump touts US industrial revival at defence forum", "body": "SIMI VALLEY, (California): US President Donald Trump on Friday travelled to the Ronald Reagan Presidential Library, a symbolic venue for a muscular defence policy, to promote what he called a \u201crevival\u201d of American military and industrial power. Trump compared his own approach to military policy to the former president\u2019s \u201cReagan revolution\u201d that included massive defence spending to counter the Soviet Union, and spoke of a \u201cdramatic and sweeping national revival that is taking place today.\u201d \u201cOur military is feared again. Our economy is booming again,\u201d Trump said at the 13th annual Reagan National Defence Forum, a gathering of military leaders, defence industry executives, and national security experts. The first sitting president to address the forum, Trump called on Congress to approve his USD1.5 trillion defence budget request for fiscal year 2027 \u2014 the largest in US history in dollar terms, though behind the Reagan buildup in terms of percentage of gross domestic product. Trump linked military and industrial might, saying both were crucial. Although he did not mention the current scandal engulfing Nvidia CEO Jensen Huang, he declared the US needed to stay \u201cfar ahead\u201d of China and other countries in artificial intelligence, which Trump calls \u201csuper intelligence,\u201d or SI. \u201cAnd remember, we have to win SI,\u201d Trump said. \u201cWe have to win super intelligence because if we don\u2019t, it\u2019ll be very hard to be number one.\u201d Reagan\u2019s policies included an embrace of free trade. But Trump on Friday touted his broad tariff agenda as crucial to US national security. Trump also leaned into his decision to attack Iran. Although he has previously said that voter discontent with the Iran conflict contributed to massive Republican losses in last month\u2019s midterm elections, the president on Friday defended it as necessary to prevent Iran from building a nuclear weapon. \u201cI am so happy I made that decision,\u201d Trump said. Iran had enriched uranium, though below weapons grade, and had accumulated enough fissile material that, if further enriched, could theoretically be used in several nuclear bombs, according to the UN nuclear watchdog. Iran says its nuclear program is peaceful and denies seeking nuclear weapons. Although the US and Iran have only traded occasional strikes in recent months, an F-16 jet fighter went down near the Strait of Hormuz on Friday. The pilot was rescued by an American drone boat, the Wall Street Journal and other media reported, and Trump told Fox News the pilot was \u201cin great shape.\u201d Reagan is one of the Republican Party\u2019s most venerated figures of modern times, having served two terms from 1981 to 1989. He died in 2004 aged 93. The Ronald Reagan Presidential Library in Simi Valley, about 50 miles (80 km) northwest of Los Angeles, has become a prominent venue for Republican politics and presidential campaigns. Though Trump had a friendly audience in the venue, outside stood a reminder that he was in a state that he lost by an average of 28 percentage points in three presidential campaigns: a sign depicting a large orange middle finger atop a hillside across the valley from the library.", "source": "Business Recorder", "url": "https://www.brecorder.com/news/40452249/trump-touts-us-industrial-revival-at-defence-forum"}, {"head": "Australian housing market suffers its worst downturn in four decades", "body": "SYDNEY: Australia\u2019s slump in home prices deepened in November after interest rate rises and tax changes condemned the market to its worst downturn in 40 years, with few signs the eight-month long slide is nearing an end. Figures on Tuesday from property data firm Cotality showed national home prices fell 1.7 percent in November from October, when they dropped by a downward revised 1.4 percent. That left values 8.5 percent below their April peak, wiping around AUSD81,000 (USD54,000) from the median dwelling value and marking Australia\u2019s biggest housing downturn since mid-1980s. House price weakness and its drag on the broader economy are one reason that markets are betting the Reserve Bank of Australia is done tightening after five rate rises this year, but a data centre investment boom is helping prop up growth and stoking inflation risks. \u201cFor now, high inflation remains the more pressing problem for the RBA, but weaker growth and the associated rise in unemployment will see it move to rate cuts in the second half of next year,\u201d said Shane Oliver, chief economist at AMP. He expected the drop in home prices would knock 1.5 percent off economic growth from negative wealth effects combined with the impact of the slump in property transactions. Sales volumes in the three months to November fell a whopping 28 percent from last year, Cotality estimated. Separate data on Tuesday showed Australia\u2019s current account deficit ballooned to its largest on record in the September quarter on surging imports of data equipment. Government spending rose broadly in the quarter, providing a modest lift to growth. All up, the economy is expected to have expanded 0.5 percent in the third quarter, leaving the annual rate steady at a respectable 2.1 percent, according to data due on Wednesday, around the 2 percent pace the RBA sees as the economy\u2019s long-run speed limit. FAST AND FURIOUS FALLS Decades of low interest rates and generous tax breaks have supercharged property prices, lifting the value of Australia\u2019s residential stock above AUSD12 trillion (USD8 trillion), more than four times the annual economic output. National house prices surged over 60 percent in the past decade, with Sydney the world\u2019s second-least affordable market after Hong Kong. But the boom is coming to an abrupt halt. Tax changes also took the heat out of a booming market as the government removed generous tax breaks for property investors to help first home buyers, who now face the hurdle of much higher borrowing costs.", "source": "Business Recorder", "url": "https://www.brecorder.com/news/40452253/australian-housing-market-suffers-its-worst-downturn-in-four-decades"}, {"head": "International Governments Condemn India-Sponsored Attack on Reko Diq Project", "body": "Several international governments have condemned the India-sponsored terrorist attack on the Reko Diq mining project in Balochistan\u2019s Chagai district, which claimed the lives of eight people, including one Australian and two South African nationals. Saudi Arabia, Kuwait, Bahrain, Jordan, South Africa and Canada have issued official statements denouncing the attack on the project\u2019s workers\u2019 camp, while the British High Commissioner in Pakistan has also expressed concern. The government said terrorists of Fitna-ul-Hindustan killed three foreign employees and five Pakistanis after taking them hostage at the camp. All seven terrorists were killed in a rescue and clearance operation in which more than 1,000 employees were evacuated, while one soldier was martyred. Saudi Arabia\u2019s Ministry of Foreign Affairs expressed the Kingdom\u2019s \u201cstrong condemnation and denunciation\u201d of the armed attack targeting the camp housing workers at the Reko Diq mine. The Kingdom said it rejects all forms of violence and terrorism and the targeting of civilians and innocent people, calling such criminal acts contrary to all humanitarian values and principles. It extended its condolences to the families of the victims and to the government and people of Pakistan.\n\nBarrick said all operations at Reko Diq have been suspended. The Canadian mining company confirmed that four of its employees and four contractors were killed in the terrorist attack on the project in Balochistan\u2019s Chagai district. In a statement issued on Saturday, the company said the families of the victims have been notified and it is working to support them in partnership with their respective home governments. \u201cWe condemn this horrific attack and are devastated by the loss of our colleagues,\u201d said Mark Hill, Barrick\u2019s President and Chief Executive Officer. \u201cNo words can express the heartbreak of the families who have lost those they love, and we are doing everything we can to support them.\u201d Barrick said colleagues who were injured are receiving medical care, and the company is working with Pakistani authorities to secure all its remaining personnel. \u201cThe safety and security of our people is our immediate and top priority,\u201d the company said.\n\nThree foreign nationals and five Pakistanis were killed after terrorists stormed the Reko Diq mining project camp in Balochistan\u2019s Chagai district and took them hostage, the government said on Saturday. In an official statement, the government said terrorists belonging to the Indian-sponsored Fitna-ul-Hindustan tried to enter the camp on the night of December 4-5 with the aim of taking hostages, particularly foreigners employed there. According to the statement, a quick response from the camp\u2019s security meant the attackers could only take some locals and a few foreigners hostage. After making propaganda videos, they killed three foreign employees and five Pakistanis \u201cin cold blood and haste.\u201d The Foreign Office said the foreign victims included one Australian and two South African nationals. The Special Service Group (SSG) of the Pakistan Army then launched a hostage rescue and clearance operation and evacuated more than 1,000 employees without any casualties, the government said.\n\nMilitants took around two dozen people hostage at a vast project half owned by a Canadian company. Three foreigners were among those killed.", "source": "ProPakistani \u00b7 Business Desk", "url": "https://propakistani.pk/2026/12/06/international-governments-condemn-india-sponsored-attack-on-reko-diq-project/"}, {"head": "OpenAI, Anthropic speed up efforts to prevent cryptography attacks", "body": "Anthropic and OpenAI said on Saturday they are speeding up implementation of safeguards on their commercially available and internal AI models to prevent them from being used to attack the cryptography that protects the internet. The move comes after the companies in testing discovered weaknesses in the cryptography, the encoding that keeps data secure. In line with US government guidance, the companies said in a joint statement they strongly support a move to new standards of cryptography called Anthropic and Earlier this week, the US National Security Agency warned that recent discoveries by leading AI companies posed a \u201csignificant threat\u201d to cryptographic systems that protect sensitive information across a wide range of digital services. Other measures the companies are taking include restricting access to their cryptographic research, tightening security around their most advanced models and withholding details about the methods used to uncover the weaknesses. A coalition of major US technology companies, including OpenAI, Anthropic, Apple, Google, Oracle and Cloudflare, called for speedier adoption of advanced encryption designed to withstand attacks from future quantum computers.", "source": "Dawn Latest News", "url": "https://www.dawn.com/news/2049246/openai-anthropic-speed-up-efforts-to-prevent-cryptography-attacks"}]}, {"id": 6, "desk": "Sport, Science, Books & Ideas", "category": "Monday Night Football & Astrophysics", "readTime": "4 min read", "date": "SUNDAY, DECEMBER 06, 2026", "headline": "Man Utd end winless run after protest delays kickoff, Man City and Liverpool slip up in EPL", "deck": "Manchester United beat Coventry City 3-1 for their first Premier League win since August after the kick-off was delayed for 95 minutes by a protest against the club\u2019s owners, which stopped the team bus from leaving the club\u2019s training ground on Saturday.", "hero_source": "Dawn Sport Desk", "hero_url": "https://www.dawn.com/news/2049362/man-utd-end-winless-run-after-protest-delays-kickoff-man-city-and-liverpool-slip-up-in-epl", "author": "Eyewitness Sports & Scientific Desk", "authorRole": "Match Centre Analysis", "body": ["The latest embarrassing twist in United\u2019s woeful start to the season underlined the plight of the 20-time English champions, but the players responded well to the disruption to hand new manager Mauricio Pochettino his first league points. When the game finally kicked off at 4:35pm (1635 GMT), United flew out of the blocks with Matheus Cunha scoring twice in the opening 10 minutes from assists by skipper Bruno Fernandes, who added a third before the interval. Coventry responded after the break through a Jack Rudoni penalty but a jittery United held firm. \u201cThe players deserve the credit,\u201d Pochettino, who replaced Michael Carrick last month, said. \u201cIt wasn\u2019t the way you dream to prepare the game. I think they dealt so well with this situation.\u201d Victory lifted United one place to 18th with 11 points, one point behind Ipswich Town, who sit just above the relegation zone after they went down 2-1 at Leeds United, who are up to fifth and now a point ahead of Brentford.", "Elsewhere on Saturday, it proved a productive day for leaders Arsenal despite the fact they were not playing, as Manchester City and Liverpool both stumbled. Second-placed City missed the chance to cut Arsenal\u2019s lead to one point as they conceded late in a 1-1 draw at Brentford, while third-placed Liverpool lost 3-0 at Chelsea after Bradley Barcola was sent off for a second booking on the hour. ' /> Brighton and Hove Albion, who are fourth, could only draw 0-0 at Nottingham Forest. Arsenal face north London rivals Tottenham Hotspur on Sunday when they can reopen a six-point lead. Farcical fashion The day had begun in farcical fashion for United, with Pochettino and his squad effectively trapped inside the club\u2019s Carrington training HQ by around 100 protesters wearing black masks and face coverings. Video images from outside Carrington appeared to show Pochettino speaking with protesters and police officers at the gate, and police pushing protesters back from the gates. United\u2019s team bus was eventually able to make the seven-mile journey to Old Trafford, with the players reaching the stadium at around 3.30pm (1530 GMT). Police said at least two officers were injured during altercations, with one arrest being made."], "quote": "Universal physical triggers govern cosmic particle jets across all mass scales, demonstrating nature's structural invariance. \u2014 Nature Astronomy", "secondary_title": "NFL Reconstructions, Space Telescopes & Pro Bono Legal Desk", "secondary_items": [{"head": "Premier League Result \u2014 Aston Villa 3 vs Crystal Palace 3 (Full Time)", "body": "Aston Villa recovered from three goals down with eleven minutes remaining to draw 3-3 with Crystal Palace in their Premier League fixture at Villa Park, a scoreline that capped one of the most dramatic finishes of the domestic campaign. Palace appeared in complete control of the contest, having built a commanding three-goal advantage, before Villa produced a late surge that stripped the visiting side of all three points and forced the share of the spoils at full time.\n\nThe timing of the turnaround underlined its rarity: with Palace leading 3-0 and the match deep into its closing stages, Villa scored three times inside the final eleven minutes to salvage a point that had seemed beyond them. The collapse transformed what was shaping up as a routine away victory into a chastening finish for Palace, who were left to reflect on points surrendered in the dying moments, while the home crowd greeted the equaliser as the product of persistence rather than fortune.\n\nThe result carries weight for both clubs within an active domestic championship race, with full match statistics, player ratings and updated fixture tables reflecting the standings as the season progresses. For Villa, the point stands as evidence of resilience deep into the campaign; for Palace, it is a reminder that in the Premier League no advantage, however comfortable, is settled until the final whistle.", "source": "ESPN Scoreboard Wire", "url": "https://espn.com/soccer/scoreboard"}, {"head": "Chelsea impress in victory over 10-man Liverpool", "body": "Chelsea cruised to a 3-0 victory over 10-man Liverpool at Stamford Bridge, registering successive Premier League wins for the first time since mid-October. The hosts turned in a controlled, confident display, scoring three times without reply and never allowing the contest to slip from their grip in front of their home crowd.\n\nLiverpool's evening unravelled once they were reduced to ten men, the dismissal compounding an already demanding away assignment. Chelsea made the extra space count, pairing their cutting edge in the final third with the discipline required to preserve a clean sheet, while the visitors left west London without a point and with pressing questions over their defensive structure.\n\nThe result carries significant momentum implications for both sides. Chelsea have now strung together back-to-back league victories for the first time since mid-October, a marker of growing consistency at a pivotal stage of the campaign, while Liverpool must regroup quickly after a defeat that underlined how heavily a red card can weigh in a fixture of this stature.", "source": "BBC Sport Wire", "url": "https://www.bbc.co.uk/sport/football/videos/cwp802gmzl7qo?at_medium=RSS&at_campaign=rss"}, {"head": "Esposito saves Inter in 4-4 draw at Frosinone, Napoli lose in Serie A", "body": "Francesco Pio Esposito scored a stoppage-time equaliser as Inter Milan fought back from three goals down to claim a dramatic 4-4 draw away to Frosinone on a day of upsets in Serie A, as Lecce beat Napoli and Monza stunned Como. Frosinone looked set for a famous win after going 4-1 up by half-time against the champions, but Esposito\u2019s second-half introduction proved pivotal. The Italy international pulled one back in the 73rd minute, but Inter broke the home crowd\u2019s hearts with two goals in two minutes after the clock hit 90, with Luis Henrique striking before Esposito headed in the leveller. ' /> \u201cWe have work to do. We alternate between clean sheets and conceding a lot of goals,\u201d Inter coach Cristian Chivu told DAZN. \u201cMistakes can happen, but we need to react and fill the gaps that are appearing in various matches. There is no other way.\u201d It has been a weekend of shocks so far, after Roma suffered their first league defeat of the season to Bologna on Friday, Como fell 2-0 in Monza, and Napoli were beaten 1-0 at home to Lecce. Inter drew level with second-placed Roma on 33 points, and moved two points behind leaders Lazio, who face Atalanta on Sunday. Frosinone are sixth on 24 points, five behind Como. Inter headed to the Stadio Benito Stirpe after three wins in a row in all competitions, but familiar defensive issues showed up after just two minutes. Fars Ghedjemis was left alone in the box for a tap-in, but Inter soon levelled when Marcus Thuram found the bottom corner. Anthony Oyono\u2019s powerful shot restored Frosinone\u2019s lead before Tomas Bobcek, who scored a hat-trick on his first Serie A start a week ago, lashed in a fierce strike. ' /> Alessio Zerbin made it four on the brink of half-time by heading in from a corner, but Esposito pulled one back in the 73rd minute. Frosinone looked set for a seventh consecutive home league win until a remarkable final few minutes unfolded as Luis Henrique and Esposito struck in the space of a minute. It was Inter\u2019s second 4-4 away draw in a row in Serie A, having earned the same result against Atalanta, and left coach Chivu with plenty to ponder ahead of Wednesday\u2019s Champions League trip to Borussia Dortmund.", "source": "Dawn Sport Desk", "url": "https://www.dawn.com/news/2049384/esposito-saves-inter-in-4-4-draw-at-frosinone-napoli-lose-in-serie-a"}, {"head": "Tiger Woods shows improvement by firing 73 in golf comeback", "body": "Tiger Woods showed signs of regaining form in his return to competitive golf after more than two years, firing a one-over-par 73 on Saturday at the PGA Tour\u2019s Hero World Challenge. The 15-time major champion, playing in his first tournament since missing the cut at the 2024 British Open, made three birdies in a bogey-free last 10 holes after three bogeys, a birdie and a double bogey in the first eight. \u201cI felt like my game wasn\u2019t as sharp, but it felt easier to score,\u201d Woods said. \u201cOverall, I felt better with my game; I felt better with my touch. My senses are starting to come back again.\u201d Woods found 11 of 13 fairways and eight of 18 greens in regulation. He is fourth in driving distance for the week at 309.5 yards. \u201cI still have a little bit of my fastball left, which is nice. I\u2019m still able to hit most of my shots, and quite frankly I just need to clean it up,\u201d Woods said. Woods, who stepped away from golf in March after an auto accident, began his latest comeback with rounds of 77 and 75 but was solid on Saturday to stand on nine-over 225 for 54 holes at Albany Golf Club in the Bahamas. \u201cThese are things I haven\u2019t done. It\u2019s different conditions than I remember,\u201d Woods said. \u201cOverall, man it has been great to be back out here playing again.\u201d The 50-year-old American, whose 82 career PGA Tour titles match Sam Snead for the all-time record, remained last and struggled to find his game. \u201cIt\u2019s weird because I\u2019m normally good at processing a lot of information out here on the golf course, but it\u2019s just different,\u201d Woods said. \u201cI basically have probably taken for granted that I was able to take in and process so much information so quickly and seamlessly\u2026 Now I\u2019ve got to think through it.\u201d Woods calls this week a success just by playing but says more rounds will be needed to become competitive. \u201cIt\u2019s successful since I haven\u2019t played in two and a half years,\u201d Woods said. \u201cThat\u2019s two big major back operations since then and a blown Achilles trying to get ready for the Masters. To go through all of that and here we are, to me it\u2019s a success. \u201cI wish I had been sharper, yes. Do I need to be a hell of a lot sharper? Yes.", "source": "Dawn Sport Desk", "url": "https://www.dawn.com/news/2049389/tiger-woods-shows-improvement-by-firing-73-in-golf-comeback"}, {"head": "Australia coach McDonald says Bancroft in frame for Test selection", "body": "Australia coach Andrew McDonald insisted on Saturday that Cameron Bancroft remains in contention for a Test spot despite tensions with captain Pat Cummins over the \u201cSandpapergate\u201d scandal. The hosts have named a 13-man squad for the first Test against New Zealand in Perth on Wednesday, with a 14th player to be added following the current round of the domestic Sheffield Shield. Bancroft again telegraphed his quality with 100 for Western Australia on Friday against New South Wales in Sydney, his second century of the season. The 34-year-old was at the centre of the 2018 ball-tampering furore when he used sandpaper in a Test at Cape Town. Then-captain Steve Smith, David Warner and Bancroft were held responsible and banned, only for Usman Khawaja to reignite the issue last month by claiming the whole team knew. Cummins strenuously denied this in a marathon press conference, which left Bancroft feeling \u201cangry, betrayed and alone\u201d as he backed Khawaja\u2019s version of events. He has not played a Test since 2019 despite being among the Sheffield Shield\u2019s top run scorers and has speculated that \u201cunresolved tension\u201d had effectively ended his Test career. Chief selector George Bailey denied this last week and McDonald echoed those comments. \u201cIn our decision-making, everything that\u2019s happening outside of what we do doesn\u2019t factor in,\u201d McDonald told reporters in Perth. \u201cWe don\u2019t sit around a table and go \u2018Okay, the relationship of these two players is going to affect selection\u2019. \u201cHas it been held against Cameron? No, the answer to that is no. \u201cIf we feel as though Cameron is the best person to take this team forward and open the batting or wherever that may be \u2014 he\u2019s a top-order player and he\u2019s performing very well at the moment \u2014 we will pick Cameron.\u201d Bancroft was finally dismissed on Friday by veteran spinner Nathan Lyon, playing his first match since being axed from the international squad. The 39-year-old took five wickets. Bailey has left the door open for Lyon \u2014 the sixth leading wicket-taker of all time with 577 \u2014 with a five-red-ball series in India on spin-friendly tracks in January-February. Whether he plans to fight for his place or retire is still not known. \u201cI have had conversations with Nathan over the past few days,\u201d said McDonald. \u201cI like to think that those conversations are private and confidential, so it\u2019s not for me to sit here and tell you what we spoke about. \u201cI think Bails [Bailey] was, in terms of the direction for India, we would like to have that option available. So that\u2019s where we sit. Nothing\u2019s changed on that.\u201d", "source": "Dawn Sport Desk", "url": "https://www.dawn.com/news/2049244/australia-coach-mcdonald-says-bancroft-in-frame-for-test-selection"}, {"head": "Pro Bono Customs & Taxpayer Advisory Desk (Muhammad Iqbal Bhawana)", "body": "100% Gratis legal assistance for taxpayers facing Customs SCNs, Demand Notices, valuation disputes, or statutory appeals. Contact: WhatsApp +92 300 7698209 / +92 321 9211243 | Email: iqbalbhawana@gmail.com", "source": "Bhawana Tribune Legal Advisory Unit", "url": "https://wa.me/923007698209"}]}];
+const FORECAST_DATA = [{"date": "KARACHI PORT", "cond": "FAIR", "temp": "34\u00b0C / 25\u00b0C", "pop": "Port Karachi: Dwell normal \u00b7 Clear Fairways"}, {"date": "PORT QASIM", "cond": "CLEAR", "temp": "35\u00b0C / 24\u00b0C", "pop": "Turnaround < 18h \u00b7 Marine Telemetry Active"}, {"date": "LAHORE DRY PORT", "cond": "DRY & SUNNY", "temp": "32\u00b0C / 20\u00b0C", "pop": "Rail Freight Operational \u00b7 Customs Normal"}, {"date": "ISLAMABAD", "cond": "CLEAR", "temp": "30\u00b0C / 17\u00b0C", "pop": "FBR Telemetry & Interbank Flow Normal"}, {"date": "SKARDU & GILGIT", "cond": "CRISP AUTUMN", "temp": "21\u00b0C / 08\u00b0C", "pop": "100% On-time flights \u00b7 Doppler Radar Active"}];
+let activeDeskId = 1;
+
+// Render Weather & Logistics Bar
+function renderWeatherBar() {
+  try {
+    const wGrid = document.getElementById('weatherGrid');
+    if (!wGrid) return;
+    const items = Array.isArray(FORECAST_DATA) ? FORECAST_DATA : (FORECAST_DATA && typeof FORECAST_DATA === 'object' ? [FORECAST_DATA] : []);
+    if (!items || items.length === 0) {
+      if (wGrid.parentElement) wGrid.parentElement.style.display = 'none';
+      return;
+    }
+    wGrid.innerHTML = items.map(it => `
+      <div class="weather-card">
+        <div class="weather-date-cond">
+          <span>${it.date || it.city || 'OBSERVATION'}</span>
+          <span style="color: #fbbf24;">${it.cond || it.condition || ''}</span>
+        </div>
+        <div class="weather-temp">${it.temp || (it.high ? `${it.high} / ${it.low}` : '')}</div>
+        <div class="weather-pop">${it.pop || it.condition || ''}</div>
+      </div>
+    `).join('');
+  } catch (err) {
+    console.warn("weather bar notice:", err);
+  }
+}
+try {
+  renderWeatherBar();
+} catch (e) {
+  console.warn("weather bar init notice:", e);
+}
+
+function unescapeText(val) {
+  return String(val == null ? '' : val)
+    .replace(/\\+r\\+n/g, '\n')
+    .replace(/\\+[nr]/g, '\n')
+    .replace(/\\+t/g, ' ')
+    .replace(/\\+(["'])/g, '$1')
+    .replace(/\r\n/g, '\n')
+    .replace(/\r/g, '\n');
+}
+
+function splitParas(val) {
+  const raw = Array.isArray(val) ? val : [val];
+  const out = [];
+  for (const chunk of raw) {
+    const cleaned = unescapeText(chunk).trim();
+    if (!cleaned) continue;
+    const parts = cleaned.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+    if (parts.length === 1 && parts[0].includes('\n')) {
+      for (const ln of parts[0].split('\n').map(s => s.trim()).filter(Boolean)) out.push(ln);
+    } else {
+      for (const p of parts) out.push(p);
+    }
+  }
+  return out;
+}
+
+function renderParagraphsHtml(val) {
+  return splitParas(val).map(p => `<p>${p}</p>`).join('');
+}
+
+function dedupeDeckBody(deck, bodyVal) {
+  const cleanDeck = unescapeText(deck || '').trim();
+  const paras = splitParas(bodyVal);
+  const norm = s => String(s || '').toLowerCase().replace(/[^\w\u0600-\u06FF]+/g, ' ').trim();
+  if (cleanDeck && paras.length > 0) {
+    const dn = norm(cleanDeck);
+    const p0n = norm(paras[0]);
+    if (dn === p0n || (dn.length >= 24 && p0n.startsWith(dn)) || (p0n.length >= 24 && dn.startsWith(p0n))) {
+      if (paras.length >= 2) {
+        return { deck: paras[0].length >= cleanDeck.length ? paras[0] : cleanDeck, body: paras.slice(1) };
+      }
+      return { deck: '', body: [paras[0].length >= cleanDeck.length ? paras[0] : cleanDeck] };
+    }
+  }
+  return { deck: cleanDeck, body: paras };
+}
+
+function buildDeskCardHtml(d, showNav = true) {
+  const heroSplit = dedupeDeckBody(d.deck, d.body);
+  let editorialHtml = '';
+  if (d.editorial) {
+    const edSplit = dedupeDeckBody(d.editorial.deck, d.editorial.paragraphs);
+    editorialHtml = `
+      <section class="editorial-special" aria-label="Editorial">
+        <div class="editorial-special-kicker" style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: #9a6b16; margin-bottom: 6px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">EDITORIAL</div>
+        <div class="editorial-special-title">${unescapeText(d.editorial.title)}</div>
+        ${edSplit.deck ? `<div class="editorial-special-deck">${edSplit.deck}</div>` : ''}
+        <div class="editorial-special-body">
+          ${edSplit.body.map(p => `<p>${p}</p>`).join('')}
+        </div>
+      </section>
+    `;
+  }
+
+  let secondaryHtml = '';
+  if (d.secondary_items && d.secondary_items.length > 0) {
+    secondaryHtml = `
+      <div class="secondary-section">
+        <div class="secondary-heading">${d.secondary_title}</div>
+        <div class="secondary-grid">
+          ${d.secondary_items.map(it => `
+            <div class="secondary-card" ${it.url ? `onclick="window.open('${it.url}', '_blank', 'noopener,noreferrer')"` : ''} style="${it.url ? 'cursor: pointer;' : ''}" title="Click to view original source dispatch">
+              <div>
+                <div class="card-head">
+                  ${it.url ? `<a href="${it.url}" target="_blank" rel="noopener noreferrer" class="card-head-link" onclick="event.stopPropagation()">${unescapeText(it.head)} <span class="ext-link-arrow">↗</span></a>` : unescapeText(it.head)}
+                </div>
+                <div class="card-body">${renderParagraphsHtml(it.body)}</div>
+              </div>
+              <div class="card-source">${it.url ? `<a href="${it.url}" target="_blank" rel="noopener noreferrer" class="source-link" onclick="event.stopPropagation()">${it.source} ↗</a>` : it.source}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <article class="desk-card" id="deskCard-${d.id}">
+      <div class="meta-row">
+        <span class="tag-pill">${d.desk}</span>
+        <span class="category-pill">${d.category}</span>
+        <span class="date-text">${d.date} • ${d.readTime}</span>
+      </div>
+
+      <section class="hero-story-block" aria-label="Lead Story">
+        <h2 class="hero-headline">${d.hero_url ? `<a href="${d.hero_url}" target="_blank" rel="noopener noreferrer" class="hero-headline-link" title="Click to view original source dispatch">${unescapeText(d.headline)} <span class="ext-link-arrow">↗</span></a>` : unescapeText(d.headline)}</h2>
+        ${heroSplit.deck ? `<p class="hero-deck">${heroSplit.deck}</p>` : ''}
+
+        <div class="hero-body">
+          ${heroSplit.body.map(p => `<p>${p}</p>`).join('')}
+        </div>
+
+        ${d.hero_source ? `
+        <div class="hero-source" style="margin: -10px 0 24px 0; font-size: 13px; color: #a1a1aa; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+          Source: ${d.hero_url ? `<a href="${d.hero_url}" target="_blank" rel="noopener noreferrer" style="color: #cda851; text-decoration: none; border-bottom: 1px dotted rgba(205,168,81,0.6); font-weight: 600;">${d.hero_source} ↗</a>` : d.hero_source}
+        </div>
+        ` : ''}
+
+        <blockquote class="quote-box">
+          <p class="quote-text">"${d.quote}"</p>
+          <cite class="quote-author">— ${d.author}, ${d.authorRole}</cite>
+        </blockquote>
+      </section>
+
+      ${editorialHtml}
+
+      ${secondaryHtml}
+
+      ${d.id === 6 ? `
+      <section class="legal-disclaimer-card">
+        <div class="legal-disclaimer-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          Publisher's Legal Notice · AI Generation & Limitation of Liability
+        </div>
+        <p class="legal-disclaimer-text">
+          <b>Wholly Artificially Generated:</b> <i>Bhawana Tribune</i> is an experimental, non-profit digital newspaper wholly artificially generated by automated multi-agent artificial intelligence pipelines without any manual intervention, modification, or pre-publication curation by the named editor.
+        </p>
+        <p class="legal-disclaimer-text">
+          <b>Source Attribution & Disclaimers:</b> Diligent efforts have been made to attribute all news items, regulatory summaries, gazette notifications, market telemetry, and scientific briefs to original sources via verified interactive hyperlinks. Neither the editor, the publisher, nor the automated multi-agent pipeline assumes any legal liability or warranty for inaccuracies, omissions, third-party claims, or temporal shifts in source records. Readers and corporate entities must verify statutory SROs and compliance deadlines independently with official government gazettes.
+        </p>
+        <p class="legal-disclaimer-text">
+          <b>Non-Commercial Status:</b> Published strictly for non-profit research, public educational awareness, and technology benchmarking.
+        </p>
+
+        <div style="margin-top: 24px; padding-top: 20px; border-top: 1px dashed rgba(217, 119, 6, 0.3);">
+          <div class="legal-disclaimer-title" style="font-size: 15px;">
+            Pro Bono Customs & Taxpayer Advisory Desk · Muhammad Iqbal Bhawana
+          </div>
+          <p class="legal-disclaimer-text">
+            <b>Gratis Assistance on Customs & Taxation:</b> Any taxpayer, importer, exporter, industrialist, or clearing agent having issues regarding Pakistan Customs or Federal/Provincial taxation matters (including issuance of Show Cause Notices [SCNs], Demand Notices, valuation disputes, input tax adjustments, SRO interpretations, or statutory appeals) is invited to reach out directly to Muhammad Iqbal Bhawana for guidance.
+          </p>
+          <div class="advisory-gratis-pill">100% GRATIS · PURELY PRO BONO · NO FEE OR CHARGE EVER LEVIED</div>
+          <div class="legal-contacts-row">
+            <span><b>WhatsApp:</b> <a href="https://wa.me/923007698209" target="_blank">+92 300 7698209</a> &nbsp;|&nbsp; <a href="https://wa.me/923219211243" target="_blank">+92 321 9211243</a></span>
+            <span><b>Email:</b> <a href="mailto:iqbalbhawana@gmail.com">iqbalbhawana@gmail.com</a></span>
+            <span><b>Jurisprudence:</b> Dedicated to transparent tax jurisprudence, compliance advocacy, and public legal education.</span>
+          </div>
+        </div>
+      </section>
+      ` : ''}
+
+      ${showNav ? `
+      <div style="display: flex; justify-content: space-between; margin-top: 36px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08);">
+        <button class="nav-btn" onclick="renderDesk(${d.id === 1 ? 6 : d.id - 1})">
+          ← Previous Desk (0${d.id === 1 ? 6 : d.id - 1})
+        </button>
+        <button class="nav-btn" onclick="renderDesk(${d.id === 6 ? 1 : d.id + 1})">
+          Next Desk (0${d.id === 6 ? 1 : d.id + 1}) →
+        </button>
+      </div>
+      ` : ''}
+    </article>
+  `;
+}
+
+function renderDesk(id) {
+  try {
+    activeDeskId = id;
+    const urduLink = document.getElementById('urduSwitchLink');
+    if (urduLink) {
+      urduLink.href = `./urdu.html?desk=${id}`;
+    }
+
+    // Update pills
+    const pillsContainer = document.getElementById('deskPills');
+    if (pillsContainer) {
+      const deskButtons = DESKS.map(item => `
+        <button class="desk-pill ${item.id === id ? 'active' : ''}" onclick="renderDesk(${item.id})">
+          Desk 0${item.id} • ${item.category}
+        </button>
+      `).join('');
+      const allButton = `
+        <button class="desk-pill ${id === 'all' ? 'active' : ''}" onclick="renderDesk('all')" style="border-color: #d97706; background: ${id === 'all' ? '#d97706' : 'rgba(217,119,6,0.15)'}; color: ${id === 'all' ? '#000' : '#fbbf24'}; font-weight: 800;">
+          ✦ All 6 Desks (Complete Broadsheet)
+        </button>
+      `;
+      pillsContainer.innerHTML = deskButtons + allButton;
+    }
+
+    const stage = document.getElementById('deskStage');
+    if (!stage) return;
+
+    if (id === 'all') {
+      stage.innerHTML = DESKS.map(d => buildDeskCardHtml(d, false)).join('<div style="height: 32px; border-bottom: 2px dashed rgba(217, 119, 6, 0.35); margin-bottom: 32px;"></div>');
+    } else {
+      const numId = typeof id === 'number' ? id : parseInt(id, 10);
+      const d = DESKS.find(item => item.id === numId) || DESKS[0];
+      stage.innerHTML = buildDeskCardHtml(d, true);
+    }
+  } catch (err) {
+    console.error("Critical error in renderDesk:", err);
+  }
+}
+
+// Initialize with URL parameter support
+try {
+  const urlParams = new URLSearchParams(window.location.search);
+  const paramDesk = urlParams.get('desk');
+  if (paramDesk === 'all') {
+    activeDeskId = 'all';
+  } else {
+    const parsed = parseInt(paramDesk || '1', 10);
+    if (!isNaN(parsed) && parsed >= 1 && parsed <= 6) {
+      activeDeskId = parsed;
+    }
+  }
+  renderDesk(activeDeskId);
+} catch (e) {
+  console.error("Initialization error:", e);
+  renderDesk(1);
+}
+</script>
+
+</body>
+</html>
