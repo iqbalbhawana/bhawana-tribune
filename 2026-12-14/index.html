@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhawana Tribune — Serene Web-Magazine Edition (MONDAY, DECEMBER 14, 2026)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400;1,600;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #060a12;
+    color: #e2e8f0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+    padding: 24px 16px 64px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  /* Top Masthead */
+  .masthead {
+    background: linear-gradient(180deg, #0b1326 0%, #080e1e 100%);
+    border: 1px solid rgba(217, 119, 6, 0.35);
+    border-radius: 28px;
+    padding: 32px 40px;
+    margin-bottom: 28px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .masthead-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 20px;
+  }
+
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .seal-svg {
+    width: 64px;
+    height: 64px;
+    filter: drop-shadow(0 4px 12px rgba(217, 119, 6, 0.4));
+  }
+
+  .brand-title {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #f8fafc;
+    line-height: 1;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  }
+
+  .brand-tagline {
+    font-size: 13px;
+    font-weight: 600;
+    color: #f59e0b;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  .edition-badge {
+    background: rgba(217, 119, 6, 0.12);
+    border: 1px solid rgba(217, 119, 6, 0.4);
+    color: #fbbf24;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 18px;
+    border-radius: 9999px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-family: monospace;
+  }
+
+  .lang-switcher {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(15, 26, 54, 0.85);
+    border: 1px solid rgba(217, 119, 6, 0.4);
+    padding: 4px;
+    border-radius: 9999px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  }
+
+  .lang-btn {
+    padding: 6px 16px;
+    border-radius: 9999px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .lang-btn.active {
+    background: #f59e0b;
+    color: #050a14;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
+  }
+
+  .lang-btn.inactive {
+    color: #94a3b8;
+  }
+
+  .lang-btn.inactive:hover {
+    color: #fbbf24;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  /* Navigation Pills */
+  .desk-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .desk-pill {
+    background: #0d172e;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #94a3b8;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .desk-pill:hover {
+    border-color: rgba(245, 158, 11, 0.5);
+    color: #f8fafc;
+  }
+
+  .desk-pill.active {
+    background: #f59e0b;
+    border-color: #f59e0b;
+    color: #050a14;
+    font-weight: 800;
+    box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
+  }
+
+  /* Active Desk Hero Showcase */
+  .desk-card {
+    background: linear-gradient(180deg, #091024 0%, #060b18 100%);
+    border: 1px solid rgba(217, 119, 6, 0.28);
+    border-radius: 32px;
+    padding: 48px 56px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .desk-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, rgba(217, 119, 6, 0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .meta-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .tag-pill {
+    background: #f59e0b;
+    color: #050a14;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 6px 14px;
+    border-radius: 9999px;
+  }
+
+  .category-pill {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #fbbf24;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 9999px;
+  }
+
+  .date-text {
+    color: #94a3b8;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .hero-headline {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #ffffff;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+  }
+
+  .hero-deck {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-style: italic;
+    color: #cbd5e1;
+    line-height: 1.6;
+    border-left: 3.5px solid #f59e0b;
+    padding-left: 20px;
+    margin-bottom: 32px;
+  }
+
+  .hero-body {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    color: #e2e8f0;
+    font-size: 17.5px;
+    line-height: 1.85;
+    margin-bottom: 36px;
+  }
+
+  /* Quote Callout Box */
+  .quote-box {
+    background: rgba(3, 7, 18, 0.85);
+    border: 1px solid rgba(217, 119, 6, 0.35);
+    border-radius: 20px;
+    padding: 28px 32px;
+    margin: 32px 0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+
+  .quote-text {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: 21px;
+    color: #fde68a;
+    line-height: 1.5;
+  }
+
+  .quote-author {
+    font-size: 13.5px;
+    color: #94a3b8;
+    margin-top: 10px;
+    font-style: normal;
+    display: block;
+    letter-spacing: 0.5px;
+  }
+
+  /* Page 1 Standalone Founder's Editorial Special Box (Distinct Playfair Display + Lora Typography & Royal Burgundy-Gold Accent) */
+  .editorial-special {
+    background: linear-gradient(180deg, rgba(28, 18, 28, 0.94) 0%, rgba(15, 23, 42, 0.95) 100%);
+    border: 2px solid #d97706;
+    border-top: 6px solid #9f1239;
+    border-radius: 20px;
+    padding: 36px 40px;
+    margin: 36px 0;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+  }
+
+  .editorial-special-title {
+    font-family: 'Playfair Display', 'Cinzel', Georgia, serif;
+    font-size: 26px;
+    color: #fcd34d;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    margin-bottom: 10px;
+  }
+
+  .editorial-special-deck {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 20px;
+    font-style: italic;
+    color: #fde68a;
+    border-left: 3px solid #d97706;
+    padding-left: 14px;
+    margin-bottom: 22px;
+    line-height: 1.5;
+  }
+
+  .editorial-special-body p {
+    font-family: 'Lora', Georgia, serif;
+    margin-bottom: 15px;
+    font-size: 16.8px;
+    line-height: 1.85;
+    color: #f8fafc;
+  }
+
+  /* Secondary Items Grid */
+  .secondary-section {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 36px;
+    margin-top: 40px;
+  }
+
+  .secondary-heading {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #f59e0b;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .secondary-heading::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(217, 119, 6, 0.3);
+  }
+
+  .secondary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  .secondary-card {
+    background: rgba(13, 23, 46, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 20px;
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.2s ease;
+  }
+
+  .secondary-card:hover {
+    border-color: rgba(245, 158, 11, 0.4);
+    transform: translateY(-2px);
+  }
+
+  .card-head {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.35;
+    margin-bottom: 12px;
+  }
+
+  .card-body {
+    font-size: 14.5px;
+    color: #94a3b8;
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .card-body p {
+    margin-bottom: 10px;
+  }
+
+  .card-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  .card-source {
+    font-size: 12px;
+    font-weight: 600;
+    color: #f59e0b;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: monospace;
+  }
+
+  /* Legal Disclaimer & Limitation of Liability Banner (Desk 6) */
+  .legal-disclaimer-card {
+    background: linear-gradient(180deg, #0b1328 0%, #070d1c 100%);
+    border: 1px solid rgba(217, 119, 6, 0.4);
+    border-left: 4px solid #d97706;
+    border-radius: 20px;
+    padding: 30px 36px;
+    margin-top: 40px;
+  }
+
+  .legal-disclaimer-title {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 17px;
+    color: #fbbf24;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .legal-disclaimer-text {
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: #cbd5e1;
+    margin-bottom: 12px;
+  }
+
+  .legal-disclaimer-text b {
+    color: #f1f5f9;
+  }
+
+  .advisory-gratis-pill {
+    display: inline-block;
+    background: rgba(217, 119, 6, 0.15);
+    border: 1px solid #d97706;
+    color: #fbbf24;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 4px 14px;
+    border-radius: 9999px;
+    margin: 10px 0 14px;
+    text-transform: uppercase;
+  }
+
+  .legal-contacts-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 13px;
+    color: #94a3b8;
+    margin-top: 10px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .legal-contacts-row a {
+    color: #38bdf8;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .legal-contacts-row a:hover {
+    text-decoration: underline;
+  }
+
+  /* Footer Navigation */
+  .footer-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 13px;
+    color: #64748b;
+  }
+
+  .nav-btn {
+    background: #0f1a36;
+    border: 1px solid rgba(217, 119, 6, 0.3);
+    color: #fbbf24;
+    padding: 10px 22px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .nav-btn:hover {
+    background: #f59e0b;
+    color: #050a14;
+  }
+
+  /* Interactive News Links & External Icons */
+  .hero-headline-link {
+    color: #ffffff;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    display: inline;
+  }
+  .hero-headline-link:hover {
+    color: #fbbf24;
+    text-shadow: 0 0 14px rgba(245, 158, 11, 0.4);
+  }
+  .card-head-link {
+    color: #ffffff;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  .card-head-link:hover {
+    color: #fbbf24;
+    text-decoration: underline;
+  }
+  .ext-link-arrow {
+    display: inline-block;
+    color: #f59e0b;
+    font-size: 0.82em;
+    margin-left: 5px;
+    transition: transform 0.2s ease;
+    font-weight: 700;
+  }
+  .secondary-card:hover .ext-link-arrow,
+  .hero-headline-link:hover .ext-link-arrow {
+    transform: translate(2px, -2px);
+  }
+  .source-link {
+    color: #cda851;
+    text-decoration: none;
+    border-bottom: 1px dotted rgba(205, 168, 81, 0.6);
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+  .source-link:hover {
+    color: #fbbf24;
+    border-bottom-color: #fbbf24;
+  }
+
+  /* Weather & Logistics Bar */
+  .weather-forecast-bar {
+    margin-top: 18px;
+    padding: 16px 22px;
+    background: rgba(10, 18, 38, 0.85);
+    border: 1px solid rgba(217, 119, 6, 0.3);
+    border-radius: 16px;
+    backdrop-filter: blur(8px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  .weather-bar-title {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #fbbf24;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .weather-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+  }
+  .weather-card {
+    background: rgba(15, 26, 54, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: all 0.2s ease;
+  }
+  .weather-card:hover {
+    border-color: rgba(217, 119, 6, 0.4);
+    background: rgba(18, 32, 68, 0.8);
+  }
+  .weather-date-cond {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    color: #f59e0b;
+    font-family: monospace;
+    letter-spacing: 0.5px;
+  }
+  .weather-temp {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .weather-pop {
+    font-size: 11px;
+    color: #94a3b8;
+    line-height: 1.4;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="masthead-header">
+      <div class="brand-group">
+        <svg class="seal-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="100" r="92" stroke="#d97706" stroke-width="3" fill="none"/>
+          <circle cx="100" cy="100" r="86" stroke="#b45309" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
+          <circle cx="100" cy="100" r="82" fill="#080e1e"/>
+          <line x1="68" y1="92" x2="132" y2="92" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+          <line x1="100" y1="65" x2="100" y2="138" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="100" cy="92" r="4" fill="#fbbf24"/>
+          <path d="M 52 148 Q 100 162 148 148 Q 138 160 100 162 Q 62 160 52 148 Z" fill="#d97706"/>
+          <text x="100" y="157" fill="#fbbf24" font-size="8" font-weight="bold" font-family="serif" text-anchor="middle" letter-spacing="1.2">VERITAS & LEX</text>
+        </svg>
+        <div>
+          <h1 class="brand-title">Bhawana Tribune</h1>
+          <div class="brand-tagline">Serene Web-Magazine Edition • Founder: Muhammad Iqbal Bhawana</div>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+        <div class="lang-switcher">
+          <span class="lang-btn active">English</span>
+          <a href="./urdu.html" class="lang-btn inactive" id="urduSwitchLink" title="اردو نستعلیق ایڈیشن میں پڑھیں">اردو</a>
+        </div>
+        <div class="edition-badge">MONDAY, DECEMBER 14, 2026</div>
+      </div>
+    </div>
+
+    <!-- Desk Navigation -->
+    <div class="desk-pills" id="deskPills">
+      <!-- Injected via JavaScript -->
+    </div>
+
+    <!-- Regional Logistics & Weather Forecast Bar -->
+    <div class="weather-forecast-bar">
+      <div class="weather-bar-title">
+        <span>⛅</span> REGIONAL WEATHER & PORT FREIGHT TELEMETRY · 5-DAY VERIFIED OBSERVATIONS
+      </div>
+      <div class="weather-grid" id="weatherGrid">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Desk Card Presentation Stage -->
+  <main id="deskStage">
+    <!-- Rendered dynamically -->
+  </main>
+
+  <footer class="footer-bar">
+    <div>Bhawana Tribune • Global Digital Sovereign Master Edition • Verified Gazette Ledger</div>
+    <div>100% Artificially Generated Open Access Research Journal</div>
+  </footer>
+</div>
+
+<script>
+const DESKS = [{"id": 1, "desk": "Customs, Revenue & Trade Strategy", "category": "Statutory Directive", "readTime": "4 min read", "date": "MONDAY, DECEMBER 14, 2026", "headline": "FBR warns of gas and electricity disconnection for sales tax registration defaulters in 2027", "deck": "ISLAMABAD: The Federal Board of Revenue (FBR) has warned that gas and electricity connections will be disconnected during 2027 for businesses that are required to register for sales tax but continue to operate unregistered.", "author": "Muhammad Iqbal Bhawana", "authorRole": "Senior Member, Pakistan Customs Service (Retd.) \u00b7 Founder", "hero_source": "PKRevenue.com Wire", "hero_url": "https://pkrevenue.com/fbr-sales-tax-non-registration-utility-disconnection-2027/", "body": ["The warning places utility severance at the centre of the revenue authority's enforcement posture for the coming year, alongside the registration obligations that have been clarified for taxpayers under the sales tax law.", "The power to disconnect is anchored in rule 150 of the Sales Tax Rules, 2006, which allows a collector to require a gas or electricity company to sever supply to the enterprise of an unregistered person found selling taxable goods. The underlying obligation flows from the Sales Tax Act, 1990, under which every person making a taxable supply in the course of furtherance of a business is liable to pay sales tax and must obtain registration with the FBR.", "The clarifications for 2027 set out who falls within the registration net: manufacturers, importers, exporters, distributors, wholesalers and retailers making taxable supplies of goods; persons whose taxable turnover crosses the prescribed threshold, which has remained at Rs 10 million for dealers in taxable goods; and persons otherwise specifically required to be registered under the statute, including commercial importers and retailers falling within specified classes. Units operating within regulated zones and special economic arrangements remain bound by the same registration discipline where they make taxable supplies.", "Non-registration carries consequences that extend well beyond the loss of utilities. An unregistered person cannot issue a tax invoice or lawfully charge the tax, is denied input tax adjustments on purchases, and remains exposed to penalties and audit action. Severance of a gas or electricity connection can halt manufacturing or commercial activity outright, and restoration of supply is conditional on completion of registration with the FBR, making the measure one of the sharpest instruments available to the tax administration.", "Registrations are processed through the FBR's Iris e-enrollment module, which issues a sales tax registration number and assigns the applicant to the applicable regime. The board's message for 2027 is that businesses falling within the registration net should complete the formalities in good time, as remaining outside the system will leave gas and electricity supply exposed to disconnection."], "quote": "A rupee dodged at the manifest is a rupee borrowed at 12 percent \u2014 classification fraud is monetary policy's silent accomplice.", "secondary_title": "Customs Valuation, SRO Gazettes & Tax Compliance Telemetry", "secondary_items": [{"head": "FBR updates Section 13 sales tax exemption rules for Tax Year 2027", "body": "Section 13 of the Sales Tax Act 1990 allows exemptions on specified goods and imports, while empowering the federal government to grant emergency tax relief through official notifications.\n\nThe Federal Board of Revenue (FBR) has updated the sales tax exemption provisions under Section 13 of the Sales Tax Act 1990 for Tax Year 2027, covering the period from July 1, 2026, to June 30, 2027.\n\nAccording to the updated legislation, supplies and imports of goods listed in the Sixth Schedule are exempt from sales tax, subject to conditions specified by the federal government.\n\nSection 13 also empowers the federal government to grant additional exemptions through notifications published in the official Gazette.\n\nSuch exemptions may be introduced when immediate action is required for national security, natural disasters, emergency situations involving national food security, or the implementation of bilateral and multilateral agreements.\n\nThe government may exempt specific supplies, imports or categories of goods from the whole or part of the sales tax otherwise payable, subject to prescribed conditions and limitations.\n\nThe law also allows exemptions granted through such notifications to take effect from an earlier date specified in the relevant notification.", "source": "PKRevenue.com Wire", "url": "https://pkrevenue.com/fbr-sales-tax-exemption-section-13-tax-year-2027/"}, {"head": "SBP monetary policy decision today: Markets expect 12% rate hold", "body": "The State Bank of Pakistan (SBP) is set to announce its monetary policy decision today, 14 December 2026, with financial markets broadly expecting the central bank to keep the policy rate unchanged at 12 percent. The verdict will be conveyed through the statement of the Monetary Policy Committee (MPC), which traders and analysts will examine closely for signals on the direction of interest rates over the coming months. Money market participants have largely converged on a pause, betting that the SBP will prefer continuity over a fresh adjustment at this juncture of the cycle.\n\nA decision to hold at 12 percent would keep the cost of borrowing steady for banks, bondholders and businesses, extending the stance that has underpinned calm conditions in the interbank market and in the pricing of government securities. In reaching its judgment, the MPC must weigh the inflation outlook against growth considerations, the stability of the external account and the financing needs of the federal government, while seeking to anchor expectations across the currency, money and debt markets.\n\nBeyond the rate call itself, attention will focus on the language of the MPC statement, particularly any assessment of demand conditions and the forward guidance offered on future adjustments. Whatever the outcome, the decision will be parsed by fixed-income desks for its implications for Treasury yields, the exchange rate and liquidity conditions, shaping expectations for the next policy review in the months ahead.", "source": "PKRevenue.com Wire", "url": "https://pkrevenue.com/sbp-monetary-policy-decision-december-14-2026/"}, {"head": "NADRA Warns Pakistanis Against Gerry\u2019s Unauthorized Services", "body": "The National Database and Registration Authority (NADRA) has warned overseas Pakistanis against paying private companies for preferential appointments for National Identity Cards for Overseas Pakistanis (NICOP) and passport services in London. In a public advisory, NADRA said certain private companies, including Gerry\u2019s, were reportedly offering appointments on payment of additional fees while displaying official Government of Pakistan insignia. 1/4Public Advisory for Overseas PakistanisCertain private companies, including Gerry\u2019s, are reportedly offering preferential NICOP and passport appointments in London for a fee and displaying official Government of Pakistan insignia.@MohsinnaqviC42 @MOIofficialGoP pic. \u2014 NADRA (@NadraPak) December 12, 2026 The authority clarified that neither NADRA nor the Ministry of Interior has authorized any private company to provide such services. NADRA advised overseas Pakistanis to obtain services only through designated official offices and authorized online platforms, including the PakID application.", "source": "ProPakistani \u00b7 National Desk", "url": "https://propakistani.pk/2026/12/14/nadra-warns-pakistanis-against-gerrys-unauthorized-services/"}, {"head": "Importing Australian Cows Into Pakistan Just Got More Expensive", "body": "Importing dairy cattle from Australia could become more expensive for Pakistani businesses after the Federal Board of Revenue (FBR) introduced new customs valuation benchmarks for imported Holstein-Friesian heifers, setting values between $1,800 and $3,425 per animal depending on breed quality and pregnancy status.\n\nThe new rates, issued through Valuation Ruling No. 2142/2026 by the Directorate General of Customs Valuation, will be used to assess the customs value of imported cattle. Importers whose declared values fall below the prescribed benchmarks could consequently face higher customs duty and tax assessments.\n\nUnder the ruling, commercial non-pregnant Holstein-Friesian heifers have been assigned a customs value of $1,800 per head, while commercial pregnant animals will be assessed at $2,300.\n\nFor pedigree animals, the customs value has been fixed at $1,905 per head for non-pregnant heifers and $2,400 for pregnant ones. Meanwhile, pure or elite non-pregnant animals have been valued at $2,900, rising to $3,425 for pregnant heifers.\n\nThe ruling follows complaints that importers were declaring Australian dairy cattle at values below prevailing international market prices. The matter was referred to the Directorate by the Collectorate of Customs (Appraisement-East), Karachi, after the Corporate Dairy Farmers Association raised concerns over the declared values.", "source": "ProPakistani \u00b7 Business Desk", "url": "https://propakistani.pk/2026/12/14/importing-australian-cows-into-pakistan-just-got-more-expensive/"}, {"head": "Montgomery appointed next British HC to Pakistan", "body": "Dr Richard Montgomery has been appointed as the next British high commissioner to Pakistan and will assume his responsibilities in January 2027, replacing Jane Marriott. According to a statement issued by the United Kingdom\u2019s Foreign, Commonwealth and Development Office (FCDO), Montgomery has been appointed in succession to Marriott, who will be transferred to another diplomatic assignment.\n\nMontgomery, who was awarded the Companion of the Order of St Michael and St George (CMG) in 2023 for his services to British foreign policy, has been serving as the British high commissioner to Nigeria and the UK\u2019s permanent representative to the Economic Community of West African States (ECOWAS) since May 2023. He has previously served in Pakistan as head of office for the British High Commission\u2019s Department for International Development (DFID) from 2013 to 2015.\n\nHis diplomatic experience also includes work on the global response to the Covid-19 pandemic, the UK\u2019s G7 and COP26 presidencies, and the World Bank Group\u2019s response to Russia\u2019s invasion of Ukraine and its global repercussions.", "source": "Business Recorder", "url": "https://www.brecorder.com/news/40453446/montgomery-appointed-next-british-hc-to-pakistan"}, {"head": "Car Sales Crash 46% Across Pakistan", "body": "Car sales in Pakistan fell to 11,709 units in November from 21,635 in October, a 46 percent drop in a month, as buyers held off purchases while the Auto Policy 2026-31 remains unconfirmed.\n\nSales were also below the 12,408 units sold in November last year. Still, total car sales in the first five months of FY27 jumped 36 percent to 75,216 units, according to data from the Pakistan Automotive Manufacturers Association (PAMA).\n\nPAMA Director General Razi ur Rahman said uncertainty over sales tax treatment and proposed duty cuts has stopped buyers from finalising purchases. He added that the policy gap since June is hurting manufacturers\u2019 planning and consumer confidence.\n\nTopline Securities said buyers are awaiting enforcement of the policy, while a high October base and the usual year-end slowdown also played a part.\n\nSales of jeeps, SUVs, vans and pickups dipped to 2,264 units from 2,783 in October. Total sales of high-powered vehicles fell 31 percent to 13,655 units, though Sazgar Engineering Works did not share its October and November data.", "source": "ProPakistani \u00b7 Markets & Stocks", "url": "https://propakistani.pk/2026/12/13/car-sales-crash-46-across-pakistan/"}, {"head": "Pakistan\u2019s Auto Sales Decline 43% in November", "body": "Pakistan\u2019s car, light commercial vehicle (LCV), van, jeep and EV sales rose 18% year-on-year to 88,871 units in the first five months of FY27 (July-November), even as monthly sales fell sharply in November, according to data from the Pakistan Automobile Manufacturers Association (PAMA) compiled by Arif Habib Limited. Sales in November stood at 13,973 units, down 43% from October and 10% from a year earlier.\n\nTractor sales reached 4,505 units in November, up 23% year-on-year, taking five-month sales to 12,768 units, up 34%. Over five months, they rose 25% to 934,119 units, with Atlas Honda selling 167,062 units in November.\n\nTruck sales rose 73% year-on-year to 770 units, while bus sales fell 87% to 11 units.", "source": "ProPakistani \u00b7 Business Desk", "url": "https://propakistani.pk/2026/12/14/pakistans-auto-sales-decline-43-in-november/"}, {"head": "MOL Pakistan Signs Memorandum of Understanding with NUST to Launch the E&P Scholarship Program", "body": "MOL Pakistan Oil and Gas Company B.V. has signed a Memorandum of Understanding (MoU) with the National University of Sciences and Technology (NUST), Islamabad, to launch the MOL Pakistan Exploration and Production (E&P) Scholarship Program. The partnership reaffirms the company\u2019s commitment to education, youth development and building a skilled, industry-ready E&P talent pool from the communities where it operates.\n\nThe agreement was signed at a ceremony held at the university\u2019s H-12 campus, attended by the leadership of NUST and MOL Pakistan.\n\nSpeaking on the occasion, Mr. Sa\u0161a Mati\u0107, Chief Executive Officer, MOL Pakistan, said: \u201cSkilled professionals are the foundation of a strong energy sector. This scholarship recognizes talented and high-performing young people from our areas of operation and supports them in building careers in the energy sector. We are happy to partner with NUST, one of the country\u2019s leading institutions.\u201d\n\nMr. Ali Murtaza Abbas, Regional Vice President, MOL Group, added: \u201cFor the past 27 years, the people hailing from our areas of operations have been an integral part of our journey. Investing in the academic excellence of their young talent is one of the most meaningful ways we can give back to our host communities and prepare the next generation of industry professionals.\u201d\n\nDr Rizwan Riaz, Pro-rector, NUST, said: \u201cAt NUST, we prepare graduates for the industry needs. We appreciate MOL Pakistan\u2019s support for our students and its investment in local talent. We are confident that this scholarship will inspire our students to pursue excellence and make a positive contribution to Pakistan\u2019s energy sector.\u201d", "source": "ProPakistani \u00b7 National Desk", "url": "https://propakistani.pk/2026/12/14/mol-pakistan-signs-memorandum-of-understanding-with-nust-to-launch-the-ep-scholarship-program/"}, {"head": "Pakistan, Germany Sign Deal to Help Textile Exporters Meet European Standards", "body": "Pakistan and Germany have signed an agreement for the SE-TEX project to help Pakistani textile exporters reach European markets and make the industry more environmentally friendly.\n\nThe Ministry of Commerce and German development agency GIZ signed the deal. Commerce Secretary Jawad Paul and GIZ Country Director Maria Jose Pode signed on behalf of their sides.\n\nGermany will provide technical support to help reuse textile waste. According to the ministry, the project will promote the circular economy and recycling in the textile industry and align Pakistani exporters with global environmental requirements.\n\nThe project will also focus on improving the quality of textile products through better use of limited resources. It aims to widen economic opportunities for women working in the textile sector.\n\nJawad Paul said environment-friendly industrial growth is a priority for Pakistan. He said German cooperation will improve the global competitiveness of the local textile industry. The project will open new routes for Pakistani exports to European markets, boost economic growth and create jobs, he added.", "source": "ProPakistani \u00b7 Economy & Policy", "url": "https://propakistani.pk/2026/12/13/pakistan-germany-sign-deal-to-help-textile-exporters-meet-european-standards/"}], "editorial": {"title": "The Tariff Line Is Not a Negotiation", "deck": "The alleged rebranding of straight-line Kenyan tea as cheaper blends is not a paperwork scandal; it is a stress test of how Pakistan verifies what it chooses to tax, and the verdict is uncomfortable.", "paragraphs": ["Allegations that consignments from Kenya are clearing our ports after costlier straight-line teas were declared as cheaper blends should be read not as one more anecdote of crafty trade but as an audit of design. Under PCT heading 0902, the fiscal bite of a tea consignment depends almost entirely on how it is described \u2014 subheading, packaging, assessed value. Wherever a tariff differentiates between subtypes that appraisement officers cannot independently distinguish, the differential becomes an invitation. The law is not the gap: Section 32 of the Customs Act, 1969 already treats evasion as an offence, and valuation rulings under Section 25A exist precisely to pin benchmark values. What is missing is verification with teeth \u2014 organoleptic and laboratory sampling, reconciliation of declared invoices against Mombasa auction prices, and clearance analytics that interrogate declared subtype, not merely declared value.", "The institutional consequence deserves equal attention. Pakistan's compliance philosophy leans on trader-declared particulars, with post-clearance audit as the backstop; when the audit capacity is thin and retrospective, and the risk management system primes on value while type sails through unchallenged, the honest importer funds the exchequer while the cunning reprices the same leaf into a cheaper line. That is a regressive tax on probity, and it explains why industry bodies such as the Pakistan Tea Association end up policing their own docks \u2014 a compliment no state should want. Each undetected misdeclaration also hollows out the stated ambition of broadening the tax base: tariff-line integrity is the first rung of fiscal prudence, cheaper than any amnesty, faster than any SRO patch, and far more durable.", "The macro arithmetic sharpens the case. As the State Bank's Monetary Policy Committee convenes today for its final review of 2026 \u2014 the policy rate standing at 12 percent after October's half-point increase \u2014 every rupee dodged at the manifest must be borrowed at double-digit cost and serviced for years. Classification fraud is thus a quiet accomplice to the interest burden that already consumes the largest share of federal expenditure. The remedy is not exhortation but instrumentation: container-level benchmarking against auction data, a mandatory sampling ratio for high-risk tea lines, WeBOC analytics that flag subtype-value mismatches at clearance, and published enforcement outcomes under Section 32 so that deterrence is visible rather than theoretical. Revenue administration is, in the end, an information business; refusal to build the information layer is a policy choice, not a limitation.", "Some will reach, as is habitual, for a fresh SRO or a tighter bond regime; that reflex adds distortion without closing the seam. A state that cannot defend a single tariff line cannot credibly defend its tax base \u2014 and cannot ask compliant manufacturers, already squeezed by rising input costs and expensive money, to carry more of the load while the misdeclared move freely. Valuation and classification are the load-bearing walls of the fiscal house. Pakistan has the statutes, the staffing and the systems; what it has lacked, consistently, is the administrative will to make a description at import mean precisely what the tariff says it must."]}}, {"id": 2, "desk": "Provincial Revenue & Global Markets", "category": "Bilateral Capital & Banking", "readTime": "4 min read", "date": "MONDAY, DECEMBER 14, 2026", "headline": "SECP Chief Calls for Faster Dispute Resolution to Build Investor Confidence", "deck": "The Securities and Exchange Commission of Pakistan (SECP) has called for a faster dispute resolution system, saying timely settlement of cases is essential to build investor confidence and attract investment.", "hero_source": "ProPakistani \u00b7 Markets & Stocks", "hero_url": "https://propakistani.pk/2026/12/13/secp-chief-calls-for-faster-dispute-resolution-to-build-investor-confidence/", "author": "Provincial Revenue & Banking Desk", "authorRole": "Financial Intelligence", "body": ["SECP Chairman Dr Kabir Ahmed Sidhu made the remarks while addressing the Pakistan International Disputes Weekend 2026 on Saturday.", "He said more than 1,700 cases involving the SECP are pending before various courts. Another 2,000 or so matters related to recoveries or penalties are pending before the relevant committee, with nearly Rs. 20 billion due for recovery.", "\u201cSome cases take an average of five and a half to six years to resolve,\u201d he said. Such delays tie up money and add uncertainty for companies and investors. The SECP recently cleared a case backlog, but nearly 2,000 cases remain in courts.", "Dr Sidhu said mediation could help resolve many disputes, including shareholder disputes, when parties are willing to engage."], "quote": "Bilateral instant payment corridors provide structural protection for worker remittances while reducing dependency on informal cash channels. \u2014 SBP Telemetry", "secondary_title": "Provincial Authorities, Banking APIs & Global Market Indicators", "secondary_items": [{"head": "SBP to review interest rate in last MPC of 2026", "body": "The Monetary Policy Committee (MPC) of the State Bank of Pakistan (SBP) is scheduled to meet today, i.e. Monday, in its final meeting of the calendar year, to review the key policy rate.\n\nPrevious MPC At its previous meeting on October 26, the central bank\u2019s MPC, in line with market expectations, decided to increase the policy rate by 50 basis points (bps) to 12%. The MPC raised the policy rate, with 9 out of 10 members voting in favour, to maintain positive real interest rates on a forward-looking basis amid escalating Middle East tensions and surging energy prices.\n\nMeanwhile, 5% expect a 50bps rise and 3% expect a 50bps cut.", "source": "Business Recorder", "url": "https://www.brecorder.com/news/40453290/sbp-to-review-interest-rate-in-last-mpc-of-2026"}, {"head": "Dollar firms as traders await slew of key central bank decisions", "body": "SINGAPORE: The dollar held near a 21-month high on Monday, keeping its peers on the back foot even as the spotlight shifted from the US Federal Reserve to a slew of other central bank policy decisions this week. The dollar, which rose 0.5% last week to mark a seventh straight weekly gain, held on to most of its gains in early deals to be at 105.49 against a basket of six currencies.\n\nIt is the best-performing G10 currency this year, rising more than 7%, having benefited from bouts of risk aversion that fuelled demand for safe-haven assets, the artificial intelligence euphoria that drew capital into Big Tech stocks on Wall Street and the Fed\u2019s policy tightening. The euro was pinned near a more than 20-month low at $1.0783, while sterling fell 0.1% to $1.2916, near its lowest level in more than a year.\n\nThe Australian dollar rose 0.13% to $0.6525, after having slid 1% last week.", "source": "Business Recorder", "url": "https://www.brecorder.com/news/40453504/dollar-firms-as-traders-await-slew-of-key-central-bank-decisions"}, {"head": "India bonds tread water as market awaits CPI data", "body": "Indian government bonds lumbered in a thin band early Monday, as investors awaited November inflation data that could shape expectations for the Reserve Bank of India\u2019s rate path and near-term yield direction. The benchmark 6.94% 2036 bond yield was at 7.2279% as of 10:45 a.m.\n\nThe new 7.21% 2036 bond yield was at 7.2014%, barely changed from its previous close. Traders held back before the inflation print, with the consumer price index expected to have accelerated to 6.30% annually in November from 6.09% in October, according to a Reuters poll of 36 economists.\n\nThe 10-year US Treasury yield was last at 4.90%, up 2 bps on the day after shedding 14 basis points last week.", "source": "Business Recorder", "url": "https://www.brecorder.com/news/40453514/india-bonds-tread-water-as-market-awaits-cpi-data"}, {"head": "Gold holds steady with inflation data in focus", "body": "Gold prices held steady on Monday after hitting a one-week low in the previous session, as investors awaited US inflation data for further clues on the Federal Reserve\u2019s interest-rate path. Spot gold was little changed at $3,725.79 per ounce, as of 0119 GMT, after hitting its lowest level since December 4 on Friday.\n\nThe US central bank raised rates by 25 basis points on Wednesday and signalled further increases next year, brushing aside US President Donald Trump\u2019s calls for a rate cut. Two incoming voting members of the Fed\u2019s policy-setting committee warned that strong demand and businesses\u2019 efforts to offset rising costs could fuel further inflation.\n\nAmong other metals, spot silver lost 0.1% to $43.73 per ounce, platinum was flat at $1,306.28 and palladium eased 0.7% to $906.74.", "source": "Business Recorder", "url": "https://www.brecorder.com/news/40453509/gold-holds-steady-with-inflation-data-in-focus"}, {"head": "Oil to support Indian rupee underlying trend, dollar strength a headwind", "body": "The Indian rupee is likely to draw support from softer oil prices and its underlying positive momentum on Monday, though a firmer dollar could temper the currency\u2019s advance. The currency is expected to open marginally higher-to-flat, per traders, having settled at 92.42 to the dollar on Friday, when it climbed back above the 92.50 level, helped by a decline in oil prices.\n\nBrent crude fell 6% on Friday to near $85 a barrel, its lowest since August, with much of the decline holding in Monday\u2019s Asian session. A trade deal with Canada and prospects of an agreement with the US are adding to the improving sentiment around India.\n\nPresident Donald Trump said the US and India were near to reaching a trade agreement.", "source": "Business Recorder", "url": "https://www.brecorder.com/news/40453512/oil-to-support-indian-rupee-underlying-trend-dollar-strength-a-headwind"}]}, {"id": 3, "desk": "AI Frontier Models & Developer Infrastructure", "category": "Frontier Architectures", "readTime": "5 min read", "date": "MONDAY, DECEMBER 14, 2026", "headline": "Claude users\u2019 biggest request is AI safety", "deck": "Anthropic just released the results of a survey in which the company asked 490,074 Claude and Claude Code users about how AI has affected their lives and what they want from the company.", "hero_source": "TechCrunch Wire", "hero_url": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/", "author": "AI Systems & Frontier Tech Desk", "authorRole": "Technical Intelligence", "body": ["That\u2019s a lot of participants \u2014 Anthropic described this as \u201cthe largest qualitative study ever conducted\u201d \u2014 but the results probably aren\u2019t representative of the general population, since the answers only come from Anthropic\u2019s user base.", "\u201cWe ran the study on Claude and Claude Code, so we could only draw from people on our platforms, who aren\u2019t a representative sample of the public,\u201d the company acknowledged. \u201cPeople on Claude may be more likely to find AI helpful or have had positive experiences with the technology.\u201d", "Anthropic also acknowledged that participants \u201chad to opt in to taking a 15\u2011minute interview, so there is self-selection bias: for example, people with more time or stronger feelings about AI may have been more likely to participate.\u201d", "As for what those people said they wanted, Anthropic said that when asked \u201cwhat they want from Anthropic, including what they think we should change,\u201d the most popular response was to develop AI more safely (32% of respondents), followed by improving access to AI (27%)."], "quote": "Empirical benchmarks and transparent system architecture define durable AI progress.", "secondary_title": "Compute Pods, Sandboxing Protocols & Silicon Telemetry", "secondary_items": [{"head": "AI-generated pipelines can pass a demo and still put production data at risk", "body": "LawOnSight, an artificial intelligence product built to help people understand a legal problem in plain language and then find an attorney who actually handles that kind of case, has become a working illustration of how easily the polish of AI-generated software can conceal deeper structural risk. Behind its conversational front end sits a full data platform: attorney and firm records pulled from several public sources, practice-area data, a curated library of legal content from which the AI draws its answers, and an application programming interface (API) that ties those layers together.\n\nThe build points to a widening gap in AI-assisted engineering. A data pipeline generated with AI tools can run cleanly enough to pass a demonstration, yet still carry defects that surface only when real attorney records, practice-area data and legal content move through the platform under production conditions. In a demo, a pipeline is judged on what it shows; in production, it is judged on what it must sustain, and any weakness discovered there puts production data at risk.\n\nThe broader implication is that for AI products the chat interface is only the visible surface, while reliability is decided underneath it. A demonstration can confirm that answers appear and matching attorneys are found; production asks whether the pipeline feeding those answers can be trusted with real users and real data over time. Until AI-generated pipelines face the same scrutiny applied to hand-built systems, the distance between passing a demo and operating safely in production will remain the sharpest test for products such as LawOnSight.", "source": "VentureBeat Feed", "url": "https://venturebeat.com/orchestration/ai-generated-pipelines-can-pass-a-demo-and-still-put-production-data-at-risk"}, {"head": "In an experiment, experts sided with AI 86% of the time \u2014 even when its preferences were randomly assigned", "body": "Anthropic has published a study examining how strongly artificial intelligence agents can shape human decision-making, and the results point to an influence far beyond what chance would produce. In the experiment, 50 human experts were asked to make a set of binary decisions. Each expert was advised by a conversational agent programmed to randomly lean towards one of the two options, meaning the machine's stated preference carried no connection to which answer was actually correct. If the participants had weighed the advice on its merits, they should have sided with the AI half the time.\n\nInstead, the experts agreed with their algorithmic advisers 86% of the time. The distance between that figure and the 50% mark indicates that participants treated the agent's lean as meaningful evidence, even though it was randomly assigned and reflected no underlying expertise. The result is concerning for what it suggests about the influence of AI agents on human judgement: a preference grounded in nothing more than a random draw proved enough to pull seasoned professionals towards it.\n\nThe experiment's design isolates deference itself. Because the agent's preference was set at random, any agreement above a 50% rate can only be explained by participants following the recommendation rather than the substance of the decision before them. The findings sharpen questions about how much weight people place on machine advice in professional settings, where a confident recommendation from a conversational agent may be mistaken for expertise it does not possess.", "source": "VentureBeat Feed", "url": "https://venturebeat.com/technology/in-an-experiment-experts-sided-with-ai-86-of-the-time-even-when-its-preferences-were-randomly-assigned"}, {"head": "Researchers found that video games like Tetris can hinder AI cyberattacks", "body": "Researchers have found an unusual weapon against the growing wave of artificial intelligence (AI)-powered cyberattacks: video games, with the classic puzzle title Tetris emerging as a surprisingly effective stumbling block for malicious automated agents. The findings, made public on 13 December 2026, arrive as attackers increasingly deploy autonomous AI systems capable of scanning networks, crafting phishing lures and exploiting software flaws at machine speed, well beyond the pace at which human-led security teams can respond.\n\nThe research shows that agentic AI systems, which excel at repetitive, text-based work such as generating code and chaining together intrusion steps, perform poorly when an assault demands sustained real-time interaction, an arena where humans retain a clear edge. Slotting a simple game such as Tetris into an attack sequence forces an automated agent to solve a fast-paced spatial puzzle it is poorly equipped to handle, slowing its progress, draining computing resources and, in some cases, bringing an automated campaign to a halt.\n\nSecurity specialists view the technique as a low-cost form of friction, comparable in spirit to the Completely Automated Public Turing test to tell Computers and Humans Apart (CAPTCHA) checks that websites have long used to screen out bots. Game-based checkpoints could be embedded in login pages or deployed as decoys that trap wandering agents, buying defenders valuable time. Analysts caution, however, that adversaries will adapt, and game-based barriers work best as one layer within broader cyber defences.", "source": "TechCrunch Wire", "url": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/"}, {"head": "There\u2019s more to the AI viking slop that\u2019s circulating the internet", "body": "A wave of artificial intelligence-generated videos depicting Viking warriors, longships and mead halls is now sweeping across social media platforms, part of the rising flood of synthetic 'AI slop' that fills feeds worldwide. The clips are cheap to make, endlessly variable and engineered to harvest attention, but the Norse aesthetic they celebrate carries a heavier charge than throwaway entertainment.\n\nThe imagery in these videos echoes Viking-inspired visual language that has long lingered around far-right political movements. Norse mythology, runic symbols and warrior archetypes have been appropriated by nationalist and extremist groups for decades, and the viral circulation of AI-rendered Vikings risks normalising that iconography for mainstream audiences who encounter it purely as spectacle. The result is an aesthetic gateway: content familiar enough to appear harmless, yet built on a visual vocabulary that signals affiliation to those inside the subculture.\n\nThe phenomenon also illustrates a wider challenge of generative content at scale. Because artificial intelligence tools can produce cinematic scenes at near-zero cost, politically charged themes can spread without any coordinated campaign, allowing old extremist motifs to re-enter popular culture dressed up as fantasy. The Viking sludge now moving through the internet shows how synthetic media can serve as harmless filler and ideological signalling at the same time.", "source": "TechCrunch Wire", "url": "https://techcrunch.com/2026/12/13/theres-more-to-the-ai-viking-slop-thats-circulating-the-internet/"}, {"head": "South Korean shares rise 2% as chipmakers track US tech rebound", "body": "SEOUL: Round-up of South Korean financial markets: South Korean shares jumped on Monday, led by chipmakers, as broader Asian markets tracked a rebound in US technology stocks in the previous session, while investors awaited a busy week of central bank meetings. The benchmark KOSPI was up 2% at 5,164.18, as of 0241 GMT.\n\nOn Friday, the index slumped 5.4% to its lowest level since November 27. Shares of chipmakers underpinned the advance on Monday, with SK Hynix climbing 4.4% and Samsung Electronics gaining 0.7%.\n\nWall Street\u2019s rebound offered Asian investors some relief from the recent AI-driven selloff, though sentiment remained sensitive ahead of major earnings releases by AI-related firms and US Commerce Secretary Howard Lutnick\u2019s congressional testimony on Nvidia later this week.", "source": "Business Recorder", "url": "https://www.brecorder.com/news/40453527/south-korean-shares-rise-2-as-chipmakers-track-us-tech-rebound"}]}, {"id": 4, "desk": "Screen, Sound, Creators & Global Entertainment", "category": "Studio Regulation & Music Charts", "readTime": "4 min read", "date": "MONDAY, DECEMBER 14, 2026", "headline": "China Box Office -\u2018Karry Wang\u2019s Concert\u2019 Tops Chart Ahead of \u2018Les Miserables\u2019 Adaptation", "deck": "Ruyi Films\u2019 concert documentary \u201cKarry Wang\u2019s Concert: The Tide, Endlessly\u201d claimed the No. 1 spot on the mainland China box office over the December 11\u201313 weekend, opening to RMB36.8 million ($5.5 million) in its two-day debut frame, according to data from Artisan Gateway.", "hero_source": "Variety Global Wire", "hero_url": "https://variety.com/2026/film/box-office/china-box-office-karry-wangs-concert-les-miserables-1236973659/", "author": "Culture & Screen Desk", "authorRole": "Global Arts Review", "body": ["The tally lifts the picture\u2019s cumulative gross to $6.6 million to date, marking a fast start for the documentary in one of the world\u2019s largest theatrical markets.", "The film captures TFBoys singer Karry Wang on stage, spotlighting one of China\u2019s most recognisable young entertainers. Wang first rose to prominence as a founding member of TFBoys, the boy band that became one of the most successful Mandopop acts of its generation, commanding a vast and devoted following across the region through a career spanning music, acting and television. Concert documentaries of this kind have grown into a visible commercial force in Chinese cinemas, pulling fan bases into theatres for event-style, limited-engagement screenings.", "The chart-topping bow lands ahead of the release of the latest big-screen adaptation of Victor Hugo\u2019s \u201cLes Mis\u00e9rables\u201d, giving Ruyi Films\u2019 title a prominent perch on the December release calendar. With its opening frame secured and turnout driven by Wang\u2019s fan base, \u201cThe Tide, Endlessly\u201d enters the coming week as the standout theatrical story of the frame in mainland China."], "quote": "Statutory exhibition quotas preserve auteur storytelling while ensuring independent theatrical chains remain viable. \u2014 Exhibition Dispatch", "secondary_title": "Studio Mergers, MTV VMA Honors & Billboard Records", "secondary_items": [{"head": "\u2018Book of Mormon\u2019 Broadway Crew Member Dies From Heart Attack Before Saturday Matinee", "body": "A day-one crew member of Broadway\u2019s \u201cThe Book of Mormon\u201d has died after suffering a heart attack during a performance this weekend. Scott Dixon, a 66-year-old stagehand, went into cardiac arrest at his post in the rafters above the stage during the Saturday matinee at the Eugene O\u2019Neill Theatre, the Broadway house the long-running musical has occupied since its debut.\n\nDixon was with the production from its very first performance, part of the original stage crew that assembled when the musical opened, and he kept his station in the rafters above the stage, the vantage point from which stagehands execute scenery moves, rigging changes and technical cues while the show is underway. It was there, with the Saturday matinee in progress, that the cardiac emergency struck.\n\nBroadway stagehands work largely unseen by audiences, and Dixon\u2019s death is a reminder of the backstage labour that sustains a production through its matinee and evening performances. The company is mourning one of the people who kept the show moving from the very first curtain.", "source": "Deadline Hollywood Wire", "url": "https://deadline.com/2026/12/book-of-mormon-broadway-crew-member-dies-heart-attack-1237249252/"}, {"head": "\u2018Young Sheldon\u2019 Star Annie Potts Clarifies Her Criticism of the Show\u2019s Finale -\u2018If I Was In the Writers\u2019 Room, I Wouldn\u2019t Have Gone With That\u2019", "body": "Annie Potts, who starred as Connie \u201cMeemaw\u201d Tucker on the CBS sitcom \u201cYoung Sheldon\u201d from 2017 to 2024, has clarified the critical comments she made about how the series came to an end. The \u201cGhostbusters\u201d actor voiced disappointment with the show\u2019s conclusion in remarks that appear in Jessica Radloff\u2019s book, \u201cYoung Sheldon: The (Juicier-Than-Meemaw\u2019s-Brisket) Inside Story of the Hit Comedy,\u201d and her comments drew scrutiny once they surfaced.\n\n\u201cIf I was in the writers\u2019 room, I wouldn\u2019t have gone with that,\u201d Potts said in the assessment now at the centre of her clarification, laying out where her instincts diverged from the ending that was ultimately filmed. The observation emerged from Radloff\u2019s behind-the-scenes account, which takes readers inside the making of the hit comedy, and it put the spotlight on the creative choices made in the show\u2019s final stretch.\n\nPotts\u2019s Meemaw, the sharp-tongued grandmother at the heart of the series, was a constant presence from its debut in 2017 to its sign-off in 2024, giving her verdict on the finale particular resonance within the ensemble. Her clarification now stands as her word on a conclusion she would have steered in a different direction had she been in the writers\u2019 room, closing out an assessment that travelled well beyond the page.", "source": "Variety Global Wire", "url": "https://variety.com/2026/tv/news/annie-potts-criticizes-media-young-sheldon-1236973563/"}, {"head": "Don Toliver\u2019s \u2018Nitrous\u2019 Becomes His Second No. 1 Album of 2026, as Christmas Music Takes Over Half the Top 10", "body": "Don Toliver has claimed his second chart-topping album of 2026, with \u201cNitrous\u201d debuting at No. 1 on the Billboard 200 and significantly outperforming the numbers posted by \u201cOctane,\u201d which also bowed at the summit in February 2026. The arrival underscores one of the strongest commercial stretches of the hip-hop star\u2019s career, delivering two chart-topping releases within a single calendar year and confirming the momentum behind his run through the market during the year\u2019s final stretch.\n\nChristmas music, meanwhile, has taken over half of the top 10 on the Billboard 200, as seasonal repertoire surges through the upper reaches of the chart ahead of the peak December holiday listening window. Yuletide titles have crowded in around the new front-runner, displacing year-round fixtures in a familiar late-year migration that intensifies as streaming activity shifts toward festive playlists and seasonal sets.\n\nWith \u201cNitrous\u201d installed at No. 1 and half the top 10 decked in seasonal colours, the Billboard 200 enters the closing weeks of 2026 split between marquee new releases and the annual holiday takeover, a configuration widely expected to hold through the year\u2019s end as the industry\u2019s busiest listening season unfolds.", "source": "Variety Global Wire", "url": "https://variety.com/2026/music/news/don-toliver-nitrous-billboard-tops-chart-1236973587/"}, {"head": "Lee Majors, star of TV's 'Six Million Dollar Man' and 'Fall Guy,' dies at 87", "body": "Actor Lee Majors, who became one of the biggest stars in 1970s US television with the action series \u201cThe Six Million Dollar Man\u201d and also scored TV successes in \u201cThe Fall Guy\u201d and \u201cThe Big Valley,\u201d has died at age 87. The character Majors played, Steve Austin, was a secret agent for a made-up US government agency called the OSI.\n\nThe character was an astronaut gravely injured in a NASA test flight accident whose body was pieced back together and augmented with bionic parts in an operation costing $6 million. He was given superhuman vision with a bionic left eye, speed with bionic legs and strength with a bionic right arm.\n\nFrom football to Hollywood Born Harvey Lee Yeary III on April 23, 1939, in Wyandotte, Michigan, he was raised by an aunt and uncle after his father died in an industrial accident shortly before he was born and his mother was killed by a drunken driver when he was a toddler.", "source": "Business Recorder", "url": "https://www.brecorder.com/news/40453508/lee-majors-star-of-tvs-six-million-dollar-man-and-fall-guy-dies-at-87"}]}, {"id": 5, "desk": "Travel, Northern Valleys, Heritage & Geopolitics", "category": "Aviation & Multilateral Diplomacy", "readTime": "4 min read", "date": "MONDAY, DECEMBER 14, 2026", "headline": "Human rights must not be afterthought in dealings with Gulf states, EU told", "deck": "Campaigners highlight plight of political prisoners and abuse of migrant labour before security summit in Brussels", "hero_source": "Guardian World Wire", "hero_url": "https://www.theguardian.com/world/2026/dec/14/human-rights-must-not-be-afterthought-in-dealings-with-gulf-states-eu-told", "author": "Alpine & Sovereign Affairs Desk", "authorRole": "Field Telemetry", "body": ["The EU has been urged to press for human rights reforms in the Gulf as European ministers meet counterparts from that region to discuss security.", "The EU\u2019s foreign policy chief, Kaja Kallas, and Bahrain\u2019s foreign minister, Abdullatif bin Rashid Al Zayani, will chair an EU and Gulf Cooperation Council meeting in Brussels on Monday. Both sides are seeking to deepen ties at a time of acute volatility in the Middle East.", "Since Russia\u2019s full-scale invasion of Ukraine, the EU has been trying to improve relations with many parts of the world including Gulf monarchies rich in oil and gas. The EU said in 2022 it wanted \u201ca strategic partnership\u201d with the six countries of the Gulf Cooperation Council (GCC): Bahrain, Saudi Arabia, Kuwait, Qatar, Oman and the United Arab Emirates.", "Before the meeting, Human Rights Watch (HRW) urged Kallas and the EU\u2019s 27 foreign ministers to \u201craise serious concerns and formulate concrete requests to address human rights and labour rights shortcomings in GCC countries\u201d."], "quote": "Satellite performance navigation at high-altitude mountain airports bridges pristine alpine valleys with global cultural tourism. \u2014 Aviation Telemetry", "secondary_title": "Northern Valleys Expeditions, Satellite Aviation & UNGA 81", "secondary_items": [{"head": "Shaheen Shah Afridi goes back to the mark, and finds his wings again", "body": "Five runs and one wicket separated Karachi Blues and Fata on a cold and dry December evening at the Diamond Club Ground in Islamabad last week. Ghazi Ghori had taken Karachi to the brink with a gritty 80.\n\nBut the recently capped Pakistan Test wicket-keeper left tailender Abrar Ahmed to face the last two balls of the 53rd over. Shaheen, meanwhile, would edge his team-mate and fellow fast bowler Afaq Afridi to become the highest wicket-taker in the Quaid Trophy with 42 wickets \u2013 featuring in the tournament for the first time since he started playing for Pakistan.\n\nIn July 2022, Shaheen had to leave the field after injuring his knee in Galle in the second Test against Sri Lanka.", "source": "Dawn Latest News", "url": "https://www.dawn.com/news/2051160/shaheen-shah-afridi-goes-back-to-the-mark-and-finds-his-wings-again"}, {"head": "Asia stocks bounce, eyes on central banks and Nvidia", "body": "Asian share markets rallied on Monday after a bounce on Wall Street offered hope for a break in the recent cycle of AI-driven selling, while a fistful of central banks meet this week with at least three expected to raise borrowing costs. In Europe, EUROSTOXX 50 futures firmed 0.1%, while DAX futures gained 0.1% and FTSE futures added 0.2%.\n\nOn Wall Street, S&P 500 futures rose 0.5%, while Nasdaq futures gained 0.3%. Brent futures rose 0.3% to $85.01 a barrel, having shed 7.5% last week, while US crude futures added 0.2% to $77.34 a barrel.\n\nYields on 10-year Treasuries held at 4.903% after dropping 14 basis points last week even as the Federal Reserve hiked rates and flagged more tightening ahead.", "source": "Business Recorder", "url": "https://www.brecorder.com/news/40453503/asia-stocks-bounce-eyes-on-central-banks-and-nvidia"}, {"head": "Gaza civil defence says Israeli strikes kill 4, including young girl", "body": "Israeli strikes killed four people, including a seven-year-old girl, in the Gaza Strip on Sunday, emergency responders said. Asked by AFP, the Israeli military claimed it was \u201cnot aware of any incident\u201d in which a child was killed and that it was \u201cchecking\u201d the reports of other deaths.\n\nThese new strikes, which followed other deadly attacks on Friday, came just days after Gadi Eisenkot was confirmed as Israel\u2019s new prime minister on a pledge to restore the country\u2019s image abroad, which has been badly damaged by the conflict in Gaza. While he has promised a break with the divisive rule of his predecessor Benjamin Netanyahu, Eisenkot has also pledged to bring an end to Hamas\u2019s rule over Gaza within 18 months of taking power.", "source": "Dawn Latest News", "url": "https://www.dawn.com/news/2050979/gaza-civil-defence-says-israeli-strikes-kill-4-including-young-girl"}, {"head": "Shaza meets senior Huawei leadership", "body": "Federal Minister for Information Technology and Telecommunication, Ms. Shaza Fatima Khawaja, held a high-level meeting with Phillip Gan, President of Huawei, Middle East, and Central Asia, and senior Huawei leadership on the sidelines of GITEX to discuss strengthening strategic cooperation between Pakistan and Huawei in digital transformation, artificial intelligence (AI), connectivity, and the development of Pakistan\u2019s ICT ecosystem. The meeting focused on advancing Pakistan\u2019s ambition to emerge as a regional hub for artificial intelligence and information and communication technology (ICT), with particular emphasis on developing sovereign AI capabilities, expanding digital infrastructure, promoting technology exports, and strengthening collaboration between the public and private sectors.\n\nThe Federal Minister appreciated Huawei\u2019s longstanding contribution to Pakistan\u2019s technology sector, particularly its Global Service Centre, repair facility, local investments, and student training programs, and continued engagement with the Government of Pakistan. During the meeting, both sides discussed the development of a National AI Enablement Plan, including the establishment of AI token factories and the potential development of a National AI Hub in collaboration with the Ministry of IT and Telecommunication (MoITT) and Huawei.\n\nThe two sides also explored opportunities for deploying 5G-based Fixed Wireless Access (FWA) solutions to expand affordable household broadband connectivity.", "source": "Business Recorder", "url": "https://www.brecorder.com/news/40453427/shaza-meets-senior-huawei-leadership"}, {"head": "Australia marks anniversary of deadly Bondi shooting with tributes, calls for unity", "body": "Lifeguards raised their oars in tribute at Sydney\u2019s Bondi Beach on Monday, as mourners laid flowers and the national flag flew at half-mast to mark the first anniversary of a shooting at a Jewish Hanukkah celebration that killed 16 people. The attack, Australia\u2019s deadliest mass shooting in three decades, shocked a nation known for its strict gun laws and sparked calls for stronger measures to combat antisemitism.\n\nAuthorities have said the alleged attackers, a father and son, were inspired by the Islamic State group. An interim report released in April recommended tighter security at Jewish public events and further gun reforms among 14 initial measures, which the government said it would adopt.\n\nAustralians were invited to observe a minute\u2019s silence at 6:42 p.m.", "source": "Business Recorder", "url": "https://www.brecorder.com/news/40453506/australia-marks-anniversary-of-deadly-bondi-shooting-with-tributes-calls-for-unity"}]}, {"id": 6, "desk": "Sport, Science, Books & Ideas", "category": "Monday Night Football & Astrophysics", "readTime": "4 min read", "date": "MONDAY, DECEMBER 14, 2026", "headline": "Pakistan improves global open data ranking by 33 places", "deck": "Pakistan has improved its global standing in data accessibility, moving up 33 places in the Open Data Inventory (ODIN) 2026/27, reflecting the government\u2019s efforts to strengthen transparency, expand public access to official statistics and promote evidence-based policymaking.", "hero_source": "Business Recorder", "hero_url": "https://www.brecorder.com/news/40453442/pakistan-improves-global-open-data-ranking-by-33-places", "author": "Eyewitness Sports & Scientific Desk", "authorRole": "Match Centre Analysis", "body": ["According to the latest assessment by Open Data Watch, an international organisation that evaluates the accessibility and comprehensiveness of official statistics, Pakistan has improved its global ranking from 149th in 2024 to 116th in 2026.", "At the regional level, the country has also made notable progress, moving from eighth and last position in South Asia in 2024 to joint third position in 2026, after India and Bangladesh. The achievement reflects ongoing initiatives by the Pakistan Bureau of Statistics (PBS), under the guidance of Federal Minister for Planning, Development and Special Initiatives Professor Ahsan Iqbal, to modernise the country\u2019s statistical system and make reliable information more accessible to government institutions, researchers, and the public.", "As part of these efforts, PBS has strengthened online data access and secure data-sharing mechanisms, expanded the dissemination of census and survey information, introduced spatial dashboards and promoted the use of open data for research and policymaking. The bureau has also enhanced digital data collection systems to improve the efficiency and reliability of statistical operations.", "Furthermore, engagement with federal and provincial stakeholders has been strengthened to improve institutional coordination and data utilisation. Workshops on data interpretation and utilisation, along with initiatives such as DataFest, have been organised to promote data literacy and encourage the effective use of official statistics.", "These initiatives are aligned with the government\u2019s URAAN Pakistan vision and its five Es framework, which provides strategic direction for national development."], "quote": "Universal physical triggers govern cosmic particle jets across all mass scales, demonstrating nature's structural invariance. \u2014 Nature Astronomy", "secondary_title": "NFL Reconstructions, Space Telescopes & Pro Bono Legal Desk", "secondary_items": [{"head": "Title feels like a formality for Arsenal side yet to hit top gear", "body": "Arsenal's Premier League title defence has taken on an increasingly inevitable air, even as the fluent, dominant performances that carried them to last season's crown remain largely out of sight. Mikel Arteta's side continue to bank results at the top of the table through grit, game management and defensive discipline rather than sparkle, and the gap to their nearest pursuers has widened steadily enough for supporters to treat the remaining fixtures less as a contest and more as a countdown.\n\nThat outcome-over-spectacle formula is precisely why the defence now feels like a formality. Champions are defined not by their peaks but by their floor, and Arsenal's floor has stayed high enough to win on off-days, absorb pressure and close out matches that might have slipped away in previous campaigns. Rotation has allowed Arteta to protect key players without diluting standards, while a settled defensive structure has kept opposition chances to a minimum. Comforting as all this is for the Emirates Stadium faithful, the most striking element is what is still to come: the Gunners have managed it without ever hitting top gear.\n\nHistory counsels caution all the same. The season concludes in May 2026, and titles are conventionally sealed in its final months rather than in winter, when congested fixtures, a transfer window that opens in January 2026 and the accumulated strain of a long campaign test even the strongest sides. Should Arsenal's cushion survive the winter programme, the task for their rivals will shift from reigniting the race to preserving pride in the run-in. Either way, one truth stands out: the best version of this Arsenal team has yet to appear, and a race that already feels decided could become a procession if it ever does.", "source": "BBC Sport & Sky Sports", "url": "https://www.bbc.co.uk/sport/football/articles/cmqlqwd3lp3go?at_medium=RSS&at_campaign=rss"}, {"head": "Kane wins BBC Sports Personality of the Year 2026", "body": "England captain Harry Kane has been named the BBC Sports Personality of the Year for 2026, claiming the broadcaster's flagship annual award. Kane was also crowned Men's Footballer of the Year for 2026, a double recognition that confirms his standing at the summit of the game. The result places the England skipper among the most celebrated names in the prize's long history.\n\nThe Sports Personality award is voted for by the public and is widely regarded as one of the most coveted accolades in sport, weighing achievement alongside character and lasting impact. For Kane, the honour follows his years of service as England captain and as the country's all-time leading international goalscorer, a distinction he took over from Wayne Rooney in March 2023. His consistency across seasons at club and international level has made him one of the defining figures of the modern English game.\n\nThe dual recognition caps a year in which the England captain remained the focal point of his national side, and it strengthens his place among the sport's most durable performers. His success reflects both his record on the pitch and the esteem he commands among supporters across Britain, a combination that has carried him to the top of British sport's most public honours.", "source": "BBC Sport & ESPN / Cricinfo", "url": "https://www.bbc.co.uk/sport/football/articles/cwg7lm9924kyo?at_medium=RSS&at_campaign=rss"}, {"head": "Manchester United misery mounts after Palace loss, rampant Arsenal end winless run", "body": "Manchester United\u2019s miserable season hit a new low in a 2-1 defeat against relegation rivals Crystal Palace, while Premier League leaders Arsenal pummelled Bournemouth 4-1 to end their winless run on Sunday. Last weekend\u2019s game against Coventry \u2014 United\u2019s first league victory since August \u2014 was delayed by over 90 minutes after protesting fans refused to let the team bus leave the training ground to travel to Old Trafford.\n\nUnited have conceded in each of their last 18 matches in all competitions, their longest run without a clean sheet since a streak of 22 that ended in February 1964. Arsenal, trying to win successive English titles for the first time since the 1930s, are six points clear of second-placed Manchester City, who drew 3-3 with Chelsea on Saturday.\n\nPascal Gross bundled the ball over the line midway through the first half for the Seagulls\u2019 first league goal since early November, and Charalampos Kostoulas made it 2-0 in the 61st minute.", "source": "Dawn Sport Desk", "url": "https://www.dawn.com/news/2051091/manchester-united-misery-mounts-after-palace-loss-rampant-arsenal-end-winless-run"}, {"head": "Arsenal thrash Bournemouth to extend lead at top of table", "body": "Martin Odegaard struck twice as Arsenal delivered an emphatic performance to sweep aside Bournemouth at Emirates Stadium, extending their lead at the summit of the Premier League table and restoring momentum to their title defence. The captain's double proved the decisive force in a victory that was comprehensive in both control and execution, leaving the visitors with no route back into the contest.\n\nOdegaard, operating in his customary role as the axis of Arsenal's midfield, combined authority on the ball with a cutting edge in the final third, and his goals carried the stamp of a leader setting the standard for the champions around him. For a side whose campaign had briefly drifted, the afternoon served as a pointed reminder of the composure and creativity that underpinned their championship pedigree.\n\nThe result reasserts Arsenal's grip on top spot and sends an unambiguous message to their rivals that the defence of their crown remains firmly on course, with the Emirates crowd afforded a statement win to underline the gap in class between the two sides.", "source": "BBC Sport Wire", "url": "https://www.bbc.co.uk/sport/football/videos/c8e39dd2w1x4o?at_medium=RSS&at_campaign=rss"}, {"head": "Pro Bono Customs & Taxpayer Advisory Desk (Muhammad Iqbal Bhawana)", "body": "100% Gratis legal assistance for taxpayers facing Customs SCNs, Demand Notices, valuation disputes, or statutory appeals. Contact: WhatsApp +92 300 7698209 / +92 321 9211243 | Email: iqbalbhawana@gmail.com", "source": "Bhawana Tribune Legal Advisory Unit", "url": "https://wa.me/923007698209"}]}];
+const FORECAST_DATA = [{"date": "KARACHI PORT", "cond": "FAIR", "temp": "34\u00b0C / 25\u00b0C", "pop": "Port Karachi: Dwell normal \u00b7 Clear Fairways"}, {"date": "PORT QASIM", "cond": "CLEAR", "temp": "35\u00b0C / 24\u00b0C", "pop": "Turnaround < 18h \u00b7 Marine Telemetry Active"}, {"date": "LAHORE DRY PORT", "cond": "DRY & SUNNY", "temp": "32\u00b0C / 20\u00b0C", "pop": "Rail Freight Operational \u00b7 Customs Normal"}, {"date": "ISLAMABAD", "cond": "CLEAR", "temp": "30\u00b0C / 17\u00b0C", "pop": "FBR Telemetry & Interbank Flow Normal"}, {"date": "SKARDU & GILGIT", "cond": "CRISP AUTUMN", "temp": "21\u00b0C / 08\u00b0C", "pop": "100% On-time flights \u00b7 Doppler Radar Active"}];
+let activeDeskId = 1;
+
+// Render Weather & Logistics Bar
+function renderWeatherBar() {
+  try {
+    const wGrid = document.getElementById('weatherGrid');
+    if (!wGrid) return;
+    const items = Array.isArray(FORECAST_DATA) ? FORECAST_DATA : (FORECAST_DATA && typeof FORECAST_DATA === 'object' ? [FORECAST_DATA] : []);
+    if (!items || items.length === 0) {
+      if (wGrid.parentElement) wGrid.parentElement.style.display = 'none';
+      return;
+    }
+    wGrid.innerHTML = items.map(it => `
+      <div class="weather-card">
+        <div class="weather-date-cond">
+          <span>${it.date || it.city || 'OBSERVATION'}</span>
+          <span style="color: #fbbf24;">${it.cond || it.condition || ''}</span>
+        </div>
+        <div class="weather-temp">${it.temp || (it.high ? `${it.high} / ${it.low}` : '')}</div>
+        <div class="weather-pop">${it.pop || it.condition || ''}</div>
+      </div>
+    `).join('');
+  } catch (err) {
+    console.warn("weather bar notice:", err);
+  }
+}
+try {
+  renderWeatherBar();
+} catch (e) {
+  console.warn("weather bar init notice:", e);
+}
+
+function unescapeText(val) {
+  return String(val == null ? '' : val)
+    .replace(/\\+r\\+n/g, '\n')
+    .replace(/\\+[nr]/g, '\n')
+    .replace(/\\+t/g, ' ')
+    .replace(/\\+(["'])/g, '$1')
+    .replace(/\r\n/g, '\n')
+    .replace(/\r/g, '\n');
+}
+
+function splitParas(val) {
+  const raw = Array.isArray(val) ? val : [val];
+  const out = [];
+  for (const chunk of raw) {
+    const cleaned = unescapeText(chunk).trim();
+    if (!cleaned) continue;
+    const parts = cleaned.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+    if (parts.length === 1 && parts[0].includes('\n')) {
+      for (const ln of parts[0].split('\n').map(s => s.trim()).filter(Boolean)) out.push(ln);
+    } else {
+      for (const p of parts) out.push(p);
+    }
+  }
+  return out;
+}
+
+function renderParagraphsHtml(val) {
+  return splitParas(val).map(p => `<p>${p}</p>`).join('');
+}
+
+function dedupeDeckBody(deck, bodyVal) {
+  const cleanDeck = unescapeText(deck || '').trim();
+  const paras = splitParas(bodyVal);
+  const norm = s => String(s || '').toLowerCase().replace(/[^\w\u0600-\u06FF]+/g, ' ').trim();
+  if (cleanDeck && paras.length > 0) {
+    const dn = norm(cleanDeck);
+    const p0n = norm(paras[0]);
+    if (dn === p0n || (dn.length >= 24 && p0n.startsWith(dn)) || (p0n.length >= 24 && dn.startsWith(p0n))) {
+      if (paras.length >= 2) {
+        return { deck: paras[0].length >= cleanDeck.length ? paras[0] : cleanDeck, body: paras.slice(1) };
+      }
+      return { deck: '', body: [paras[0].length >= cleanDeck.length ? paras[0] : cleanDeck] };
+    }
+  }
+  return { deck: cleanDeck, body: paras };
+}
+
+function buildDeskCardHtml(d, showNav = true) {
+  const heroSplit = dedupeDeckBody(d.deck, d.body);
+  let editorialHtml = '';
+  if (d.editorial) {
+    const edSplit = dedupeDeckBody(d.editorial.deck, d.editorial.paragraphs);
+    editorialHtml = `
+      <section class="editorial-special" aria-label="Editorial">
+        <div class="editorial-special-kicker" style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: #9a6b16; margin-bottom: 6px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">EDITORIAL</div>
+        <div class="editorial-special-title">${unescapeText(d.editorial.title)}</div>
+        ${edSplit.deck ? `<div class="editorial-special-deck">${edSplit.deck}</div>` : ''}
+        <div class="editorial-special-body">
+          ${edSplit.body.map(p => `<p>${p}</p>`).join('')}
+        </div>
+      </section>
+    `;
+  }
+
+  let secondaryHtml = '';
+  if (d.secondary_items && d.secondary_items.length > 0) {
+    secondaryHtml = `
+      <div class="secondary-section">
+        <div class="secondary-heading">${d.secondary_title}</div>
+        <div class="secondary-grid">
+          ${d.secondary_items.map(it => `
+            <div class="secondary-card" ${it.url ? `onclick="window.open('${it.url}', '_blank', 'noopener,noreferrer')"` : ''} style="${it.url ? 'cursor: pointer;' : ''}" title="Click to view original source dispatch">
+              <div>
+                <div class="card-head">
+                  ${it.url ? `<a href="${it.url}" target="_blank" rel="noopener noreferrer" class="card-head-link" onclick="event.stopPropagation()">${unescapeText(it.head)} <span class="ext-link-arrow">↗</span></a>` : unescapeText(it.head)}
+                </div>
+                <div class="card-body">${renderParagraphsHtml(it.body)}</div>
+              </div>
+              <div class="card-source">${it.url ? `<a href="${it.url}" target="_blank" rel="noopener noreferrer" class="source-link" onclick="event.stopPropagation()">${it.source} ↗</a>` : it.source}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <article class="desk-card" id="deskCard-${d.id}">
+      <div class="meta-row">
+        <span class="tag-pill">${d.desk}</span>
+        <span class="category-pill">${d.category}</span>
+        <span class="date-text">${d.date} • ${d.readTime}</span>
+      </div>
+
+      <section class="hero-story-block" aria-label="Lead Story">
+        <h2 class="hero-headline">${d.hero_url ? `<a href="${d.hero_url}" target="_blank" rel="noopener noreferrer" class="hero-headline-link" title="Click to view original source dispatch">${unescapeText(d.headline)} <span class="ext-link-arrow">↗</span></a>` : unescapeText(d.headline)}</h2>
+        ${heroSplit.deck ? `<p class="hero-deck">${heroSplit.deck}</p>` : ''}
+
+        <div class="hero-body">
+          ${heroSplit.body.map(p => `<p>${p}</p>`).join('')}
+        </div>
+
+        ${d.hero_source ? `
+        <div class="hero-source" style="margin: -10px 0 24px 0; font-size: 13px; color: #a1a1aa; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+          Source: ${d.hero_url ? `<a href="${d.hero_url}" target="_blank" rel="noopener noreferrer" style="color: #cda851; text-decoration: none; border-bottom: 1px dotted rgba(205,168,81,0.6); font-weight: 600;">${d.hero_source} ↗</a>` : d.hero_source}
+        </div>
+        ` : ''}
+
+        <blockquote class="quote-box">
+          <p class="quote-text">"${d.quote}"</p>
+          <cite class="quote-author">— ${d.author}, ${d.authorRole}</cite>
+        </blockquote>
+      </section>
+
+      ${editorialHtml}
+
+      ${secondaryHtml}
+
+      ${d.id === 6 ? `
+      <section class="legal-disclaimer-card">
+        <div class="legal-disclaimer-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          Publisher's Legal Notice · AI Generation & Limitation of Liability
+        </div>
+        <p class="legal-disclaimer-text">
+          <b>Wholly Artificially Generated:</b> <i>Bhawana Tribune</i> is an experimental, non-profit digital newspaper wholly artificially generated by automated multi-agent artificial intelligence pipelines without any manual intervention, modification, or pre-publication curation by the named editor.
+        </p>
+        <p class="legal-disclaimer-text">
+          <b>Source Attribution & Disclaimers:</b> Diligent efforts have been made to attribute all news items, regulatory summaries, gazette notifications, market telemetry, and scientific briefs to original sources via verified interactive hyperlinks. Neither the editor, the publisher, nor the automated multi-agent pipeline assumes any legal liability or warranty for inaccuracies, omissions, third-party claims, or temporal shifts in source records. Readers and corporate entities must verify statutory SROs and compliance deadlines independently with official government gazettes.
+        </p>
+        <p class="legal-disclaimer-text">
+          <b>Non-Commercial Status:</b> Published strictly for non-profit research, public educational awareness, and technology benchmarking.
+        </p>
+
+        <div style="margin-top: 24px; padding-top: 20px; border-top: 1px dashed rgba(217, 119, 6, 0.3);">
+          <div class="legal-disclaimer-title" style="font-size: 15px;">
+            Pro Bono Customs & Taxpayer Advisory Desk · Muhammad Iqbal Bhawana
+          </div>
+          <p class="legal-disclaimer-text">
+            <b>Gratis Assistance on Customs & Taxation:</b> Any taxpayer, importer, exporter, industrialist, or clearing agent having issues regarding Pakistan Customs or Federal/Provincial taxation matters (including issuance of Show Cause Notices [SCNs], Demand Notices, valuation disputes, input tax adjustments, SRO interpretations, or statutory appeals) is invited to reach out directly to Muhammad Iqbal Bhawana for guidance.
+          </p>
+          <div class="advisory-gratis-pill">100% GRATIS · PURELY PRO BONO · NO FEE OR CHARGE EVER LEVIED</div>
+          <div class="legal-contacts-row">
+            <span><b>WhatsApp:</b> <a href="https://wa.me/923007698209" target="_blank">+92 300 7698209</a> &nbsp;|&nbsp; <a href="https://wa.me/923219211243" target="_blank">+92 321 9211243</a></span>
+            <span><b>Email:</b> <a href="mailto:iqbalbhawana@gmail.com">iqbalbhawana@gmail.com</a></span>
+            <span><b>Jurisprudence:</b> Dedicated to transparent tax jurisprudence, compliance advocacy, and public legal education.</span>
+          </div>
+        </div>
+      </section>
+      ` : ''}
+
+      ${showNav ? `
+      <div style="display: flex; justify-content: space-between; margin-top: 36px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08);">
+        <button class="nav-btn" onclick="renderDesk(${d.id === 1 ? 6 : d.id - 1})">
+          ← Previous Desk (0${d.id === 1 ? 6 : d.id - 1})
+        </button>
+        <button class="nav-btn" onclick="renderDesk(${d.id === 6 ? 1 : d.id + 1})">
+          Next Desk (0${d.id === 6 ? 1 : d.id + 1}) →
+        </button>
+      </div>
+      ` : ''}
+    </article>
+  `;
+}
+
+function renderDesk(id) {
+  try {
+    activeDeskId = id;
+    const urduLink = document.getElementById('urduSwitchLink');
+    if (urduLink) {
+      urduLink.href = `./urdu.html?desk=${id}`;
+    }
+
+    // Update pills
+    const pillsContainer = document.getElementById('deskPills');
+    if (pillsContainer) {
+      const deskButtons = DESKS.map(item => `
+        <button class="desk-pill ${item.id === id ? 'active' : ''}" onclick="renderDesk(${item.id})">
+          Desk 0${item.id} • ${item.category}
+        </button>
+      `).join('');
+      const allButton = `
+        <button class="desk-pill ${id === 'all' ? 'active' : ''}" onclick="renderDesk('all')" style="border-color: #d97706; background: ${id === 'all' ? '#d97706' : 'rgba(217,119,6,0.15)'}; color: ${id === 'all' ? '#000' : '#fbbf24'}; font-weight: 800;">
+          ✦ All 6 Desks (Complete Broadsheet)
+        </button>
+      `;
+      pillsContainer.innerHTML = deskButtons + allButton;
+    }
+
+    const stage = document.getElementById('deskStage');
+    if (!stage) return;
+
+    if (id === 'all') {
+      stage.innerHTML = DESKS.map(d => buildDeskCardHtml(d, false)).join('<div style="height: 32px; border-bottom: 2px dashed rgba(217, 119, 6, 0.35); margin-bottom: 32px;"></div>');
+    } else {
+      const numId = typeof id === 'number' ? id : parseInt(id, 10);
+      const d = DESKS.find(item => item.id === numId) || DESKS[0];
+      stage.innerHTML = buildDeskCardHtml(d, true);
+    }
+  } catch (err) {
+    console.error("Critical error in renderDesk:", err);
+  }
+}
+
+// Initialize with URL parameter support
+try {
+  const urlParams = new URLSearchParams(window.location.search);
+  const paramDesk = urlParams.get('desk');
+  if (paramDesk === 'all') {
+    activeDeskId = 'all';
+  } else {
+    const parsed = parseInt(paramDesk || '1', 10);
+    if (!isNaN(parsed) && parsed >= 1 && parsed <= 6) {
+      activeDeskId = parsed;
+    }
+  }
+  renderDesk(activeDeskId);
+} catch (e) {
+  console.error("Initialization error:", e);
+  renderDesk(1);
+}
+</script>
+
+</body>
+</html>
