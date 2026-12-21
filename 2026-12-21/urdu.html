@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بھوانہ ٹریبیون — سرین ویب میگزین ایڈیشن (پیر، ۲۱ دسمبر ۲۰۲۶ء)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #060a12;
+    color: #e2e8f0;
+    font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
+    min-height: 100vh;
+    padding: 24px 16px 64px;
+    -webkit-font-smoothing: antialiased;
+    direction: rtl;
+    text-align: right;
+  }
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  /* Top Masthead */
+  .masthead {
+    background: linear-gradient(180deg, #0b1326 0%, #080e1e 100%);
+    border: 1px solid rgba(217, 119, 6, 0.35);
+    border-radius: 28px;
+    padding: 32px 40px;
+    margin-bottom: 28px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .masthead-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 20px;
+  }
+
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .seal-svg {
+    width: 64px;
+    height: 64px;
+    filter: drop-shadow(0 4px 12px rgba(217, 119, 6, 0.4));
+  }
+
+  .brand-title {
+    font-family: 'Amiri', 'Noto Nastaliq Urdu', serif;
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    background: linear-gradient(180deg, #ffffff 0%, #fbbf24 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.3;
+  }
+
+  .brand-tagline {
+    font-size: 14px;
+    color: #94a3b8;
+    margin-top: 4px;
+    line-height: 1.8;
+  }
+
+  .lang-switcher {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(15, 26, 54, 0.8);
+    border: 1px solid rgba(217, 119, 6, 0.3);
+    padding: 4px;
+    border-radius: 9999px;
+  }
+
+  .lang-btn {
+    padding: 6px 14px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .lang-btn.active {
+    background: #d97706;
+    color: #ffffff;
+  }
+
+  .lang-btn.inactive {
+    color: #94a3b8;
+  }
+
+  .lang-btn.inactive:hover {
+    color: #fbbf24;
+  }
+
+  .edition-badge {
+    background: rgba(217, 119, 6, 0.15);
+    border: 1px solid #d97706;
+    color: #fbbf24;
+    padding: 8px 18px;
+    border-radius: 9999px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    line-height: 1.8;
+  }
+
+  /* Desk Navigation Pills */
+  .desk-pills {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .desk-pill {
+    background: #0b1328;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #94a3b8;
+    padding: 10px 20px;
+    border-radius: 9999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Noto Nastaliq Urdu', serif;
+    line-height: 1.8;
+  }
+
+  .desk-pill:hover {
+    border-color: #d97706;
+    color: #fbbf24;
+    background: rgba(217, 119, 6, 0.08);
+  }
+
+  .desk-pill.active {
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+    border-color: #f59e0b;
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(217, 119, 6, 0.4);
+  }
+
+  /* Main Presentation Stage */
+  .desk-card {
+    background: linear-gradient(180deg, #090f20 0%, #070c18 100%);
+    border: 1px solid rgba(217, 119, 6, 0.3);
+    border-radius: 28px;
+    padding: 48px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .meta-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  .tag-pill {
+    background: #d97706;
+    color: #050a14;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 14px;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+    line-height: 1.8;
+  }
+
+  .category-pill {
+    background: rgba(255, 255, 255, 0.06);
+    color: #fbbf24;
+    border: 1px solid rgba(217, 119, 6, 0.3);
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 6px;
+    line-height: 1.8;
+  }
+
+  .date-text {
+    color: #64748b;
+    font-size: 13px;
+    margin-right: auto;
+    line-height: 1.8;
+  }
+
+  .hero-headline {
+    font-family: 'Amiri', 'Noto Nastaliq Urdu', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  }
+
+  .hero-deck {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 2.3;
+    color: #ffffff;
+    margin-bottom: 32px;
+    padding-right: 20px;
+    border-right: 4px solid #d97706;
+    background: rgba(217, 119, 6, 0.05);
+    border-radius: 0 8px 8px 0;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  }
+
+  .hero-body p {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 2.4;
+    color: #f8fafc;
+    margin-bottom: 22px;
+    text-align: justify;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Quote Box */
+  .quote-box {
+    background: linear-gradient(135deg, rgba(15, 26, 54, 0.9) 0%, rgba(8, 14, 30, 0.95) 100%);
+    border: 1px solid rgba(217, 119, 6, 0.35);
+    border-radius: 20px;
+    padding: 32px 36px;
+    margin: 36px 0;
+    position: relative;
+  }
+
+  .quote-box::before {
+    content: "«";
+    font-family: 'Amiri', serif;
+    font-size: 55px;
+    color: rgba(217, 119, 6, 0.35);
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    line-height: 1;
+  }
+
+  .quote-text {
+    font-size: 19px;
+    color: #fde68a;
+    line-height: 2.2;
+    position: relative;
+    z-index: 1;
+  }
+
+  .quote-author {
+    font-size: 14px;
+    color: #94a3b8;
+    margin-top: 14px;
+    display: block;
+    line-height: 1.8;
+  }
+
+  /* Page 3 Lead Editorial Special Box */
+  .editorial-special {
+    background: rgba(15, 23, 42, 0.8);
+    border: 2px solid #b45309;
+    border-radius: 24px;
+    padding: 36px 40px;
+    margin: 36px 0;
+  }
+
+  .editorial-special-title {
+    font-family: 'Amiri', 'Noto Nastaliq Urdu', serif;
+    font-size: 26px;
+    color: #fbbf24;
+    font-weight: 800;
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+
+  .editorial-special-deck {
+    font-size: 18px;
+    color: #e2e8f0;
+    margin-bottom: 24px;
+    line-height: 2.1;
+    border-right: 3px solid #fbbf24;
+    padding-right: 16px;
+  }
+
+  .editorial-special-body p {
+    margin-bottom: 18px;
+    font-size: 17.5px;
+    line-height: 2.3;
+    color: #f8fafc;
+    text-align: justify;
+  }
+
+  /* Secondary Items Grid */
+  .secondary-section {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 36px;
+    margin-top: 40px;
+  }
+
+  .secondary-heading {
+    font-family: 'Amiri', 'Noto Nastaliq Urdu', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fbbf24;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    line-height: 1.6;
+  }
+
+  .secondary-heading::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #d97706;
+  }
+
+  .secondary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  .secondary-card {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.25s ease;
+  }
+
+  .secondary-card:hover {
+    border-color: rgba(217, 119, 6, 0.4);
+    background: rgba(15, 23, 42, 0.9);
+    transform: translateY(-2px);
+  }
+
+  .card-head {
+    font-family: 'Amiri', 'Noto Nastaliq Urdu', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+
+  .card-body {
+    font-size: 15px;
+    color: #e2e8f0;
+    line-height: 2.2;
+    margin-bottom: 16px;
+    text-align: justify;
+  }
+
+  .card-body p {
+    margin-bottom: 12px;
+  }
+
+  .card-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  .card-source {
+    font-size: 12px;
+    font-weight: 600;
+    color: #f59e0b;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 8px;
+    line-height: 1.8;
+  }
+
+  /* Legal Disclaimer & Limitation of Liability Banner (Desk 6) */
+  .legal-disclaimer-card {
+    background: linear-gradient(180deg, #0b1328 0%, #070d1c 100%);
+    border: 1px solid rgba(217, 119, 6, 0.4);
+    border-right: 4px solid #d97706;
+    border-radius: 20px;
+    padding: 30px 36px;
+    margin-top: 40px;
+  }
+
+  .legal-disclaimer-title {
+    font-family: 'Amiri', 'Noto Nastaliq Urdu', serif;
+    font-size: 20px;
+    color: #fbbf24;
+    font-weight: 800;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.6;
+  }
+
+  .legal-disclaimer-text {
+    font-size: 14px;
+    line-height: 2.2;
+    color: #cbd5e1;
+    margin-bottom: 12px;
+    text-align: justify;
+  }
+
+  .legal-disclaimer-text b {
+    color: #f1f5f9;
+  }
+
+  .advisory-gratis-pill {
+    display: inline-block;
+    background: rgba(217, 119, 6, 0.15);
+    border: 1px solid #d97706;
+    color: #fbbf24;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 16px;
+    border-radius: 9999px;
+    margin: 10px 0 14px;
+    line-height: 1.8;
+  }
+
+  .legal-contacts-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 13.5px;
+    color: #94a3b8;
+    margin-top: 10px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    line-height: 1.8;
+  }
+
+  .legal-contacts-row a {
+    color: #38bdf8;
+    text-decoration: none;
+    font-weight: 600;
+    direction: ltr;
+    display: inline-block;
+  }
+
+  .legal-contacts-row a:hover {
+    text-decoration: underline;
+  }
+
+  /* Footer Navigation */
+  .footer-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.8;
+  }
+
+  .nav-btn {
+    background: #0f1a36;
+    border: 1px solid rgba(217, 119, 6, 0.3);
+    color: #fbbf24;
+    padding: 10px 24px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: 'Noto Nastaliq Urdu', serif;
+    line-height: 1.8;
+  }
+
+  .nav-btn:hover {
+    background: #f59e0b;
+    color: #050a14;
+  }
+
+  /* Interactive News Links & External Icons (Urdu) */
+  .hero-headline-link {
+    color: #ffffff;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    display: inline;
+  }
+  .hero-headline-link:hover {
+    color: #fbbf24;
+    text-shadow: 0 0 14px rgba(245, 158, 11, 0.4);
+  }
+  .card-head-link {
+    color: #ffffff;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  .card-head-link:hover {
+    color: #fbbf24;
+    text-decoration: underline;
+  }
+  .ext-link-arrow {
+    display: inline-block;
+    color: #f59e0b;
+    font-size: 0.82em;
+    margin-right: 6px;
+    transition: transform 0.2s ease;
+    font-weight: 700;
+  }
+  .secondary-card:hover .ext-link-arrow,
+  .hero-headline-link:hover .ext-link-arrow {
+    transform: translate(-2px, -2px);
+  }
+  .source-link {
+    color: #cda851;
+    text-decoration: none;
+    border-bottom: 1px dotted rgba(205, 168, 81, 0.6);
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+  .source-link:hover {
+    color: #fbbf24;
+    border-bottom-color: #fbbf24;
+  }
+
+  /* Weather & Logistics Bar (Urdu) */
+  .weather-forecast-bar {
+    margin-top: 18px;
+    padding: 16px 22px;
+    background: rgba(10, 18, 38, 0.85);
+    border: 1px solid rgba(217, 119, 6, 0.3);
+    border-radius: 16px;
+    backdrop-filter: blur(8px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    direction: rtl;
+  }
+  .weather-bar-title {
+    font-family: 'Amiri', serif;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #fbbf24;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .weather-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+  }
+  .weather-card {
+    background: rgba(15, 26, 54, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: all 0.2s ease;
+    text-align: right;
+  }
+  .weather-card:hover {
+    border-color: rgba(217, 119, 6, 0.4);
+    background: rgba(18, 32, 68, 0.8);
+  }
+  .weather-date-cond {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #f59e0b;
+    font-family: 'Noto Nastaliq Urdu', serif;
+  }
+  .weather-temp {
+    font-size: 14px;
+    font-weight: 800;
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .weather-pop {
+    font-size: 11px;
+    color: #94a3b8;
+    line-height: 1.5;
+    font-family: 'Noto Nastaliq Urdu', serif;
+  }
+
+  @media (max-width: 768px) {
+    body { padding: 14px 10px 44px; }
+    .masthead { padding: 20px 18px; border-radius: 18px; }
+    .brand-title { font-size: 24px; }
+    .seal-svg { width: 46px; height: 46px; }
+    .desk-grid, .news-grid, .cards-grid, .two-col-grid, .three-col-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="masthead-header">
+      <div class="brand-group">
+        <svg class="seal-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="100" r="92" stroke="#d97706" stroke-width="3" fill="none"/>
+          <circle cx="100" cy="100" r="86" stroke="#b45309" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
+          <circle cx="100" cy="100" r="82" fill="#080e1e"/>
+          <line x1="68" y1="92" x2="132" y2="92" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+          <line x1="100" y1="65" x2="100" y2="138" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="100" cy="92" r="4" fill="#fbbf24"/>
+          <path d="M 52 148 Q 100 162 148 148 Q 138 160 100 162 Q 62 160 52 148 Z" fill="#d97706"/>
+          <text x="100" y="157" fill="#fbbf24" font-size="8" font-weight="bold" font-family="serif" text-anchor="middle" letter-spacing="1.2">VERITAS & LEX</text>
+        </svg>
+        <div>
+          <h1 class="brand-title">روزنامہ بھوانہ ٹریبیون</h1>
+          <div class="brand-tagline">سرین ویب میگزین ایڈیشن (اردو نستعلیق) • بانی و مدیرِ اعلیٰ: محمد اقبال بھوانہ</div>
+        </div>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+        <div class="lang-switcher">
+          <a href="./index.html" class="lang-btn inactive" id="engSwitchLink" title="Read in English">English</a>
+          <span class="lang-btn active">اردو</span>
+        </div>
+        <div class="edition-badge">پیر، ۲۱ دسمبر ۲۰۲۶ء</div>
+      </div>
+    </div>
+
+    <!-- Desk Navigation -->
+    <div class="desk-pills" id="deskPills">
+      <!-- Injected via JavaScript -->
+    </div>
+
+    <!-- Regional Logistics & Weather Forecast Bar (Urdu) -->
+    <div class="weather-forecast-bar">
+      <div class="weather-bar-title">
+        <span>⛅</span> علاقائی موسمیاتی و پورٹ لاجسٹکس پیشگوئی · ۵ روزہ تصدیق شدہ مشاہدات
+      </div>
+      <div class="weather-grid" id="weatherGrid">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Desk Card Presentation Stage -->
+  <main id="deskStage">
+    <!-- Rendered dynamically -->
+  </main>
+
+  <footer class="footer-bar">
+    <div>بھوانہ ٹریبیون • عالمی ڈیجیٹل ماسٹر ایڈیشن • مصدقہ گزٹ و قانونی جریدہ</div>
+    <div>۱۰۰٪ مصنوعی ذہانت سے خودکار انداز میں مرتب کردہ ریسرچ ایڈیشن</div>
+  </footer>
+</div>
+
+<script>
+const DESKS = [{"id": 1, "desk": "ڈیسک ۱: کسٹمز، وفاقی ٹیکس و اداریہ", "category": "کسٹمز ویلیوایشن و تجارتی خسارہ", "readTime": "۴ منٹ مطالعہ", "date": "پیر، ۲۱ دسمبر ۲۰۲۶ء", "headline": "اسٹیٹ بینک آف پاکستان نے وفاقی خزانے میں ریکارڈ 1.93 ٹریلین روپے منافع منتقل کر دیا", "deck": "ٹوکیو: جاپان کی خلائی ایجنسی نے سوموار کو کہا کہ گزشتہ ہفتے بغیر عملے کے خلائی جہاز سے رابطہ منقطع ہو جانے کے بعد اس نے اپنے چاند لینڈر کا آپریشن ختم کر دیا ہے۔", "author": "محمد اقبال بھوانہ", "authorRole": "بانی و سینئر ممبر پاکستان کسٹمز سروس (ریٹائرڈ)", "hero_source": "روزنامہ ڈان · بزنس ڈیسک", "hero_url": "https://www.dawn.com/news/1854992/sbp-remits-record-rs193-trillion-profit-to-federal-government", "body": ["اسمارٹ لینڈر فار انویسٹیگیٹنگ مون (SLIM)، جسے لینڈنگ کی اعلیٰ درستگی کے باعث \"مون سنائپر\" کا خطاب دیا گیا، آٹھ ماہ قبل چاند پر اترا تھا — اسی کے نتیجے میں جاپان چاند پر نرم لینڈنگ حاصل کرنے والا صرف پانچواں ملک بن گیا تھا۔", "جاپان ایرو اسپیس ایکسپلوریشن ایجنسی (JAXA) نے ایکس (سابقہ ٹوئٹر) پر لکھا کہ چاند کی تین سخت سرد راتوں یا چھ ٹھنڈے ہفتوں کے بعد گزشتہ ہفتے SLIM سے رابطے کی کوشش کی گئی، مگر اس سے کوئی جوابی ردعمل موصول نہ ہوا۔", "\"ہم نے یہ طے کیا کہ SLIM سے رابطہ دوبارہ بحال کرنے کا کوئی امکان باقی نہیں رہا، اور 23 اگست کو تقریباً 22:40 (1340 GMT) پر ہم نے SLIM کی سرگرمی روکنے کا حکم بھیج دیا\"، جے اے ایکس اے نے یہ بات آپریشن کے آغاز کو تقریباً ایک سال ہونے پر کہی۔", "\"SLIM نے اپنی حالت اور اردگرد کے ماحول سے متعلق معلومات بھیجنا متوقع مدت سے کہیں زیادہ طویل عرصے تک جاری رکھا۔ لانچ کے وقت یہ کسی کے ذہن میں بھی نہیں تھا کہ یہ آپریشن اتنی دیر تک جاری رہے گا\"، ایجنسی نے کہا۔", "بغیر عملے کے اس لینڈر کی جنوری میں چاند پر لینڈنگ کامیاب رہی، تاہم وہ ٹیڑھے زاویے سے اترا تھا جس کے باعث اس کے شمسی پینلز غلط سمت کی جانب ہو کر رہ گئے۔"], "quote": "ریونیو اسیسمنٹ ایک قانونی اور عدالتی عمل ہے، نہ کہ انتظامی اختیارات کے بل بوتے پر تاجروں پر یکطرفہ قیمتیں تھوپنے کا نام۔ — محمد اقبال بھوانہ", "secondary_title": "کسٹمز، ٹیرف اور ریونیو اسیسمنٹ ڈسپیچز", "secondary_items": [{"head": "پاکستان کا ٹیکس نظام کاروباری نمو کو حوصلہ شکن بناتا ہے — آئی ایم ایف", "body": "انٹرنیشنل مانیٹری فنڈ (آئی ایم ایف) نے پاکستان سے کہا ہے کہ وہ کمپنیوں پر عائد مینیمم ٹرن اوور ٹیکس کو بتدریج ختم کر دے اور کاروباری ادارے کے حجم کی بنیاد پر قائم الگ الگ کارپوریٹ انکم ٹیکس کے نظاموں کا خاتمہ کر دے۔ قرض دہندہ ادارے کا استدلال یہ ہے کہ مینیمم ٹرن اوور ٹیکس کا نظام نمو کو حوصلہ شکن بناتا ہے۔ یہ تجاویز آئی ایم ایف کی خصوصی رپورٹ «Tax Reform Priorities in Pakistan» (پاکستان میں ٹیکس اصلاح کی ترجیحات) کا حصہ ہیں، جس میں ودھولڈنگ ٹیکس کو بتدریج ختم کرنے کی سفارش بھی کی گئی ہے۔ فنڈ چاہتا ہے کہ ایک سادہ تر نظام مرتب کیا جائے جس کے تحت تمام کاروباری آمدنی کا حساب ایک ہی طریقے سے لگایا جائے۔ رپورٹ کے مطابق، مینیمم ٹرن اوور ٹیکس نمو کو نقصان پہنچا سکتا ہے کیونکہ یہ کم منافع مارجن والی کمپنیوں کی سرمایہ کاری کو حوصلہ شکن بناتا ہے، جنہیں بالآخر زیادہ مؤثر شرحِ ٹیکس کا سامنا کرنا پڑتا ہے۔ آئی ایم ایف نے کہا کہ جن چھوٹے کاروباروں کی حساب کتاب کمزور ہے، ان پر ٹرن اوور ٹیکس برقرار رکھنے کے مستند جواز موجود ہیں، تاہم نسبتاً بڑی کمپنیوں کی صورت میں اسے برقرار رکھنے کے جواز کی گنجائش کم ہے۔ اس نے تجویز دی کہ اس ٹیکس کا بتدریج خاتمہ صرف اسی صورت میں کیا جائے جب دوسرے اقدامات اس کے باعث ہونے والی محصولاتی آمدنی کے نقصان کی پوری تلافی کر لیں۔", "source": "ProPakistani · معیشت و پالیسی", "url": "https://propakistani.pk/2026/12/20/pakistans-tax-system-discourages-business-growth-imf/"}, {"head": "ایس آر او 1166(I)/2026 اور کستمز خلاف ورزیوں کے جرمانوں کا ترمیم شدہ سقف", "body": "فیڈرل بورڈ آف ریوینیو (ایف بی آر) نے اسٹیوٹری ریگولیٹری آرڈر (ایس آر او) 1166(I)/2026 کے ذریعے کستمز کی خلاف ورزیوں کے لیے ترمیم شدہ جرمانہ شیڈول نوٹیفائی کر دیا ہے، جو یکم اکتوبر 2026 سے نافذ العمل ہوگا۔ اس آرڈر کے ذریعے گڈز ڈکلیئریشن کی تاخیر سے فائلنگ اور برآمدی کارگو کی لوڈنگ میں کوتاہی کے جرمانوں کے لیے ترمیم شدہ سقف مقرر کیے گئے ہیں، اور یہی دو خلاف ورزیوں کی اقسام اپ ڈیٹ شدہ شیڈول کے دائرے میں لائی گئی ہیں۔ اکتوبر 2026 کی نافذ العمل تاریخ سے درآمد کنندگان، کلیئرنگ ایجنٹس اور برآمد کنندگان ان ترمیم شدہ سقفوں کے دائرے میں آ جائیں گے، جو موجودہ کستمز فریم ورک کے تحت گڈز ڈکلیئریشن جمع کرانے میں تاخیر اور برآمدی کارگو کی لوڈنگ میں کمی کے مالی نتائج کو نئے سرے سے متعین کرتی ہیں۔\n\nجرمانے کی اس ترمیم کے ساتھ ساتھ ایس آر او 1166(I)/2026 نئی شفافیت کے قواعد کے حصے کے طور پر نیلام میں حصہ لینے والوں کے لیے کارگو کے جسمانی معائنے کو لازمی قرار دیتا ہے۔ کستمز کے نیلاموں میں ممکنہ حصہ لینے والوں (بڈرز) کو بولی کے عمل میں شامل ہونے سے قبل کارگو کا جسمانی معائنہ کرنا درکار ہوگا، تاکہ خریداری کے کسی بھی وعدے سے قبل پیش کیے جانے والے مال کی مقدار اور حالت کا براہِ راست جائزہ لیا جا سکے۔ یہ تقاضا بولی لگانے کی اہلیت کو لات (لاٹس) کی تصدیق سے براہِ راست جوڑتا ہے، جس کے نتیجے میں نیلام میں شرکت اب مال کے معائنے کے بغیر کیے جانے والے وعدوں سے دور ہو جاتی ہے۔\n\nیکم اکتوبر 2026 کی نافذ العمل تاریخ کاروباری برادری کو ایک متعین نقطہ فراہم کرتی ہے جس سے ترمیم شدہ سقف تاخیر سے گڈز ڈکلیئریشن کی فائلنگ اور برآمدی لوڈنگ کی کوتاہیوں پر عائد ہوں گے، جبکہ کستمز کارگو نیلاموں کے شرکاء کو اپنی تیاری میں لازمی معائنے کے مرحلے کو شامل کرنا ہوگا۔ نوٹیفیکیشن کے نافذ العمل ہونے کے ساتھ تاخیری فائلنگ اور برآمدی لوڈنگ کی کوتاہیوں پر عمل درآمد اپ ڈیٹ شدہ جرمانہ سقف کے تحت ہوگا، اور نیلام میں شرکت جسمانی معائنے کے تقاضے کے تابع آگے بڑھے گی، جس کے باعث اس آرڈر کے تحت تعمیل کے فرائض اور نیلامی طریقہ کار دونوں ایک ہی نافذ العمل تاریخ پر آ گئے ہیں۔", "source": "بزنس ریکارڈر · کستمز ڈائریکٹوریٹ", "url": "https://www.brecorder.com/news/40381109/customs-revised-penalty-regime-and-auction-transparency-rules"}, {"head": "برآمدات کے فروغ کے لیے پاکستان غذائی پروسیسنگ میں عمانی سرمایہ کاری پر توجہ دے رہا ہے", "body": "پاکستان عمانی تاجروں اور سرمایہ کاروں کی اپیل کر رہا ہے کہ وہ پاکستانی چاول، گوشت اور زرعی پیداوار سے مزید خریداری کریں اور ملکی غذائی پروسیسنگ میں سرمایہ کاری کریں، کیونکہ اسلام آباد خلیج کی طرف زرعی برآمدات کی توسیع کی کوشش کر رہا ہے۔ ایک سرکاری بیان میں پیر کو بتایا گیا کہ یہ پیش رفت وفاقی وزیر برائے تجارت جام کمال خان کے عمان کے سرکاری دورے کے دوران سامنے آئی، جب انہوں نے مقامی کاروباری برادری کی نمایاں شخصیات سے ملاقات کی تاکہ پاکستان اور عمان کے درمیان دوطرفہ تجارت اور سرمایہ کاری کی توسیع کے مواقع کا جائزہ لیا جا سکے۔\n\nملاقات کے دوران کاروباری برادری نے دوطرفہ تجارت کو متاثر کرنے والے چیلنجز کی نشاندہی کی اور دونوں ممالک کے درمیان زرعی اور غذائی مصنوعات کی روانی سے بہاؤ کو آسان بنانے کے لیے موجودہ رکاوٹوں پر قابو پانے کے اقدامات پر غور و خوض کیا۔ وزیراعظم آفس سلطان ہیثم بن طارق کی دعوت پر 21 تا 22 دسمبر 2026 کے دوران عمان کا دورہ کرے گا تاکہ دوطرفہ تعلقات کو مضبوط بنایا جا سکے اور تعاون کے نئے راستوں کی نشاندہی کی جا سکے۔\n\nیہ دورہ پاکستان اور عمان کے درمیان سفارتی تعلقات کے قیام کی 55 ویں سالگرہ سے ہم آہنگ ہے۔", "source": "بزنس ریکارڈر", "url": "https://www.brecorder.com/news/40454589/pakistan-eyes-omani-investment-in-food-processing-to-boost-exports"}, {"head": "پاکستان میں بجلی کی سبسڈی کے مستحقین کا تعین تبدیل ہونے جا رہا ہے", "body": "وفاقی حکومت پاکستان کے موجودہ بجلی کے سبسڈی نظام کو ایک ہدف شدہ معاونتی پروگرام سے بدلنے کی تیاری کر رہی ہے، جو اہلیت رکھنے والے کم آمدنی والے گھرانوں کو براہِ راست سبسڈی فراہم کرے گا۔ عالمی مالیاتی فنڈ (آئی ایم ایف) کی لچک اور استحکام سہولت (RSF) کے تحت تازہ جائزے کے مطابق، حکومت کا منصوبہ ہے کہ وہ قومی سماجی و معاشی رجسٹری (NSER) کا استعمال کرتے ہوئے بجلی کی سبسڈی کے اہل گھرانوں کی نشاندہی کرے۔ یہ اصلاح آئی ایم ایف کے ساختی اصلاحی اقدام RM12 کے تحت جنوری 2027 کے اختتام تک مکمل ہونے کے لیے مقرر ہے۔ حکومت عالمی بینک کے ساتھ مل کر بجلی کے صارفین کے ریکارڈ کو این ایس ای آر کے ڈیٹا بیس سے مماثل کرنے اور اہل گھرانوں کی نشاندہی کرنے کا کام کر رہی ہے۔ اس تصدیقی عمل کو نومبر 2026 کے اختتام تک مکمل کرنے کا شیڈول تھا، جس کے بعد حکومت سے توقع کی جا رہی تھی کہ وہ اہلیت کے معیارات کو حتمی شکل دے گی۔", "source": "ProPakistani · صنعت و تجارت", "url": "https://propakistani.pk/2026/12/20/pakistan-to-change-who-gets-electricity-subsidies/"}, {"head": "پاکستان کا زرِ مبادلہ سے متعلق قانونی ڈھانچہ متروک ہے: آئی ایم ایف", "body": "آئی ایم ایف کا کہنا ہے کہ پاکستان کو تدریجی اور احتیاط سے ترتیب دی گئی اصلاحات کے ذریعے اپنے نظامِ زرِ مبادلہ کو جدید بنانا چاہیے، جس میں موجودہ اکاؤنٹ کے لین دین اور براہِ راست خارجی سرمایہ کاری کو ترجیح دی جائے۔\n\nاسلام آباد، 20 دسمبر 2026: بین الاقوامی مالیاتی فنڈ (آئی ایم ایف) نے کہا ہے کہ پاکستان کا زرِ مبادلہ سے متعلق قانونی ڈھانچہ متروک ہے اور یہ خارجی کرنسی تک رسائی اور اس کے تبادلے میں نمایاں رکاوٹیں پیدا کرتا ہے، اور اس نے ملک کے نظامِ زرِ مبادلہ کی احتیاط سے ترتیب دی گئی جدید کاری کا مشورہ دیا ہے۔\n\nآئی ایم ایف کی پاکستان پر تازہ ترین ملک رپورٹ کے مطابق، دوسرے ابھرتے بازاروں کی نسبت ملک کے کیپیٹل اکاؤنٹ کا کھلا پن کم ہی رہتا ہے، جبکہ قانون برائے ضابطہ زرِ مبادلہ 1947 پر مبنی ملک کا نظامِ زرِ مبادلہ وسیع دستاویزی تقاضے عائد کرتا اور لین دین میں نمایاں رکاوٹیں پیدا کرتا ہے۔\n\nرپورٹ میں کہا گیا ہے کہ پاکستان سرمائے کے اخراج پر سخت کنٹرول برقرار رکھے ہوئے ہے، جبکہ سرمائے کی آمد پر عائد پابندیاں بڑی حد تک ہم پلہ معیشتوں سے مماثل ہیں۔ مالی کھلا پن کے قانونی اور حقیقی دونوں پیمانے گزشتہ دہائی کے دوران مزید سخت ہو گئے ہیں۔\n\nان کنٹرولز کے باوجود پاکستان سرمائے کے بہاؤ کی عدمِ استحکام سے محفوظ نہیں رہا؛ اس نے ایسے اچانک رکاؤ کے دور بھی دیکھے ہیں جو اس جیسی معیشتوں کے تجربات سے زیادہ طویل رہے ہیں۔\n\nآئی ایم ایف نے کہا کہ اگر اصلاحات کو مناسب منصوبہ بندی کے تحت نافذ کیا جائے تو سرمائے پر کنٹرولز میں کمی اور نظامِ زرِ مبادلہ کی جدید کاری بھرپور معاشی فوائد جنم دے سکتی ہے۔", "source": "پی کے ریوینیو ڈاٹ کام وائر", "url": "https://pkrevenue.com/pakistan-foreign-exchange-legal-framework-outdated-imf/"}, {"head": "ایندھن کی قیمتوں میں پاکستان کی تاریخ کی ‘سب سے بڑی کمی’", "body": "پاکستان میں پیٹرول اور ڈیزل کی قیمتیں اس سال کے ابتدائی مہینوں میں اپنی ریکارڈ بلترین سطح سے بالترتیب 157 روپے اور 206 روپے فی لیٹر کم ہو چکی ہیں۔ پیٹرول اب 301 روپے فی لیٹر کے نرخ پر دستیاب ہے جو اس کی بلترین سطح 458.41 روپے سے 34 فیصد کم ہے، جبکہ ڈیزل 314 روپے فی لیٹر پر موجود ہے جو اس کی بلترین سطح 520.35 روپے سے 40 فیصد نیچے ہے۔ حکومت نے اپریل کے شروع میں مشرقِ وسطیٰ کے تنازعے سے وابستہ عالمی تیل کی قیمتوں کے شدید اضافے کے درمیان ایک ہی بار میں پیٹرول کو 137.24 روپے فی لیٹر اور ڈیزل کو 184.49 روپے فی لیٹر مہنگا کر کے ایندھن کی قیمتیں ان بلترین سطحوں پر پہنچا دی تھیں۔ اس کے بعد سے قیمتیں بتدریج درست ہوتی رہی ہیں۔ حالیہ کٹوتیوں کے سلسلے کے بعد پیٹرول کو 5 روپے کم کر کے 301 روپے فی لیٹر اور ڈیزل کو ایک روپے کم کر کے 314 روپے فی لیٹر کر دیا گیا ہے، اور 21 دسمبر تک یہ دونوں نرخ یونہی برقرار رہیں گے۔ اس شدید کمی کے باوجود دونوں مصنوعاتِ ایندھن کی قیمتیں جنگ سے پہلے کی اوسط سطح یعنی پیٹرول کے لیے 254 روپے فی لیٹر اور ڈیزل کے لیے 265 روپے فی لیٹر کے مقابلے میں اب بھی 18.5 فیصد بلند ہیں، جس سے ظاہر ہوتا ہے کہ ملکی ایندھن کی قیمتیں ابھی مکمل طور پر معمول پر نہیں آئیں۔", "source": "ProPakistani · کاروباری ڈیسک", "url": "https://propakistani.pk/2026/12/20/fuel-prices-see-biggest-decline-in-pakistans-history/"}], "editorial": {"title": "ٹیرف مستقبل کے ساتھ ایک معاہدہ ہے", "deck": "چینی نئے آنے والوں نے وہ کر دکھا دیا جو برسوں کی ٹیرف نظرثانی کمیٹیاں نہ کر سکیں: یہ بے نقاب کر دیا کہ پاکستان کی آٹو حفاظت نے صنعت نہیں بلکہ ایک اجارہ گرانہ خریدا تھا۔ جواب اگلے ایس آر او میں نہیں بلکہ قانون (اسٹیوٹ) میں ہونا چاہیے۔", "paragraphs": ["پاکستان کی کار مارکیٹ کو چینی سازندوں کے ہاتھوں جس طرح تشکیلِ نو دی جا رہی ہے، اسے ایک صارف کی کہانی کے طور پر بیان کیا جا رہا ہے — بہتر ڈیزائن، الیکٹریفائیڈ ڈرائیو ٹرین، زیادہ مسابقتی قیمتیں۔ لیکن، زیادہ درست الفاظ میں، یہ دراصل ایک ٹیکس سازی کے ڈھانچے پر صادر ہونے والا فیصلہ ہے۔ دہائیوں تک یہ صنعت ایک حفاظتی خول کے اندر کام کرتی رہی: ناک ڈاؤن کٹس پر بھاری کسٹم ڈیوٹیاں، وہ ڈیلیٹڈ لسٹ کا منطق جس نے ڈیوٹی کے تدریجی اضافے کو لوکلائزیشن کا مترادف بنا دیا تھا، اور گرین فیلڈ اور براؤن فیلڈ مراعات عطا کرنے والے ایس آر او کی لمبی قطار۔ معاہدہ ہمیشہ یہی تھا کہ حفاظت صلاحیت خرید لے گی۔ مگر اس کے بجائے اس نے یہ خریدا: چند اسمبلروں کا ایک اجارہ گرانہ (اولیگوپولی) جسے دیرپا قیمت طاقت حاصل رہی اور مقامی مشمولات سطحی رہے — اور اس کی مالی معاونت ان گھرانوں نے کی جنہوں نے ٹیرف قیمت چکایا، جبکہ ایف بی آر بھی درآمدی مرحلے کے ٹیکسوں کا محتال ہوتا گیا۔ نئے آنے والوں نے اتنا نہیں کیا کہ ٹیرف کی دیوار کو شکست دے دی، جتنا یہ کیا کہ وہ بے نقاب کر دیا کہ اس دیوار نے کسی صنعت کو کبھی تھامے نہیں رکھا تھا۔", "اب تک کا قانونی جواب عارضی انتظام (امپرووائزیشن) رہا ہے۔ ٹیکنالوجی کی ہر تبدیلی — پہلے بیٹری الیکٹرک، پھر ہائبرڈ کی مستثنیات — مربوط شیڈول کے بجائے تازہ ایس آر او کی صورت میں آئی؛ ہر مراعت کو توازن قرار دیا گیا اور ہر واپسی کے خلاف وہی مفادات کھڑے ہوئے جنہیں وہ خود پرورش کرتی رہی تھی۔ یہی زیادہ گہرا تصوری نقص ہے: انتظامی آرڈر کے ذریعے دی گئی پالیسی وہ پالیسی ہے جس کی قیمت اگلا انتظامی آرڈر دوبارہ طے کر سکتا ہے۔ اسلام آباد کو وہ اعلانیہ قدم اٹھانا چاہیے: ڈرائیو ٹرینوں کی درجہ بندی خود ٹیرف (کسٹم ٹیرف) میں کی جائے، اعلان کردہ شرحوں، سنسٹ (خاتمۂ مدت) تاریخوں اور کارکردگی کے ٹیسٹوں کے ہمراہ؛ بقیہ مراعاتی معیشت کو ڈسکریشنری آرڈرز کے بجائے پہلی شیڈول (فرسٹ شیڈول) میں سمو دیا جائے؛ اور کسٹم ویلیوایشن اور اسیسمنٹ کو ہم آہنگ بنایا جائے تاکہ کٹ کی درآمدات ہر مقابل کرنے والے کے لیے ایک ہی مستقل بنیاد کا سامنا کریں۔ یہاں مالی احتیاط دونوں طرف کام کرتی ہے۔ وفاقی آمدنی کا ایک بڑا حصہ — برسوں سے تقریباً دو پانچویں حصہ — سرحد پر وصول کیا جاتا ہے، جس سے خزانہ اسی درآمدی چکر کا یرغمال بن جاتا ہے جس پر وہ خود ٹیکس لگاتا بھی ہے اور سبسڈی دیتا بھی ہے۔ جو حفاظت کوئی صلاحیت پیدا نہ کرے وہ محض صارف لاگت ہے؛ اور وہ آمدنی جو کوئی صلاحیت نہ خریدے، جمے رہنے پر عائد کردہ ٹیکس ہے۔", "یہی سبق باورچی خانے میں بھی بیٹھا ہے۔ کروڈ آئل کے ہمراہ پام آئل کے فیوچر کنٹراکٹس کی مضبوطی اس بات کی یاد دہانی ہے کہ پاکستان کی سب سے بڑی بار بار آنے والی درآمدی لاگت میں سے ایک کی قیمت مؤثر طور پر سپلائی کرنے والی حکومتوں کے انرجی ہیجز سے متعین ہوتی ہے، اور یہ کہ خوردنی تیل کا بل صرف بجٹی امید سے سنبھالا نہیں جا سکتا۔ زیتون کی وہ کاوش جو اب پلانٹیشن سے ایک سٹریکشن (نچوڑ) کی طرف بڑھ رہی ہے، امپورٹ سبسٹی ٹیوشن (درآمدی متبادل) کا درست امیدوار ہے، اور اس کا ادارہ جی سانچہ حقیقی ہے۔ مگر نچوڑ کی صنعت کو ڈیوٹی کا ڈھانچہ، معیارات کا نفاذ، مقامی کریشنگ پر جی ایس ٹی کا سلوک اور ملنگ کیپیکس (سرمائی اخراجات) پر قانونی وضاحت بناتے ہیں — تقریبات نہیں۔ اگر ٹیرف شیڈول زیتون کے پروسیسرز کو درآمدی متبادل کا شریک نہیں بلکہ اسیسمنٹ کی نئی بنیاد سمجھے گا تو باغات اپنا پھل بیچتے رہ جائیں گے اور ریفائنریاں بیرونِ ملک ہی بستی رہیں گی۔ سرمائے کے بہاؤ بھی انہی اشاروں کو پڑھتے ہیں: خطے کی مارکیٹیں اس ہفتے مستحکم پالیسی ریٹ کی سادہ فضیلت پر بلند ہوئیں، کیونکہ سرمایہ کار جس چیز کی قیمت لگاتے ہیں وہ پیش گوئی کی قابلیت ہے۔", "جنرلائزیشن (عام کاری) ہی اصل نکتہ ہے۔ ٹیرف مستقبل کے ساتھ ایک معاہدہ ہے۔ اگر اس کی سالانہ دوبارہ مذاکرات صوابدید کے ذریعے ہوں تو یہ موجودہ انسکیومبینٹ (قابض) طبقے کے علاوہ کچھ نہیں خریدتا — صرف اقتدارِ میعاد؛ اگر اسے سنسٹ تاریخوں اور کارکردگی کے ٹیسٹوں کے ساتھ قانون میں لکھا جائے تو یہ وقت خریدتا ہے اور صلاحیت تعمیر کرتا ہے۔ پاکستان کی سڑکیں پہلے ہی ووٹ دے چکی ہیں کہ وہ کون سا ماڈل پسند کرتی ہیں۔ ٹیکس ضابطہ ان سے ایسا جواب کا قرض دار ہے جو اسٹیوٹ (قانون) میں لکھا گیا ہو، ایس آر او میں نہیں۔"]}}, {"id": 2, "desk": "ڈیسک ۲: صوبائی محصولات، بینکنگ و بین الاقوامی منڈیاں", "category": "فنٹیک سینڈ باکس و ترسیلاتِ زر", "readTime": "۴ منٹ مطالعہ", "date": "پیر، ۲۱ دسمبر ۲۰۲۶ء", "headline": "سندھ ریوینیو بورڈ اور پنجاب ریوینیو اتھارٹی نے 737 ارب روپے سے زائد کی ریکارڈ وصولی درج کروائی", "deck": "حیدرآباد: سکھر بیراج کے گیٹس کو 20 جون کو پہنچنے والے نقصان کی تفتیش کے لیے تشکیل دی گئی پانسرکنہ تحقیقاتی ٹیم نے اس اہم تنصیب کی گزشتہ کئی سالوں سے ہوتی آ رہی ‘ملتوی کردہ دیکھ بھال’ (ڈیفرڈ مینٹیننس) کو واقعے کا باعث بننے والے عوامل میں سے ایک قرار دیا ہے۔", "hero_source": "ڈان · صوبائی رپورٹس", "hero_url": "https://www.dawn.com/news/1854231/srb-and-pra-record-historic-provincial-revenue-collections-fy26", "author": "صوبائی ریونیو و بینکاری ڈیسک", "authorRole": "مالیاتی تجزیہ", "body": ["اس رپورٹ نے سندھ کے زرعی شعبے کی شہ رگ تصور کیے جانے والے بیراج کے دیکھ بھال کے بجٹ کی غلط الاٹمنٹ کے پہلوؤں پر روشنی ڈالی ہے۔ پیش آنے والے واقعے کے پیشِ نظر تحقیقاتی ٹیم نے عالمی بینک کی فنانسنگ سے چلنے والے 74 ارب روپے کے سندھ بیراجز امپروومنٹ پروگرام (ایس بی آئی پی) پر (اگرچہ تحقیقاتی ٹیم کی منقسم اکثریت (4-1) کے ساتھ) انگلی اٹھائی ہے۔", "رپورٹ سے اطلاع رکھنے والے مستند ذرائع کے مطابق ایس بی آئی پی کے سربراہ غلام محی الدین مغل، جو تحقیقاتی کمیٹی کے صدر بھی ہیں، نے چار دیگر ارکان سے اختلاف کرتے ہوئے ان کے خیالات پر جوابی رد تحریر کیا اور اس طرح ایس بی آئی پی کی مینجمنٹ کا دفاع کیا۔", "کہا جاتا ہے کہ دیرینہ انتظار کے بعد منظرِ عام پر آنے والی اس تحقیقاتی رپورٹ میں کسی بھی شخص کو جوابدہ ٹھہرانے کے لیے کسی خاص افسر (یا افسروں) کا نام واضح طور پر نہیں لیا گیا، بلکہ رپورٹ میں عمومی انداز میں بیراج کی دیکھ بھال سے متعلق معیاری آپریٹنگ پروسیجرز (ایس او پیز) پر، بشمول اس کے پانڈ لیول (پانی کی سطح) کے انتظام، تبصرہ کیا گیا ہے۔", "رپورٹ کا 21 جون کو تحقیقاتی ٹیم کی تشکیل کے بعد سات دن کے اندر جمع کرایا جانا متوقع تھا۔"], "quote": "دو طرفہ کراس بارڈر فوری بینکاری راہداریاں مزدور طبقے کی محنت کی کمائی کو تحفظ فراہم کرتی ہیں اور غیر رسمی مالیاتی راستوں پر انحصار ختم کرتی ہیں۔ — اسٹیٹ بینک مارکیٹ تجزیہ", "secondary_title": "مرکزی بینکنگ، ڈیجیٹل سینڈ باکس اور اسٹاک مارکیٹ جائزہ", "secondary_items": [{"head": "مضبوط خام تیل اور حریف خوراکی تیلوں کی تیزی پر پام آئل میں چھلانگ", "body": "جکارتہ: ملائیشین پام آئل فیوچرز نے پیر کے روز حریف خوراکی تیلوں اور خام تیل کی قیمتوں میں اضافے کی پیروی کرتے ہوئے مندوبی کا رخ اختیار کیا، جب کہ سپلائی میں تنگی اور مضبوط برآمدات نے بھی مارکیٹ کو سہارا دیا۔\n\nبرسا ملائیشیا ڈیریویٹوز ایکسچینج پر مارچ فراہمی کے بنچ مارک پام آئل کونٹریکٹ میں نصف دن کے وقفے تک 131 رنگت یعنی 2.88 فیصد اضافے کے ساتھ قیمت 4,684 رنگت (1,120.04 ڈالر) فی میٹرک ٹن پہنچ گئی۔\n\n“فیوچرز نے پیر کو تیزی کا مظاہرہ کیا اور جمعے کے نقصانات کی تلافی کرتے ہوئے سنبھلے، کیونکہ خام تیل کی قیمتوں میں تیزی، پیداوار میں کمی اور مضبوط برآمدات نے مارکیٹ کے جذبات کو تقویت دی，” کوالالمپور میں مقیم ایک ٹریڈر نے کہا۔\n\nڈالیان کے سب سے زیادہ فعال سویا آئل کونٹریکٹ میں 0.16 فیصد اضافہ ہوا، جب کہ وہیں کے پام آئل کونٹریکٹ میں 1.55 فیصد اضافہ ہوا؛ شکاگو بورڈ آف ٹریڈ پر سویا آئل کی قیمتیں 1.1 فیصد بلند ہوئیں۔\n\nپام آئل حریف خوراکی تیلوں کی قیمتوں کی حرکات کی پیروی کرتا ہے کیونکہ وہ عالمی سبزیوں کے تیلوں کی مارکیٹ میں حصے کے لیے مقابلہ کرتا ہے۔\n\nخام تیل کے مضبوط فیوچرز پام کو بائیو ڈیزل کے خام مال کے لیے زیادہ پرکشش آپشن بنا دیتے ہیں۔\n\nرنگت، جو پام کی تجارتی کرنسی ہے، ڈالر کے مقابلے میں 0.12 فیصد کمزور ہوئی، جس سے غیر ملکی کرنسیوں کے حامل خریداروں کے لیے یہ کموڈٹی کچھ سستی ہو گئی۔\n\nملائیشین پام آئل مصنوعات کی برآمدات یکم تا 20 دسمبر کے دوران میں 9.7 فیصد اضافے کے ساتھ 1,121,726 ٹن ہو گئیں، جو یکم تا 20 نومبر کے دوران میں روانہ کی گئی 1,022,496 ٹن سے زیادہ تھیں، اتوار کے روز کارگو سرویئر انٹرٹیک ٹیسٹنگ سروسز نے یہ اطلاع دی۔\n\nانڈونیشیا کے مالیاتی خدمات کے ریگولیٹر نے جمعے کے روز ایک نئی کموڈٹی ایکسچینج کے آغاز میں مدد کے لیے حکم نامے جاری کیے، جن میں ایکسچینج اور کلئیرنگ ہاؤس کے قیام سے متعلق ضابطے، نیز شیئرہولڈرز کے لیے تجویز کردہ تقاضے شامل تھے۔\n\nانڈونیشیا کی پام آئل برآمدات، جن میں ریفائنڈ مصنوعات بھی شامل تھیں، اکتوبر میں 2.56 ملین ٹن تک پہنچ گئیں، ملک کی پام آئل ایسوسی ایشن نے جمعے کے روز یہ اطلاع دی۔\n\nپام آئل کی توقع کی جا رہی ہے کہ وہ 4,664 رنگت کی ریزسٹنس کو توڑنے میں ناکامی کے بعد مزید کمی کرتے ہوئے 4,503 رنگت فی ٹن تک چلا جائے گا، روٹرز کے ٹیکنیکل تجزیہ کار وانگ ٹاؤ نے کہا۔", "source": "بزنس ریکارڈر", "url": "https://www.brecorder.com/news/40454595/palm-oil-jumps-on-firmer-crude-rival-oils"}, {"head": "پاکستان زیتون کے تیل کو ایک صنعت کیسے بنا سکتا ہے؟", "body": "پاکستان کی ابھرتی ہوئی زیتون کے تیل کی صنعت ایک نئے مرحلے میں داخل ہو رہی ہے۔ تقریباً 500 سے 600 ایکڑ رقبے پر پھیلی اس فارم میں 16,000 سے 17,000 زیتون کے درخت موجود ہیں، جن میں سے 6,000 سے 8,000 پھل دینا شروع کر چکے ہیں۔\n\nحکومت سے وابستہ اعداد و شمار کے مطابق ملک کے 131 اضلاع میں 60,456 ایکڑ رقبے پر تقریباً 7.64 ملین زیتون کے درخت پودے کیے جا چکے ہیں۔ انٹرنیشنل اولیو کونسل کے تخمینوں کے مطابق 2024-25 کے فصلی سال میں پاکستان میں زیتون کے تیل کی پیداوار تقریباً 1,500 ٹن ہے، جبکہ اس کے مقابل درآمدات تقریباً 3,500 ٹن اور ملکی کھپت لگ بھگ 5,000 ٹن ہے۔\n\nتجارتی اعداد و شمار بتاتے ہیں کہ پاکستان نے 2024ء میں زیتون کا تیل اور اس کے فرکشنز تقریباً 2.05 ملین کلوگرام درآمد کیے، جن کی مالیت لگ بھگ 9.57 ملین ڈالر رہی۔", "source": "ڈان بزنس", "url": "https://www.dawn.com/news/2052737/how-can-pakistan-turn-olive-oil-into-an-industry"}, {"head": "تاجروں کے چھٹیوں کے لیے سرگرمیاں روکنے کی تیاری کے درمیان ڈالر بلند ترین سطحوں سے پیچھے ہٹا", "body": "سنگاپور: پیر کو ایشیائی منڈی میں ڈالر نے اپنی حالیہ بلند ترین سطحوں سے نرمی اختیار کی، کیونکہ تاجروں نے ہفتے کے آخری ایام میں مہنگائی کے اعداد و شمار اور مرکزی بینکوں کے اجلاسوں کی رودادات کی اشاعت کی تیاری کر لی، اس سے قبل کہ جمعے کو کرسمس کی چھٹی کے لیے سرگرمیاں معطل کر دی جائیں۔ یورو 0.2 فیصد اضافے کے ساتھ 1.0686 ڈالر پر رہا اور اس طرح 21 ماہ کی کم ترین سطح سے معمولی فاصلے پر آ گیا، جبکہ ین کے مقابلے میں امریکی ڈالر 0.1 فیصد کمی کے ساتھ 161.70 پر رہا۔\n\nبرطانوی پاؤنڈ 0.1 فیصد مضبوط ہو کر 1.2785 ڈالر پر رہا۔ آسٹریلوی ڈالر 0.3 فیصد اضافے کے ساتھ 0.6478 ڈالر پر پہنچ گیا جبکہ نیوزی لینڈ کا ڈالر 0.2 فیصد مضبوطی کے ساتھ 0.5367 ڈالر پر رہا، جو گزشتہ ہفتے عالمی مالیاتی بحران کے بعد کی کم ترین سطح کو چھو لینے کے بعد تیسرے دن کچھ طاقت دوبارہ حاصل کر رہا ہے۔\n\nسی ایم ای گروپ کے فیڈ واچ ٹول کے مطابق، فیڈ فنڈز فیوچرز امریکی مرکزی بینک کے جنوری کے آخر میں ہونے والے اجلاس میں شرح سود میں 25 بیسس پوائنٹ کے اضافے کا ضمنی امکان 83.8 فیصد ظاہر کر رہے ہیں، جبکہ اس کے مقابلے میں کوئی تبدیلی نہ ہونے کا امکان 16.2 فیصد ہے۔", "source": "بزنس ریکارڈر", "url": "https://www.brecorder.com/news/40454581/dollar-retreats-from-highs-as-traders-prepare-to-stand-down-for-holidays"}, {"head": "پاکستان ریفائنری نے پلانٹ میں آگ لگنے کے بعد کرڈ یونٹ بند کر دیا", "body": "پاکستان ریفائنری لمیٹڈ (پی آر ایل) نے جمعے کی رات اپنے پلانٹ میں آگ لگنے کے بعد اپنا کرڈ ڈسٹلیشن یونٹ اور تین دیگر یونٹس بند کر دیے ہیں۔\n\nلسٹڈ ریفائنری نے پیر کے دن پاکستان اسٹاک ایکسچینج (پی ایس ایکس) کو دیے گئے نوٹس میں اس پیش رفت کی اطلاع دی۔", "source": "بزنس ریکارڈر", "url": "https://www.brecorder.com/news/40454587/pakistan-refinery-halts-crude-unit-after-fire-at-plant"}, {"head": "بھارتی حصص شروعات میں بہتری متوقع؛ تجزیہ کار مزید استحکام کے متوقع", "body": "بھارتی حصص کے اہم اشاریے پیر کے دن عالمی منڈیوں کے مثبت اشاروں کے تابع معتدل حد تک بہتر سطح سے آغاز کر سکتے ہیں، تاہم تجزیہ کار تنگ دائرے میں استحکام کے عمل کے جاری رہنے کے متوقع ہیں۔\n\nگیفٹ نفٹی کے فیوچرز بھارتی معیاری وقت کے مطابق صبح 7:51 بجے 25,809 پوائنٹس پر کاروبار کر رہے تھے، جو بیچ مارک نفٹی 50 کے لیے مثبت آغاز کی علامت ہے؛ یہ اشاریہ جمعہ کے دن 25,428.55 پر بند ہوا۔ پچاس اسٹاک پر مشتمل یہ انڈیکس گزشتہ چار ہفتوں سے 25,400 تا 26,150 کے دائرے میں استحکام کے عمل سے گزر رہا ہے اور اس کے جاری رہنے کا امکان ہے، یہ بات باجاج بروکنگ میں ریسرچ کے ڈپٹی وائس پریذیڈنٹ پبیترو مکھرجی نے کہی۔", "source": "بزنس ریکارڈر", "url": "https://www.brecorder.com/news/40454578/indian-shares-may-rise-early-analysts-expect-further-consolidation"}]}, {"id": 3, "desk": "ڈیسک ۳: جدید ترین مصنوعی ذہانت اور ٹیکنالوجی", "category": "اے آئی ماڈلز اور ڈیولپر انفراسٹرکچر", "readTime": "۵ منٹ مطالعہ", "date": "پیر، ۲۱ دسمبر ۲۰۲۶ء", "headline": "مائیکروسافٹ کے نادیلا کا انتباہ: مصنوعی ذہانت سائبر حملوں کو آسان بنا رہی ہے، سستے دفاعی حل کی وکالت", "deck": "مائیکروسافٹ کے چیف ایگزیکٹو سیتیا نادیلا نے متنبہ کیا ہے کہ مصنوعی ذہانت (AI) میں ہونے والی پیش رفت سائبر حملوں کو زیادہ تیز اور انجام دینے میں آسان بنا رہی ہے، اور انہوں نے صنعت پر زور دیا ہے کہ سائبر سیکیورٹی کے دفاعی ماہرین کو بڑھتی ہوئی خطرات کا مقابلہ کرنے کے لیے جدید AI ٹولز تک جلدی اور کم لاگت پر رسائی دی جائے۔ ان کا یہ انتباہ اس وقت سامنے آیا ہے جب یہ خدشات مسلسل بڑھ رہے ہیں کہ خود مختار ہوتی جاتی AI ماڈلز محدود انسانی نگرانی کے ساتھ زیادہ پیچیدہ سائبر حملوں کو ممکن بنا سکتی ہیں۔", "hero_source": "بزنس ریکارڈر", "hero_url": "https://www.brecorder.com/news/40454592/microsofts-nadella-warns-ai-is-making-cyberattacks-easier-urges-cheaper-defences", "author": "اے آئی سسٹمز ڈیسک", "authorRole": "ٹیکنالوجی و ریسرچ", "body": ["نادیلا نے اتوار کو ایک ایکس (X) پوسٹ میں کہا کہ AI ماڈلز روز بروز سیکیورٹی کمزوریوں کی نشاندہی کر رہی ہیں، جس کی وجہ سے حملہ آور ان کمزوریوں سے اس رفتار سے فائدہ اٹھا سکتے ہیں جو ان کے ازالے کی رفتار سے کہیں زیادہ تیز ہے۔ ڈچ ڈیٹا پروٹیکشن اتھارٹی نے گزشتہ ہفتے AI کی مدد سے ہونے والے سائبر حملوں میں اضافے سے متنبہ کرتے ہوئے کہا کہ اُسے ایک ہفتے کے دوران 500 سے زائد ڈیٹا لیکس کی اطلاعات موصول ہوئیں، جب کہ 2025 کے پورے سال کے دوران یہ تعداد 2,500 تھی۔", "گزشتہ چند ہفتوں کے دوران مالیاتی ادارے بھی حملوں کی ایک سیریز کا نشانہ بنے ہیں؛ فرانسیسی انویسٹمنٹ منیجر اردین (Ardian) نے بھی گزشتہ ہفتے بتایا کہ اُسے ایک 'بڑے' سائبر سیکیورٹی واقعے کا سامنا کرنا پڑا ہے، جب کہ ایک ہیکنگ گروپ نے دعویٰ کیا ہے کہ اس نے ای میلز سمیت 500 گیگا بائٹ سے زائد ڈیٹا چوری کیا ہے۔"], "quote": "شفاف بینچ مارکس اور مضبوط انفراسٹرکچر جدید مصنوعی ذہانت کی بنیاد ہیں۔", "secondary_title": "فرنٹیئر کمپیوٹنگ، الگورتھمز اور اوپن ویٹس ڈیٹا", "secondary_items": [{"head": "مصنوعی ذہانت کے ایجنٹس کی لاگت کس طرح کم کی جائے: بغیر ماڈل تبدیل کیے یا معاہدوں پر دوبارہ مذاکرات کیے", "body": "زیادہ تر کمپنیوں کا منظور ہونے والا پہلا مصنوعی ذہانت کے ایجنٹ کا بجٹ محض ایک اندازہ ہوتا ہے۔ ایسا اس لیے نہیں کہ فنانس شعبہ غفلت برتتا ہے، بلکہ اس لیے کہ اب یہ بل اس بات پر منحصر نہیں رہتا کہ کتنے افراد سافٹ ویئر استعمال کر رہے ہیں؛ اب انحصار اسی بات پر ہوتا ہے کہ ایجنٹ کتنے کام انجام دیتا ہے۔\n\nیہ تبدیلی خاموشی سے رونما ہوئی۔ سیلز فورس (Salesforce) اپنے ایجنٹ فورس (Agentforce) ایجنٹس فلیکس کریڈٹس (Flex Credits) کے ذریعے فروخت کرتا ہے، جس کی شرح 100,000 کریڈٹس پر 500 امریکی ڈالر ہے، اور ایک ایجنٹ ایکشن 20 کریڈٹس استعمال کرتا ہے، یعنی 10 سینٹ۔ مائیکروسافٹ (Microsoft) کوپائلٹ اسٹوڈیو (Copilot Studio) کے ایجنٹس کا حساب کوپائلٹ کریڈٹس (Copilot Credits) میں رکھتا ہے: کسی جنریٹو جواب کے لیے 2 کریڈٹس، کسی ایجنٹ ایکشن کے لیے 5، اور کمپنی کے مائیکروسافٹ گراف (Microsoft Graph) ڈیٹا پر مبنی جواب کے لیے 10 کریڈٹس۔\n\nجب ایجنٹ اپنی نالج سرچ ٹول (knowledge search tool) کو کال کرتا ہے تو یہ کال بذاتِ خود ایجنٹ ایکشن کی شرح پر بل ہوتی ہے۔ اور اگر ایجنٹ کوئی ریزننگ ماڈل (reasoning model) استعمال کرتا ہے تو اس کے اوپر ایک دوسرا، پرییمیم میٹر بھی چلنے لگتا ہے۔\n\nسیٹ (seat) کی بنیاد پر قیمت کا ماڈل اپنائے جانے کو انعام دیتا تھا۔ میٹر (metered) کی بنیاد پر قیمت کارکردگی کو انعام دیتی ہے۔ اور یہ کارکردگی کسی معاہدے میں متعین نہیں ہوتی؛ یہ ایجنٹ کے ڈیزائن اور ان نظاموں میں متعین ہوتی ہے جن سے وہ جڑا ہوتا ہے۔\n\nسیلز فورس کا اپنا صفحۂ قیمت (pricing page) ایک سادہ مثال کے ذریعے یہ نکتہ واضح کرتا ہے: کسٹمر سیلف سروس ایجنٹ «میرا آرڈر کہاں ہے؟» کا جواب دیتے ہوئے دو ایکشنز استعمال کرتا ہے — کسٹمر کی تصدیق اور آرڈر کی بازیافت — یعنی فی درخواست 20 سینٹ۔", "source": "وینچر بیٹ فیڈ (VentureBeat Feed)", "url": "https://venturebeat.com/orchestration/how-to-cut-ai-agent-costs-without-switching-models-or-renegotiating-contracts"}, {"head": "a16z کے مارٹن کاساڈو مصنوعی ذہانت میں اس قدر کامیاب ہو چکے ہیں کہ اب وہ اپنا ذاتی Westworld تعمیر کر رہے ہیں", "body": "ان کی پورٹ فولیو کمپنی Cursor کو SpaceX نے 60 ارب ڈالر میں خرید لیا، جو اب تک کی سب سے بڑی وینچر بیکڈ ایگزٹ لین دینوں میں سے ایک ہے۔ (کاساڈو اُس وقت بورڈ ممبر تھے جو اپنی فرم کے 10 فیصد حصے کی نگرانی کر رہے تھے۔) ان کی پورٹ فولیو کمپنی OpenRouter کو Stripe نے تقریباً 7.5 ارب ڈالر میں خریدا، جس میں a16z کے 17 فیصد حصے کی اطلاعات تھیں۔ World Labs، جہاں وہ خود بھی بورڈ پر شامل تھے، کو AMD نے 8.2 ارب ڈالر میں خریدا، جس میں a16z کا تقریباً 14 فیصد حصہ تھا۔ صرف یہی تینوں ایگزٹس ان کی فرم کے لیے تقریباً 10 ارب ڈالر کے برابر تھے۔\n\nلہٰذا، بفال، کاساڈو مصنوعی ذہانت کے معتقد ہیں۔ تاہم ان کا خیال ہے کہ آج کل مصنوعی ذہانت کے ایجنٹس کوڈنگ کے کاموں کے علاوہ بنیادی طور پر ”بہت خراب“ ہیں۔\n\n”یہ دلچسپ بات ہے کہ سب لوگ مصنوعی ذہانت سے اتنے خوفزدہ ہیں اور بات کرتے ہیں کہ مصنوعی ذہانت کتنی طاقتور ہے۔ لیکن ذرا بتائیے، کیا آپ نے واقعی کبھی محسوس کیا ہے کہ سافٹ ویئر بہتر ہو رہا ہے؟“ وہ ٹیک کرنچ سے گفتگو کرتے ہوئے کہتے ہیں، ”کیا آپ کسی ایسی نئی پروڈکٹ کا نام بتا سکتے ہیں جسے مصنوعی ذہانت نے ممکن بنایا ہو اور جس تک ہمیں اس سے قبل رسائی حاصل نہ ہو؟ مجھے صرف اتنا محسوس ہوتا ہے کہ مصنوعی ذہانت ان کاموں کو انجام دینے میں بہت طاقتور ہے جو ہم ماضی میں کرتے رہے ہیں۔ لیکن سوچیے، اگر آپ اسے بالکل نئے کاموں کے لیے استعمال کر سکتے تو کیا وہ عمدہ بات نہ ہوتی؟“\n\nاسی مقصد کے پیشِ نظر وہ دو ذاتی منصوبوں پر کام کر رہے ہیں اور انہیں X پر عوامی سطح پر دستاویزی شکل میں مرتب بھی کر رہے ہیں۔ پہلے منصوبے کے تحت وہ ایک مستقل ورچوئل دنیا تعمیر کر رہے ہیں، جہاں مصنوعی ذہانت کے کردار اپنی نقل شدہ زندگیاں (سمولیٹڈ لائفس) جاری رکھیں، خواہ انسان وہاں موجود ہو، اس عمل میں شامل ہو اور کھیل رہا ہو یا نہ ہو۔", "source": "ٹیک کرنچ وائر", "url": "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/"}, {"head": "میٹا کا میوز گلِمر 1.5 آف لائن اے آئی کوڈنگ ایجنٹس کو 32 جی بی ریم والی میک بک پرو اور اعلیٰ درجے کی ونڈوز پی سیز تک لے کر آیا", "body": "میٹا کے اپنے تازہ ترین اے آئی ماڈل کی نمائش میں سب سے بڑھ کر اشارہ کن تفصیلات میں سے ایک میک بک پرو کے مینیو بار پر موجود ہے: وائی فائی بند ہے۔\n\nاسی لیپ ٹاپ پر ایک اے آئی ایجنٹ ایک ایسی انٹرایکٹو ایپلیکیشن تیار کر رہا ہے جو لوگوں کو ایپل کے سفاری براؤزر میں نیورل نیٹ ورکس کے ساتھ تجربات کرنے کی سہولت دیتی ہے۔ اس کمپیوٹر کے پاس کوڈ تیار کرنے کے لیے درکار ہر چیز موجود ہے، بشمول اے آئی ماڈل کی ایک کاپی بھی۔\n\nجمعہ، 18 دسمبر کو ریلیز ہونے والے میوز گلِمر 1.5 کے ذریعے میٹا ان کاروباروں کے سامنے اپیل کر رہا ہے جنہوں نے گزشتہ چند سال یہ طے کرنے میں گزارے ہیں کہ کلاؤڈ اے آئی خدمات کے لیے کتنا بجٹ مختص کیا جائے۔ اے آئی ایجنٹس کو کام پر لگانے کے لیے جس کمپیوٹنگ طاقت کی انہیں ضرورت ہے، اس میں سے کچھ شاید پہلے ہی ملازمین کی میزوں پر موجود ہے۔\n\nمیٹا کا کہنا ہے کہ اس کے نئے ماڈل کا کمپریسڈ ورژن 32 جی بی ریم والی مشین پر دس لاکھ (1 ملین) ٹوکنز تک کی معلومات یادداشت میں رکھ سکتا ہے۔ ایسا ہونے سے ایپل کا 14 انچ میک بک پرو، مع اسٹینڈرڈ M5 چپ، جس میں 32 جی بی یونیفائیڈ میموری نصب ہے، کمپنی کے واضح کردہ تقاضوں کے دائرے میں آ جاتا ہے۔\n\nخرید پر غور کرنے والوں کے لیے ایک اہم وضاحت مدنظر رکھنے کی ضرورت ہے۔ میٹا نے اپنا آف لائن مظاہرہ ایک زیادہ تیز رفتار میک بک پرو پر فلمایا تھا جس میں M5 میکس چپ اور 64 جی بی میموری تھی۔ کمپنی نے یہ نہیں دکھایا کہ 32 جی بی والی M5 کنفیگریشن دس لاکھ ٹوکنز لوڈ ہونے کی صورت میں یہی کام کتنی تیزی سے مکمل کر سکتی ہے۔", "source": "وینچر بیٹ فیڈ", "url": "https://venturebeat.com/technology/metas-muse-glimmer-1-5-brings-offline-ai-coding-agents-to-a-32gb-macbook-pro-and-high-end-windows-pcs"}], "from_the_builders": {"title": "بلڈرز کی دنیا سے", "items": [{"headline": "ہرمیز ایجنٹ کا مستقل پیچ v1.0.8 جاری، 416 پل ریکوئسٹس شامل", "release_status_label_ur": "مستحکم ریلیز", "version_or_date": "v1.0.8", "body": "نوس ریسرچ (Nous Research) نے 19 دسمبر 2026 کو ہرمیز ایجنٹ (Hermes Agent) کا ورژن v1.0.8 جاری کیا، جو v1.0.7 کے بعد سے ضم ہونے والی کل 416 پل ریکوئسٹس (pull requests) پر مشتمل ایک مستقل پیچ (stable patch) ہے۔ اس پیچ میں مختلف ایجنٹس کے درمیان پروجیکٹ شیئرنگ کی سہولت شامل کی گئی ہے اور صارفین اپنے موجودہ ایجنٹس کے علاوہ کسی ہرمیز کلاؤڈ مشین پر بھی ایجنٹس کاپی کر سکتے ہیں۔ اسی کے ساتھ CLI اسٹریمنگ، سیشن سرچ اور کمپریسڈ چیٹس کو دوبارہ شروع کرنے کی رفتار میں بھی نمایاں اضافہ کیا گیا ہے، جبکہ مکمل ترتیب شدہ تفصیلات v1.1.0 میں جاری کی جائیں گی۔", "source": "NousResearch ہرمیز ایجنٹ ریلیزز", "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.8"}, {"headline": "اوپن اے آئی نے کوڈیکس سی ایل آئی کا پری ریلیز 0.180.0-alpha.13 ٹیگ کیا", "release_status_label_ur": "پری ریلیز", "version_or_date": "rust-v0.180.0-alpha.13", "body": "اوپن اے آئی نے اپنے اوپن سورس کوڈیکس سی ایل آئی (CLI) کا ایک نیا پری ریلیز گٹ ہب (GitHub) پر جاری کر دیا ہے، جسے rust-v0.180.0-alpha.13 کا ٹیگ دیا گیا ہے۔ اس ٹیگ کو واضح طور پر الفا قرار دیا گیا ہے اور اس کے نوٹس میں کوئی آئٹم وائز تبدیلیاں درج نہیں ہیں، لہٰذا اسے نئے فیچرز سے بھرپور ریلیز کے بجائے ایک تدریجی (انکریمنٹل) بلڈ کی حیثیت سے پڑھا جا سکتا ہے۔ اسٹیبل چینل کے صارفین کو چاہیے کہ جب تک یہ پری ریلیز اسٹیبل کا درجہ حاصل نہ کر لے، آخری اسٹیبل ریلیز پر قائم رہیں۔ کوئی بھی شخص گٹ ہب ریلیزز پیج سے یہ الفا انسٹال کر سکتا ہے، تاہم سی ایل آئی چلانے کے لیے چیٹ جی پی ٹی (ChatGPT) اکاؤنٹ یا اوپن اے آئی کی اے پی آئی کی (API key) کے ذریعے سائن ان کرنا ضروری ہے۔", "source": "اوپن اے آئی کوڈیکس ریلیزز", "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.13"}]}}, {"id": 4, "desk": "ڈیسک ۴: سنیما، موسیقی، کری ایٹرز اور تخلیقی معیشت", "category": "تفریح، باکس آفیس اور اسٹریمنگ", "readTime": "۴ منٹ مطالعہ", "date": "پیر، ۲۱ دسمبر ۲۰۲۶ء", "headline": "“ڈونز ڈے” فلمی مقابلے نے ہالی وڈ کا ریکارڈ قائم کر دیا", "deck": "لاس اینجلس: “ڈون: پارٹ تھری” اور “ایوینجرز: ڈومز ڈے” کے درمیان باکس آفیس مقابلے کا نتیجہ پچھلے وائک اینڈ کے دوران ریاست ہائے متحدہ امریکہ اور کینیڈا میں ریکارڈ ٹکٹ فروخت کی صورت میں نکلا۔ والٹ ڈزنی کے تخمینوں کے مطابق “ڈومز ڈے” نے اتوار تک 365 ملین ڈالر کمائے اور اس طرح گھریلو سطح پر اوپننگ ویک اینڈ کی کمائی کا ہمہ زمانہ ریکارڈ اپنے نام کیا، جس میں گزشتہ گرمیوں میں ڈیبیو کرنے والی “سپائیڈرمین: برانڈ نیو ڈے” کو پیچھے چھوڑ دیا گیا۔ اس کے ڈسٹری بیوٹر، سکائی ڈانس کے ذیلی ادارے وارنر برادرز نے بتایا کہ “ڈون” نے 78 ملین ڈالر کمائے۔ مجموعی طور پر دونوں فلموں نے امریکہ اور کینیڈا کی مارکیٹ میں 443 ملین ڈالر حاصل کیے۔", "hero_source": "بزنس ریکارڈر", "hero_url": "https://www.brecorder.com/news/40454576/dunesday-movie-battle-sets-hollywood-record", "author": "تخلیقی معیشت و سنیما ڈیسک", "authorRole": "انڈسٹری اینالسٹ", "body": ["گھریلو باکس آفیس نے تمام فلموں کی مجموعی کمائی کے اعتبار سے اب تک کا بہترین وائک اینڈ اپنے نام کیا، جس کی تخمینی مجموعی کمائی 460 ملین ڈالر رہی۔ عالمی اعداد و شمار اس سے بھی بلند تھے: “ڈومز ڈے” نے دنیا بھر میں 975 ملین ڈالر کے ٹکٹ فروخت کیے جبکہ “ڈون” کی کمائی 181 ملین ڈالر رہی، جس سے دونوں کا مجموعہ تقریباً 1.2 بلین ڈالر تک پہنچ گیا۔ “ڈومز ڈے” کا تعلق ہمہ زمانہ سب سے زیادہ کمائی کرنے والی فلم “ایوینجرز: اینڈ گیم” کے سلسلے سے ہے جبکہ “ڈون” مقبول و ہٹ سائنس فکشن ٹرائیولوجی کا اختتامی حصہ ہے۔ باکس آفیس ڈیٹا کمپنی رینٹریک کے مطابق اس سے قبل تاریخ میں صرف دو وائک اینڈ ایسے گذرے تھے جب امریکہ اور کینیڈا میں فلموں کی مجموعی ٹکٹ فروخت 400 ملین ڈالر کو پار کر گئی تھی: ایک 2019 کا وہ وائک اینڈ جب “ایوینجرز: اینڈ گیم” نے اپنی آمد پر 402 ملین ڈالر کمائے، اور دوسرا جولائی کا وہ ریکارڈ وائک اینڈ جو “سپائیڈرمین: برانڈ نیو ڈے” کی کامیابی کے باعث 437.4 ملین ڈالر تک پہنچا تھا۔", "“ڈونز ڈے” کے اس فلمی مقابلے کو 2023 کے “باربین ہائیمر” سے تشبیہ دی گئی، جو زندہ ہو کر انسانی صورت اختیار کرنے والی گڑیا کی کامیڈی فلم “باربی” اور تاریخی ڈرامائی فلم “اوپن ہائیمر” کے درمیان مقابلہ تھا۔ اوپننگ ویک اینڈ پر ان دونوں فلموں کی گھریلو ٹکٹ فروخت مجموعی طور پر 244.5 ملین ڈالر کی سطح کو چھو گئی تھی۔ “ڈومز ڈے” میں والٹ ڈزنی کی گزشتہ مارول فلموں کے مقبول ایوینجرز سپر ہیرو ایک بار پھر ایک ساتھ جمع ہوئے ہیں، جن میں تھور شامل ہے، جس کی ادائیگی کرس ہیمس ورتھ کرتے ہیں، اور کیپٹن امریکا شامل ہے، جس کا کردار کرس ایونز نبھا رہے ہیں۔ گزشتہ “ایوینجرز” فلموں میں “آئرن مین” کا کردار ادا کرنے والے رابرٹ ڈاؤنی جونیئر “ڈومز ڈے” میں ولن “ڈاکٹر ڈوم” کا کردار نبھاتے ہیں۔ لیجنڈری انٹرٹینمنٹ کی پروڈیوس کردہ “ڈون” کی اپنی بھی ایک مضبوط اور ستاروں سے بھرپور کاسٹ ہے، جس میں ٹموتھی شالامی اور زینڈایا شامل ہیں، نیز اوسکار کے لیے نامزد ہونے والے ڈائریکٹر ڈینس ولنیو بھی۔ ناقدین کا رجحان “ڈومز ڈے” کے مقابلے میں “ڈون” کی طرف زیادہ مثبت رہا۔ روٹن ٹماٹوز ویب سائٹ پر جمع کی گئی تبصروں میں پہلی فلم یعنی “ڈون” کو 78 فیصد مثبت درجہ بندی حاصل ہوئی۔", "“ڈومز ڈے” نے 42 فیصد درجہ بندی حاصل کی۔ دی باکس آفیس کمپنی کے سینئر وائس پریذیڈنٹ ڈینئل لوریا کے مطابق یہ تاریخی وائک اینڈ باکس آفیس کے لیے ایک مضبوط سال کی کامیابیوں کا زیبِ اختتام ہے، جس کی محرک قوت کم عمر ناظرین رہے۔ لوریا نے کہا: “جین زی (Gen Z) کے ناظرین نے واقعی اس سال کی بہت سی کامیابیوں کو آگے بڑھانے میں نمایاں کردار ادا کیا۔”"], "quote": "عالمی سنیما، ڈیجیٹل تخلیق کار اور جدید ٹیکنالوجی کا امتزاج تفریحی صنعت کے نئے معیارات طے کر رہا ہے۔ — بھوانہ ٹریبیون کلچرل ڈیسک", "secondary_title": "فلمی صنعت، ٹیلی ویژن پریمیئرز اور اسٹریمنگ رجحانات", "secondary_items": [{"head": "”دی گلڈیڈ ایج“ کا فائنل — شو رنرز جولین فیلوز اور سونیا وارفیلڈ نے سیزن 4 میں مجسمہ آزادی کی آمد کی خوشیوں کے درمیان نسلی امتیاز اور غیر شادی شدہ حمل کے موضوعات سے نمٹنے کا انتخاب کیوں کیا", "body": "میریئن کا حمل — یا بات کو درست رکھیں تو اپنے بچے کے بارے میں لیری کو بتانے سے اس کا انکار — پورے سیزن کے دوران شدید بحث کا موضوع رہا ہے۔ جیسا کہ لوئیزا جیکبسن نے پہلے ایپیسوڈ پر گفتگو کرتے ہوئے خدشہ ظاہر کیا تھا، بہت سے لوگوں نے میریئن کے کئی اقدامات کی پرکھ انیسویں صدی کے نقطۂ نظر سے نہیں بلکہ اکیسویں صدی کے نقطۂ نظر سے کی۔ سیزن 4 کے فائنل میں — جس کا عنوان ”بریک دی گلاس“ ہے اور جس کی ہدایتکاری ایگزیکٹو پروڈیوسر سالی رچرڈسن وٹ فیلڈ نے کی ہے — لیری (ہیری رچرڈسن) اور میریئن اپنی ”ہیپیلی ایور آفٹر“ یعنی دائمی خوشحال زندگی تک جس انداز میں پہنچتے ہیں، وہ حل اس دور کے لیے کوئی غیر معمولی بات نہیں ہے۔ اور یہ سب کچھ نیو یارک شہر میں دیرینہ انتظار کے بعد مجسمہ آزادی کی آمد کے جوش و خروش اور ہلچل کے درمیان رونما ہوتا ہے۔\n\nاِس لمحے کے گرد یکجا ہونے کی یہ متحدہ کوشش کسی دوسرے ڈرامے کے بے نقاب ہونے یا کسی حل تک پہنچنے سے نہیں روکتی۔ ہڈسن دریا کے پل کو بند کرنے والے اُس منصوبے کے بعد، جسے اس کی بیوی برتھا (کیری کون) اور بیٹا لیری نے جان ڈی کو روکنے کے لیے عمل میں لایا تھا۔ جب یہ ٹائیکون جارج کا سامنا کرنے آتا ہے اور اشارہ کرتا ہے کہ اسے تباہ کرنے کی اس کی کوشش بے سود ہے، تو جارج اپنی تمام تر طاقت اور بے باکی کو بروئے کار لاتا ہے — جنہوں نے اسے وہ ٹائیکون بنایا ہے جو وہ آج ہے — اور وہ وہی مکمل چال ڈھال دوبارہ حاصل کر لیتا ہے جسے مداح سالوں سے پسند کرتے آئے ہیں، اور عہد کرتا ہے کہ وہ صرف راک فیلر کو تہہ کرنے کے لیے دیوالیہ ہو جانے کو بھی تیار ہے۔ تاہم حقیقی فتح یہ ہے کہ جارج اور برتھا واقعی دوبارہ یکجا ہو جاتے ہیں، اور جارج کو اس وقت پوری طرح احساس ہوتا ہے کہ اس کے پاس جو عورت ہے، اس جیسی کوئی دوسری نہیں ہے۔", "source": "ہالی ووڈ رپورٹر فیڈ", "url": "https://www.hollywoodreporter.com/tv/tv-features/the-gilded-age-season-4-finale-showrunners-interview-1236781169/"}, {"head": "فرینکی ولی، فور سیزنز کے وہ فرنٹ مین جن کا فالسیٹو عالمی شہرت کا حامل تھا، 92 برس کی عمر میں انتقال کر گئے", "body": "فرینکی ولی، جرسی کا وہ لڑکا اور فور سیزنز کا فرنٹ مین، جس کی بیریٹون سے فالسیٹو تک پھیلی حیرت انگیز آواز نے ”شیری“، ”بگ گرلز ڈونٹ کرائی“، ”واک لائک اے مین“، ”ریگ ڈول“ اور ”کانٹ ٹیک مائی آئز آف یو“ جیسے ہٹ گانوں کو جنم دیا، اتوار کے دن انتقال کر گئے۔ وہ 92 برس کے تھے۔\n\nان کے اہلِ خانہ اور فور سیزنز آرگنائزیشن نے ان کی وفات کا اعلان کیا۔ 12، مگر ان کا انتقال گھر پر ہوا۔\n\nانہوں نے ایک بیان میں کہا: ”فرینکی دنیا بھر میں ایک ایسی آواز کے لیے جانے جاتے تھے جو اپنی مثال آپ تھی، ایک ایسی آواز جو نسلوں کے ساؤنڈ ٹریک کا حصہ بن چکی تھی۔ ہمارے لیے تو وہ اس سے کہیں بڑھ کر تھے۔ وہ خاندان تھے، ایک وفادار دوست، ایک رہنما اور ایک ایسے انسان تھے جن کا دل اتنا ہی غیر معمولی تھا جتنی موسیقی انہوں نے دنیا کو عطا کی۔“\n\nپانچ مرتبہ گریمی ایوارڈ کے لیے نامزد ہونے والے یہ فنکار 1990ء میں فور سیزنز کے رکن کی حیثیت سے راک اینڈ رول ہال آف فیم میں شامل کیے گئے اور نواں عشرے میں بھی وہ سفر پر جاری رہے اور ناظرین کو مسحور کرتے رہے (حالانکہ کچھ رپورٹس کے مطابق وہ لپ سنکنگ کر رہے تھے)۔\n\nمیں صحتیاب ہو کر جلد آپ سب سے دوبارہ ملنے کے منتظر ہوں۔ آپ سب کی تمام نیک خواہشات کا شکریہ۔", "source": "ہالی ووڈ رپورٹر فیڈ", "url": "https://www.hollywoodreporter.com/music/music-news/frankie-valli-dead-four-seasons-1236781214/"}, {"head": "لانس ہینرکسن، 'ایلینز' اور 'ملینیم' کے اداکار، 86 برس کی عمر میں انتقال کر گئے", "body": "لانس ہینرکسن، وہ 'پریمیٹو' (بے تکا) اور پھرتیلے اداکار جو اس کے باوجود کہ وہ 30 برس کی عمر تک پڑھنا سیکھ نہ سکے تھے، 'ڈاگ ڈے آفٹر نون'، 'ایلینز'، 'ملینیم' اور بے شمار دیگر فلموں میں کردار ادا کرتے ہوئے ایک کامیاب و بھرپور فنی کیریئر بنا چکے تھے، انتقال کر گئے۔ وہ 86 برس کے تھے۔\n\nخاندان کے اعلان کے مطابق ہینرکسن کا انتقال جمعرات کے دن ہوا۔ ان کی سابقہ شریکِ حیات جین ہینرکسن — جو طلاق کے بعد ان کی مینیجر بھی رہیں — نے دی ہالی ووڈ رپورٹر کو بتایا کہ وہ ریاست واشنگٹن میں تھے، جہاں وہ ریٹائرمنٹ کے بعد سے مقیم تھے۔\n\nہینرکسن نے اسٹیون اسپیلبرگ کی 'کلوز انکاؤنٹرز آف دی تھرڈ کنڈ' (1977ء) میں فرانسوا ٹروفو کے ڈاکٹر لاکومب کے معاون رابرٹ کا کردار بھی ادا کیا، جبکہ 'اومین II: ڈیمین' (1978ء) میں شیطان کے ایجنٹ نیف، فلپ کافمین کی 'دا رائٹ سٹف' (1983ء) میں خلانورد ولی شرا اور کیتھرین بگیلو کی 'نیئر ڈارک' (1987ء) میں خون آشام گینگ کے سردار جیسی ہوکر کے کردار بھی نبھائے۔\n\n'عام فلم بین کے لیے مسٹر ہینرکسن وہ شخص ہیں جن کا چہرہ بھوت بھرا اور آواز بھری ہوئی ہے؛ وہ تنہائی پسند افراد، پولیس افسروں، قاتلوں اور کاؤ بوائے کے کردار ادا کرتے ہیں — وہ شخص جسے عموماً ہیرو مار گرتا ہے،' دی نیو یارک ٹائمز نے 1996ء میں لکھا۔ 'ان کے مداحوں کے نزدیک — جن میں ان کے ساتھ کام کرنے والے بہت سے اداکار اور ہدایت کار بھی شامل ہیں — مسٹر ہینرکسن اپنے فن کے بہترین فنکاروں میں سے ایک ہیں؛ ایک کثیر الجہت اور سرشار کریکٹر اداکار جو ہمیشہ جاندار اور چبھنے والی پرفارمنس پیش کرتے ہیں۔'", "source": "ہالی ووڈ رپورٹر فیڈ", "url": "https://www.hollywoodreporter.com/movies/movie-news/lance-henriksen-dead-aliens-millennium-1236781165/"}, {"head": "ایک کامیڈین نے بادشاہت کو کیسے دھوکے میں ڈالا اور کمبوڈیا کا شہزادہ بن گیا", "body": "ایچ بی او کی سیریز «سکیمز فار اے بیٹر ٹومارو» (Scams for a Better Tomorrow) کامیڈین و گونزو صحافی اوبا بٹلر کو اس سیریز کے مرکز میں رکھتی ہے جو امریکی صنعتوں کی رگوں میں جمی ہوئی بے ہودگی کو بے نقاب کرتی ہے — اور خندہ پیشانی کے ساتھ اس سے فائدہ بھی اٹھاتی ہے۔ بٹلر محفوظ فاصلے سے محض اس دھوکہ خوری کی دستاویزی رپورٹنگ نہیں کرتا؛ بلکہ وہ خود اس کے اندر اتر جاتا ہے اور انہی دھوکہ بازوں کے حربے اور ساختہ شخصیات اپنا لیتا ہے جن کا پردہ فاش کرنے کے لیے وہ نکلا ہوتا ہے۔\n\nاس کے دو اسٹنٹ اس پوری حکمتِ عملی کی عکاسی کرتے ہیں۔ ویلنیس کی دنیا کے لیے بٹلر ایک ایسا سکن سیرم تیار کرتا ہے جو «اخلاقی طور پر حاصل کردہ» بچوں کے آنسوؤں سے بنا ہوتا ہے — یہ ایسی انڈسٹری پر طنز ہے جو معجزاتی دعووں اور بظاہر انتہائی صاف ستھری مارکیٹنگ پر کھڑی کی گئی ہے۔ شراب کی صنعت کے لیے وہ ذہنی حربے استعمال کرتا ہے تاکہ سرفہرست سوملیوں (شراب کے ماہرین) کو دھوکے میں ڈال کر دھوئیں سے آلودہ بوتلوں کی توثیق کروا لے — جس سے ظاہر ہوتا ہے کہ سب سے زیادہ اعزازات یافتہ پیشہ ور ذائقہ شناس بھی خاموش فریب کتنی آسانی سے گمراہ کیے جا سکتے ہیں۔\n\nسیریز کی سب سے جرأت مندانہ چال وہ ہے جس کے گرد اس کا عنوان گھومتا ہے: بٹلر اپنی دھوکہ خوری کو خود شاہی حکمرانی پر آزماتا ہے، ایک بادشاہت میں دھوکوں کے ذریعے راستہ نکالتا ہے اور اس گھوٹالے سے کمبوڈیا کا شہزادہ بن کر باہر نکلتا ہے — جو اس کے بیان کے مطابق اس بات کا ثبوت ہے کہ اچھی طرح کھیلی گئی دھوکہ خوری کی دسترس سے کوئی بھی ادارہ باہر نہیں رہتا۔", "source": "ویریٹی گلوبل وائر", "url": "https://variety.com/2026/tv/news/oobah-butler-prince-of-cambodia-1236980449/"}, {"head": "رندیپ ہوڈا کنڑ فلم ”پاراک“ میں سری مورلی کے مدمقابل جنوبی ہندوستانی سینما میں ڈیبیو کریں گے (خصوصی)", "body": "رندیپ ہوڈا جنوبی ہندوستانی فلمی سینما میں پہلی بار فلم ”پاراک“ کے ذریعے نظر آئیں گے، جو کنڑ زبان میں بننے والی ایک فیچر فلم ہے جس میں وہ ہندو رزمیہ ”مہابھارت“ کے امر جنگجو اشوتھاما سے متاثر کردار ادا کر رہے ہیں۔ کنڑ اسٹار سری مورلی بھی اس فلم میں ان کے مدمقابل اداکاری کریں گے، اور یہ فلم ہالیش کوگنڈی کی بطور ہدایت کار پہلی پیشکش ہے۔\n\nاس فلم کو برانڈ اسٹوڈیوز پروڈیوس کر رہا ہے۔", "source": "ویریٹی گلوبل وائر", "url": "https://variety.com/2026/film/news/randeep-hooda-south-indian-debut-kannada-film-paraak-1236980507/"}]}, {"id": 5, "desk": "ڈیسک ۵: سیاحت، شمالی وادیاں، ورثہ اور عالمی سفارت کاری", "category": "عالمی سفارت کاری، سیاحت اور ثقافتی ورثہ", "readTime": "۴ منٹ مطالعہ", "date": "پیر، ۲۱ دسمبر ۲۰۲۶ء", "headline": "اقوامِ متحدہ کے مطابق سوڈان کے ڈسپلیسمنٹ کیمپ پر ڈرون حملوں میں درجنوں افراد ہلاک", "deck": "اقوامِ متحدہ نے اتوار کو کہا کہ سوڈان کے جنوبی دارفور صوبے کے دارالحکومت نیالا کے نزدیک ایک ڈسپلیسمنٹ کیمپ پر ہونے والے ڈرون حملوں میں متعدد بچوں سمیت درجنوں افراد ہلاک ہو گئے۔ نیالا نیم فوجی تنظیم رپیڈ سپورٹ فورسز (RSF) کے زیرِ اثر ہے اور دارفور کے مغربی خطے میں فضائی جنگ بڑھنے کے پیشِ نظر اس پر فوج سے منسوب بار بار ڈرون حملے ہوتے رہے ہیں۔ شہر کے نزدیک واقع اس کیمپ میں جنگ کے باعث پہلے ہی بے گھر ہو چکے خاندان پناہ رکھتے ہیں، جبکہ اقوامِ متحدہ کے مطابق ہلاک ہونے والوں میں بچے بھی شامل تھے۔", "hero_source": "فرانس 24 ورلڈ وائر", "hero_url": "https://www.france24.com/en/africa/20261220-drone-strikes-kill-dozens-in-sudan-displacement-camp-un-says", "author": "عالمی سفارت کاری و تاریخی ورثہ ڈیسک", "authorRole": "سفارتی تجزیہ نگار", "body": ["اپریل 2023 میں فوج اور رپیڈ سپورٹ فورسز کے مابین لڑائی شروع ہونے کے بعد سے سوودان جنگ کی لپیٹ میں ہے جب اہن دونوں افواج کے درمیان تصادم بھڑک اٹھا، اور دارفور اس تنازع کے بدترین خون خرابے سے دوچار رہا ہے۔ نیالا رپیڈ سپورٹ فورسز کے قبضے کے تحت رہا ہے اور فوج سے منسوب حملوں نے نیم فوجی تنظیم کے زیرِ قبضہ علاقوں کو بار بار نشانہ بنایا ہے۔ نیالا کے نزدیک ہونے والے اس حملے نے ڈسپلیسمنٹ کیمپوں میں بھرے ہوئے عام شہریوں کے لیے بڑھتے خطرات کو اجاگر کیا ہے، جہاں پہلے کی لڑائیوں سے فرار ہونے والے خاندان گھٹی ہوئی حفاظت کے ساتھ زندگی گزار رہے ہیں جبکہ جنگ مسلسل جاری ہے۔"], "quote": "عالمی سفارتی توازن، ثقافتی ورثے کا تحفظ اور علاقائی رابطہ کاری پائیدار امن اور معاشی ترقی کی بنیاد ہیں۔ — بھوانہ ٹریبیون ڈپلومیٹک ڈیسک", "secondary_title": "عالمی سفارت کاری، سیاحتی راہداریاں اور تاریخی ورثہ", "secondary_items": [{"head": "بھارت میں کوئلے کی کان کے حادثے نے مزدوروں کی حفاظت پر روشنی ڈالی", "body": "ایک دھماکے میں 40 سے زائد کارکنوں کے جاں بحق ہونے کے بعد بھارت نے ملک گیر آڈیٹ کا حکم دے دیا ہے، جس سے یہ سوال اٹھا ہے کہ آیا حفاظتی معیارات ملک کی ریکارڈ کوئلہ پیداوار کے ساتھ ہم قدم رہ سکے ہیں۔ مغربی بنگال صوبے میں چناکوری کان میں 13 دسمبر کو ہونے والا یہ دھماکہ، جو تین دہائیوں کے دوران بھارت کے مہلک ترین کان کنی حادثات میں شمار ہوتا ہے، صنعت کے بڑھتے ہوئے نجی آپریٹرز پر انحصار پر تنقید کو بھی دوبارہ زندہ کر دیا ہے۔\n\nبھارت، جو چین کے بعد دنیا کا دوسرا سب سے بڑا کوئلہ پیدا کرنے والا ملک ہے، اپنی وسعت پاتی معیشت کو چلانے اور درآمدات پر انحصار کم کرنے کے لیے پہلے سے کہیں زیادہ ایندھن نکال رہا ہے، لیکن مزدور یونینز خبردار کرتی ہیں کہ پیداوار بڑھانے کی اس دوڑ کی قیمت کارکنوں کی زندگیوں سے ادا ہو رہی ہے۔ دھماکے کے بعد چناکوری نمبر میں پھنسے ہوئے کان کنوں کے لیے تلاش و نجات کے آپریشن جاری رہنے کے دوران ایک رشتہ دار اطلاعات کا انتظار کرتا ہے۔ تازہ ترین حادثے نے حفاظتی ضوابط کے نفاذ پر بھی سوالات اٹھا دیے ہیں، کیونکہ کان کنی کے حادثات میں ہلاکتوں میں اضافے کے باوجود انسپکشنز میں شدید کمی دیکھی گئی ہے۔\n\nدھنباد میں واقع انڈین انسٹی ٹیوٹ آف ٹیکنالوجی میں مائننگ انجینئرنگ کے پروفیسر دیوی پرساد مشرہ نے اے ایف پی کو بتایا۔", "source": "ڈان تازہ ترین خبریں", "url": "https://www.dawn.com/news/2052769/india-coal-mine-disaster-puts-spotlight-on-worker-safety"}, {"head": "ایشیائی منڈیوں میں حصص کی بلندی، مہنگائی اور ان ویڈیا اب بھی خطرہ بنا ہوئے ہیں", "body": "ایشیائی شیئر مارکیٹس نے پیر کے روز وال اسٹریٹ میں دیکھی گئی بلندی کے پیش نظر بتدریج اضافہ کیا، تاہم اس ہفتے جاری ہونے والی امریکا کی مہنگائی کی اہم رپورٹ پر اس بات کو اجاگر ہونے کا گہرا امکان ہے کہ فیڈرل ریزرو کی جانب سے سود کی شرحوں کے مزید بڑھنے کا خطرہ ابھی باقی ہے۔ مصنوعی ذہانت (اے آئی) کے بوم سے متعلق خدشات بھی دور ہونے کے آثار نہیں دکھ رہے کیونکہ امریکی ایوانِ نمائندگان نئے برآمداتی کنٹرول قانون پر غور کرنے والا ہے جس کا مقصد چین کی جانب سے حساس امریکی ٹیکنالوجی تک رسائی کو سختی سے روکنا ہے۔\n\nقانون ساز اب بھی امریکی خزانہ سکریٹری اسکاٹ بیسنت کو ان ویڈیا کے معاملے پر گواہی دینے کے لیے طلب کرنے کی کوشش میں مصروف ہیں، تاہم اس بات میں کوئی وضاحت نہیں کہ آیا ایسا اس ہفتے ممکن ہو سکے گا۔", "source": "بزنس ریکارڈر", "url": "https://www.brecorder.com/news/40454582/shares-rise-in-asia-inflation-and-nvidia-remain-a-risk"}, {"head": "ملائیشیا کے حکومتی اتحاد کا اہم گروہ وزیراعظم انور کی حمایت واپس لے لیا", "body": "ملائیشیا کی اتحادی حکومت کے ایک اہم گروہ نے پیر کے دن کہا کہ وہ وزیراعظم انور ابراہیم کی حمایت واپس لے رہا ہے اور اپنے وزراء کو کابینہ سے نکال دے گا، ایسا قدم قبل از وقت عام انتخابات کا محرک بن سکتا ہے۔ بیریسان نیشنل کے چیئرمین احمد زاہد حمیدی نے ایک بیان میں کہا کہ یہ اتحاد — جس میں اپنے عہدِ عروج میں غالب رہی یونائٹڈ ملایو نیشنل آرگنائزیشن (یو ایم این او) بھی شامل ہے — انور پر اعتماد کھو چکا ہے، اور انہوں نے حکومت کے تعاون کے معاہدے کی خلاف ورزی کا الزام عائد کیا۔\n\nانور کے دفتر نے تبصرہ طلب کرنے والی درخواست کا فوری جواب نہیں دیا۔ بیریسان کے الگ ہونے کے بعد 222 ارکان پر مشتمل پارلیمنٹ میں انور کو تقریباً 126 قانون سازوں کی حمایت حاصل رہے گی، جن میں وہ 13 حزبِ اختلاف اور آزاد ارکان پارلیمنٹ بھی شامل ہیں جنہوں نے اکتوبر میں ایک معاہدے پر دستخط کیے تھے اور جس میں ان کی حکومت کی حمایت کا وعدہ کیا گیا تھا۔\n\nلیکن اس کے نتیجے میں انور وہ دو تہائی اکثریت سے محروم ہو جائے گا جو آئینی ترامیم منظور کرانے کے لیے ضروری ہے، جن میں معاہدے کے تحت وعدہ کی گئی بعض اصلاحات بھی شامل ہیں، مثلاً وزیراعظم کی مدت کو دو ادوار تک محدود کرنا۔", "source": "ڈان لازیٹ نیوز", "url": "https://www.dawn.com/news/2052774/key-bloc-in-malaysias-ruling-alliance-pulls-support-from-pm-anwar"}, {"head": "مشرقِ وسطیٰ کے حملوں سے بھڑکنے والی سپلائی کی تشویشوں کے پیشِ نظر تیل کی قیمتیں بڑھ گئیں", "body": "پرتھ: تیل کی قیمتیں پیر کے روز ابتدائی کاروبار میں بڑھ گئیں، جس کی بنیادی وجہ ایران اور یمن کے ایران نواز حوثیوں کی جانب سے تیل اور گیس کی سہولیات اور ٹینکرز پر مسلسل حملوں کے بارے میں قائم تشویشیں تھیں۔ برنٹ فیوچرز میں 48 سینٹ، یعنی 0.53 فیصد کا اضافہ ہوا اور 0116 جی ایم ٹی تک یہ قیمت 90.50 ڈالر فی بیرل کی سطح پر پہنچ گئی۔\n\nامریکی ویسٹ ٹیکساس انٹرمیڈیٹ کے فروری کے فیوچرز میں 50 سینٹ، یعنی 0.62 فیصد کا اضافہ دیکھا گیا اور یہ قیمت 81.19 ڈالر پر پہنچ گئی۔ جنوری کا WTI کنٹریکٹ، جس میں نہایت معمولی کاروبار ہوا تھا، پیر کے روز خاتمہ کو پہنچے گا۔\n\nپچھلے ہفتے برنٹ میں 6 فیصد کی چھلانگ لگی، جو تین ہفتوں کے دوران اس کا پہلا ہفتہ وار اضافہ تھا، جبکہ WTI میں 5 فیصد سے زائد اضافہ ہوا، کیونکہ مشرقِ وسطیٰ میں ایران کی جانب سے ٹینکرز پر اور حوثیوں کی جانب سے سعودی عرب پر حملوں میں شدت آنا ممکنہ سپلائی میں رکاوٹوں کے خدشات کو جنم دے رہا تھا۔", "source": "بزنس ریکارڈر", "url": "https://www.brecorder.com/news/40454580/oil-prices-rise-on-supply-worries-stoked-by-middle-east-attacks"}, {"head": "بلوچستان کی 27,000 ٹیوب ویلز شمسی توانائی پر منتقل", "body": "حکومت نے 55 ارب روپے کے پروگرام کے تحت بلوچستان کے تمام 27,437 زرعی ٹیوب ویلز کو شمسی توانائی میں تبدیل کر دیا ہے اور انہیں قومی بجلی کے گرڈ سے منقطع کر دیا گیا ہے۔ وزارتِ توانائی کے نومبر 2026 کے جائزے کے مطابق منصوبے کی فنڈنگ وفاقی اور صوبائی حکومتوں نے مشترکہ طور پر فراہم کی، جس میں وفاقی حکومت نے 70 فیصد لاگت بردار کی، جبکہ حکومت بلوچستان نے باقی ماندہ 30 فیصد لاگت ادا کی۔ اس منتقلی کا مقصد کاشتکاروں کو دن کے اوقات میں آبپاشی کے لیے بجلی مہیا کرنا ہے، تاکہ ساتھ ہی گرڈ کے ذریعے ٹیوب ویلز کو بجلی فراہم کرنے سے وابستہ مسلسل سبسڈی کے بوجھ کا بھی خاتمہ ہو سکے۔ پاور ڈویژن نے اس منصوبے کو اپنے مکمل شدہ ڈسٹری بیوٹڈ انرجی (تقسیم شدہ توانائی) کے منصوبوں میں شامل کیا ہے۔ پاور ڈویژن نے کہا کہ شمسی توانائی پر منتقلی سے بجلی کے نظام پر دباؤ کم کرنے میں بھی مدد ملی ہے اور مسلسل سبسڈی کی ذمہ داری بھی ختم ہو گئی ہے۔ تازہ ترین کاروباری خبریں، منڈی کے تجزیے اور معاشی اپ ڈیٹس اپنی پسند کے مطابق کہیں سے بھی حاصل کریں۔", "source": "ProPakistani · صناعت و تجارت", "url": "https://propakistani.pk/2026/12/20/27000-tubewells-in-balochistan-shifted-to-solar/"}]}, {"id": 6, "desk": "ڈیسک ۶: کھیل، سائنسی دریافتیں، کتب اور بلامعاوضہ قانونی مشاورت", "category": "کھیل، سائنس، کتابیں و کسٹمز ایڈوائزری", "readTime": "۵ منٹ مطالعہ", "date": "پیر، ۲۱ دسمبر ۲۰۲۶ء", "headline": "ہانی اور توبہ کے اسپن نے پاکستان کی خواتین کو ویسٹ انڈیز میں پہلی ایک روزہ سیریز جیت دلائی", "deck": "اُمِے ہانی کے کیریئر کی بہترین چار وکٹوں والی کارکردگی کی بدولت پاکستان نے اتوار کو روزاؤ کے ونزور پارک کرکٹ گراؤنڈ میں کھیلے گئے تیسری اور فیصلہ کن ایک روزہ بین الاقوامی میچ میں ویسٹ انڈیز کو 46 رنز سے شکست دے کر تین میچوں کی سیریز 2-1 سے اپنے نام کر لی۔ 210 رنز کا دفاع کرتے ہوئے پاکستان کی اسپن اٹیک نے تمام 10 وکٹیں حاصل کیں اور میزبان ٹیم کو 37.4 اوورز میں 163 رنز پر آؤٹ کر دیا۔ ہانی نے چار وکٹوں کے عوض 21 رنز دے کر شاندار کارکردگی پیش کی، جبکہ لیگ اسپنر توبہ حسن نے تین وکٹیں لینے کے عوض 44 رنز دیے، جو ان کی بہترین ایک روزہ بولنگ کارکردگی ہے۔ بائیں ہاتھ کی اسپنرز نشرا سندھو اور مومنہ ریاست نے بالترتیب دو اور ایک وکٹ حاصل کیں۔ اس سیریز جیت پاکستان کی ویسٹ انڈیز کی سرزمین پر پہلی اور کیریبین ٹیم کے خلاف مجموعی طور پر دوسری ایک روزہ سیریز فتح تھی۔ اس نتیجے سے پاکستان آئی سی سی ویمنز چیمپئن شپ 2025-29 کے پوائنٹس جدول میں دوسرے نمبر پر پہنچ گیا، جہاں اس کے 12 میچوں میں سات فتوحات ہیں، جبکہ آسٹریلیا کے پاس نو میچوں میں 17 پوائنٹس ہیں۔ ہانی، جنہوں نے بیٹنگ سے بھی 18 رنز کا حصہ ڈالا، کو ان کی آل راؤنڈ کارکردگی پر میچ اور سیریز کی بہترین کھلاڑی قرار دیا گیا۔", "hero_source": "ڈان اسپورٹس ڈیسک", "hero_url": "https://www.dawn.com/news/2052770/hani-tuba-spin-pakistan-women-to-maiden-odi-series-victory-in-west-indies", "author": "اسپورٹس، سائنس و قانونی مشاورتی ڈیسک", "authorRole": "کھیل و قانونی تجزیہ نگار", "body": ["ہانی نے چار وکٹوں کے عوض 21 رنز دے کر شاندار کارکردگی پیش کی، جبکہ لیگ اسپنر توبہ حسن نے تین وکٹیں حاصل کرتے ہوئے 44 رنز دیے، جو ان کی بہترین ایک روزہ بولنگ کارکردگی ہے۔ اس نتیجے سے پاکستان آئی سی سی ویمنز چیمپئن شپ 2025-29 کے پوائنٹس جدول میں دوسرے نمبر پر پہنچ گیا، جہاں اس کے 12 میچوں میں سات فتوحات ہیں، جبکہ آسٹریلیا کو نو میچوں میں 17 پوائنٹس حاصل ہیں۔", "ویسٹ انڈیز کے رنز کے تعاقب کی ابتدا متزلزل رہی: ہانی نے ریلیانا گریمنڈ کو چار رنز پر ایل بی ڈبلیو کر دیا، اس کے بعد نشرا نے کپتان ہیلی میتھیوز کو آؤٹ کیا، جنہوں نے 30 گیندوں پر 23 رنز بنائے تھے، چنانچہ نو اوورز کے اندر میزبان ٹیم دو وکٹوں پر 37 رنز پر اتر آئی۔ اگرچہ جنیلیا گلاسگو نے ناٹ آؤٹ 35 رنز، 40 گیندوں پر، بنا کر مزاحمت کی اور شمین کیمپبیل نے 50 گیندوں میں 30 رنز اسکور کیے، مگر ان دونوں کی 42 رنز کی شراکت تعاقب کو دوبارہ زندہ نہ کر سکی۔", "عائشہ نے 31 گیندوں پر 34 رنز بنا کر سب سے زیادہ رنز بنائے، جن میں پانچ چوکے اور ایک چھکا شامل تھے، جبکہ ناجیہ نے 37 گیندوں پر 31 رنز بنائے۔ پاکستان کے 21.5 اوورز میں چار وکٹوں پر 86 رنز پر پہنچنے کے بعد اس جوڑی نے چوتھی وکٹ کے لیے 49 گیندوں پر 57 رنز جوڑے۔", "گل فیروزہ نے 28، توبہ نے 23، شوال ذوالفقار نے 20، ہانی نے 18، سدرہ امین نے 18 اور صدف شمس نے 12 رنز کا حصہ ڈالا۔"], "quote": "قانونی آگاہی اور بروقت اپیل کا حق ہر ٹیکس دہندہ کا بنیادی ہتھیار ہے، بلاجواز بینک ضبطیوں کے خلاف فوری قانونی چارہ جوئی لازمی ہے۔ — محمد اقبال بھوانہ", "secondary_title": "عالمی کھیل، سائنسی پیش رفت اور بلامعاوضہ قانونی مشورہ", "secondary_items": [{"head": "رپورٹس کے مطابق ملتان سلطانز کی جانب سے آسٹریلیا کے ٹریوس ہیڈ کو ریکارڈ پی ایس ایل معاہدے کی پیشکش", "body": "آسٹریلوی میڈیا نے اتوار کو اطلاع دی کہ پاکستان سپر لیگ (پی ایس ایل) کی فرنچائز ملتان سلطانز نے آسٹریلیا کے بیٹر ٹریوس ہیڈ کو 2028 سے 15 ملین ڈالر کے تین سالہ معاہدے کی پیشکش کی ہے، جو اگر عملی صورت اختیار کرے تو فرنچائز کرکٹ کی تاریخ کا سب سے مہنگا معاہدہ قرار پائے گا۔\nمتعدد آسٹریلوی میڈیا رپورٹس کے مطابق فی سیزن تقریباً 4.98 ملین ڈالر کی مالیت کا حامل یہ معاہدہ ہیڈ کی مینجمنٹ کے سامنے پیش کیا جا چکا ہے، تاہم اس 32 سالہ کھلاڑی نے ابھی تک کوئی فیصلہ نہیں کیا۔\nروئٹرز نے تبصرہ حاصل کرنے کے لیے ہیڈ کی مینجمنٹ سے رابطہ کیا ہے۔\nسلاطن کی کوچنگ سابق آسٹریلوی کپتان ٹیم پین کر رہے ہیں اور فرنچائز اس دھماکیدار بائیں ہاتھ کے بلے باز کو اپنی صفوں میں شامل کرنے کی کوشش کر رہی ہے، جو انڈین پریمیر لیگ (آئی پی ایل) میں سن رائزرز حیدرآباد کے لیے کلیدی کھلاڑی رہے ہیں۔\nہیڈ نے اپنا ورک لوڈ متوازن رکھنے اور آسٹریلیا کے بین الاقوامی عہدوں پر توجہ مرکوز کرنے کے پیشِ نظر 2027 کے آئی پی ایل سیزن سے دستبرداری اختیار کر لی تھی، جن میں بھارت کا ٹیسٹ دورہ، انگلینڈ میں ایشز سیریز اور 50 اوورز کا عالمی کپ شامل ہے۔\n\nبتائی گئی یہ پیشکش ایسے وقت میں سامنے آئی ہے جب آئی پی ایل اور پی ایس ایل کے درمیان ممتاز بین الاقوامی کھلاڑیوں کو حاصل کرنے کی دوڑ مسلسل تیز ہو رہی ہے؛ آسٹریلیا کے وائٹ بال کپتان مچل مارش نے حال ہی میں اپنے اہلِ خانہ کے ساتھ زیادہ وقت گزارنے کی خواہش کا حوالہ دیتے ہوئے مختصر ٹوئنٹی20 مقابلے کو ترجیح دیتے ہوئے آئی پی ایل سے علیحدگی اختیار کر لی ہے۔\nمارش نے حیدرآباد کنگسمین کے ساتھ 8.41 ملین ڈالر کے تین سالہ معاہدے پر دستخط کیے ہیں، جو فی سیزن تقریباً 2.78 ملین ڈالر بنتے ہیں؛ اسی وجہ سے وہ پی ایس ایل کی تاریخ میں سب سے زیادہ معاوضہ پانے والا کھلاڑی بن گئے ہیں۔", "source": "ڈان اسپورٹ ڈیسک", "url": "https://www.dawn.com/news/2052564/australias-travis-head-offered-record-psl-deal-by-multan-sultans-reports-say"}, {"head": "اپسوچ نے صرف چھ ماہ بعد مینیجر او نیل کو برخاست کر دیا", "body": "اپسوچ ٹاؤن نے ہیڈ کوچ گیری او نیل کو صرف چھ ماہ کی قیادت کے بعد برخاست کر دیا ہے، اس دوران کلب پریمیئر لیگ کے اپنے گزشتہ 10 میچوں میں کوئی فتح حاصل نہیں کر سکا۔\n\nاتوار کو برائٹن سے 4-0 کی شکست کے بعد ٹریکٹر بوائز (اپسوچ ٹاؤن) پوائنٹس ٹیبل میں انیسویں پوزیشن پر آ گئے، جہاں وہ سب سے نچلے درجے پر موجود مانچسٹر یونائٹڈ سے محض ایک پوائنٹ آگے ہیں۔\n\nاو نیل نے جون میں کیرن مک کینا کی جگہ لی تھی (جنہوں نے اپنے اہلِ خانہ کے ساتھ زیادہ وقت گزارنے کے خاطر عہدے سے کنارہ کشی اختیار کی تھی)، جب اپسوچ اعلیٰ ترین درجے یعنی پریمیئر لیگ میں اپنی واپسی کی تیاری کر رہا تھا۔\n\nاپسوچ نے جون میں او نیل کو اسٹراسبرگ سے حاصل کرنے کے لیے تقریباً 4.3 ملین پاؤنڈ ادا کیے، جبکہ بعد ازاں گرمائی ٹرانسفر مارکیٹ میں 169.3 ملین پاؤنڈ خرچ کیے۔\n\nاتوار کو برائٹن کے مقام پر ہوئی شکست کے دوران شائقین نے سابق وولوز اور بورنیموتھ مینیجر او نیل کے خلاف نعرے بازی کی، لیکن اس 43 سالہ کوچ نے اس کے بعد اصرار کیا کہ وہ ٹیم کے حالات بدل سکتے ہیں۔\n\n“یقیناً آپ نہیں چاہتے کہ شائقین آپ کے بارے میں ایسے نعرے لگائیں، لیکن میں یہ زیادہ پسند کروں گا کہ وہ ٹیم کے بجائے میری تنقید کریں”، او نیل نے مینیجر کی حیثیت سے اپنی آخری پریس کانفرنس میں یہ بات کہی۔", "source": "بی بی سی اسپورٹ اور اسکائی اسپورٹس", "url": "https://www.bbc.co.uk/sport/football/articles/cx8dvz2yeprdo?at_medium=RSS&at_campaign=rss"}, {"head": "مینچسٹر یونائیٹڈ قعرِ جدول پر جا پہنچا مگر پوچٹینو کو پورا یقین ہے کہ 'تاباہی' عارضی ہے", "body": "ایک ایسے سیزن میں، جو یہ دعووں سے داغ دار رہا کہ مینچسٹر یونائیٹڈ سب سے نچلے مقام پر پہنچ چکا ہے، اب یہ بات بالآخر حقیقت بن چکی ہے۔\n\nآرسنل کے میدان میں 3-2 کی شکست کا مطلب یہ ہوا کہ موریسیو پوچٹینو کی ٹیم کرسمس کا دن 1936ء کے بعد پہلی بار ٹاپ فلائٹ کے جدول میں سب سے نیچے گزارے گی۔\n\nسیاق و سباق کے لیے عرض ہے کہ یہ بات کنگ ایڈورڈ ہشوم کی دستبرداری کے محض دو ہفتے بعد کی ہے؛ اسٹینلے بالڈون کو وزیراعظم کے عہدے سے مستعفی ہونے میں ابھی پانچ ماہ سے زائد کا عرصہ باقی تھا اور پھر ان کی جگہ نیویل چیمبرلین نے لی۔\n\nپریمیر لیگ کے دور میں کرسمس کے دن جدول میں سب سے نچلے مقام پر قائم 34 ٹیموں میں سے صرف چار ہی بچ نکل سکیں — ان میں سے آخری ٹیم وولوز تھی، جس نے 2022-23 میں سیزن کے درمیان ہونے والے عالمی کپ کی وجہ سے یونائیٹڈ کے موجودہ 16 میچوں کے مقابلے میں صرف 14 میچ کھیلے تھے۔\n\nپوچٹینو اور ان کے کپتان برونو فرنانڈیس کلب کے بچ نکلنے کے امکانات اور 1973-74 کے سیزن کے بعد پہلی بار ٹاپ فلائٹ سے ریلیگیشن سے بچنے کے حوالے سے پُراعتماد تھے۔\n\nبرونو فرنانڈیس نے اسکائی اسپورٹس سے کہا: \"ایسا مینچسٹر یونائیٹڈ کے ساتھ نہیں ہو گا۔ میں اس کا پورا یقین رکھتا ہوں۔\"\n\nپوچٹینو کا یہ پختہ یقین اس وقت سامنے آیا جب انہوں نے میچ کے بعد میڈیا کانفرنس میں اس مرحلے پر سب سے نچلے مقام پر ہونے کی اہمیت کو مسترد کر دیا۔\n\n\"اس سے کوئی فرق نہیں پڑتا کہ تم کہاں ہو،\" انہوں نے کہا۔ \"جب تم نچلے تین میں ہوتے ہو تو یہ مینچسٹر یونائیٹڈ کے لیے ایک تباہی ہوتی ہے۔ ہدف یہ ہے کہ سیزن کا اختتام نچلے تین سے باہر ہو۔ پورا یقین ہے کہ ہم وہاں نہیں ہوں گے۔\"\n\nپچھلے ہفتے کے اختتام پر بورنماؤتھ کو 4-1 سے بھاری شکست دینے سے قبل آرسنل تمام مقابلوں میں چھ میچ تک جیتنے سے قاصر رہا تھا۔", "source": "بی بی سی اسپورٹ وائر", "url": "https://www.bbc.co.uk/sport/football/articles/cj200r4ev26po?at_medium=RSS&at_campaign=rss"}, {"head": "گریوز کا واپسی کے ساتھ تاریخی کارنامہ اور لٹلر کی جیت", "body": "بیو گریوز نے ناقابلِ یقین واپسی کا مظاہرہ کرتے ہوئے پی ڈی سی ورلڈ چیمپئن شپ کے تیسرے راؤنڈ تک پہنچنے والی دوسری خاتون بن گئیں، جبکہ دفاعی چیمپئن لوک لٹلر نے مسلسل تیسرا ٹائیٹل جیتنے کی اپنی مہم کو جاری رکھا۔\n\nگریوز نے جرمنی کے گبریئل کلمینس کے خلاف دو سیٹ سے پیچھے رہتے ہوئے حاصل کی گئی واپسی کے ذریعے فالن شیروک کا کارنامہ دہرایا، جنہوں نے 2020 کے ٹورنامنٹ میں اپنے ڈیبیو پر دو میچ جیتے تھے۔\n\nڈونکاسٹر کی 22 سالہ اس خاتون کھلاڑی نے پہلے راؤنڈ میں آٹھویں سید جیمز واید کے خلاف شاندار صاف جیت حاصل کی تھی اور یہاں ایک بار پھر متاثر کن کارکردگی کا مظاہرہ کیا۔\n\nلیکن انہیں یہ کارنامہ مشکل راستے سے سرانجام دینا پڑا، کیونکہ سابق سیمی فائنلسٹ کلمینس نے آغاز میں برتری حاصل کر کے تماشائیوں کو خاموش کر دیا تھا۔\n\nساؤتھ یارکشائر کی اس ڈارٹس کھلاڑی خود کو شکست کے دہانے پر پا چکی تھیں، لیکن انہوں نے حیران کن انداز میں مسلسل آٹھ لیگ جیت کر فتح سے صرف ایک قدم کے فاصلے پر پہنچ گئیں۔\n\nمیچ جیتنے والے دو ڈارٹس نشانہ نہ لگا سکنے کے بعد گریوز نے ڈبل ٹو کا نشانہ لگا کر ورلڈ چیمپئن شپ کی تاریخ کے عظیم ترین واپسیوں میں سے ایک مکمل کر لی۔\n\nگریوز، جو تیسرے راؤنڈ میں ڈیبیو کھلاڑی جیک ڈریٹن کا مقابلہ کریں گی، نے آخری 32 کے مرحلے تک پہنچنے کے سفر میں شاندار 97.88 کی اوسط کا مظاہرہ کیا اور چھ بار 180 کا اسکور بنایا۔", "source": "بی بی سی اسپورٹ اور اسکائی اسپورٹس", "url": "https://www.bbc.co.uk/sport/darts/articles/cwx22yn6jdzeo?at_medium=RSS&at_campaign=rss"}]}];
+const FORECAST_DATA = [{"date": "کراچی پورٹ", "cond": "معتدل و صاف", "temp": "۳۴°C / ۲۵°C", "pop": "پورٹ کراچی: جہاز رانی و کارگو کلیئرنس معمول پر"}, {"date": "پورٹ قاسم", "cond": "صاف موسم", "temp": "۳۵°C / ۲۴°C", "pop": "ٹرن اراؤنڈ ۱۸ گھنٹے سے کم · میرین ٹیلی میٹری فعال"}, {"date": "لاہور ڈرائی پورٹ", "cond": "خشک و خوشگوار", "temp": "۳۲°C / ۲۰°C", "pop": "ریلوے فریٹ کارگو آپریشنل · کسٹمز کلیئرنس جاری"}, {"date": "اسلام آباد", "cond": "صاف مطلع", "temp": "۳۰°C / ۱۷°C", "pop": "ایف بی آر آئرس ۳.۰ فعال · بین البینک زرمبادلہ مستحکم"}, {"date": "سکردو و گلگت", "cond": "خوشگوار خزان", "temp": "۲۱°C / ۰۸°C", "pop": "۱۰۰٪ پروازیں وقت پر · ڈوپلر ریڈار فعال"}];
+let activeDeskId = 1;
+
+// Render Weather & Logistics Bar
+function renderWeatherBar() {
+  try {
+    const wGrid = document.getElementById('weatherGrid');
+    if (!wGrid) return;
+    const items = Array.isArray(FORECAST_DATA) ? FORECAST_DATA : (FORECAST_DATA && typeof FORECAST_DATA === 'object' ? [FORECAST_DATA] : []);
+    if (!items || items.length === 0) {
+      if (wGrid.parentElement) wGrid.parentElement.style.display = 'none';
+      return;
+    }
+    wGrid.innerHTML = items.map(it => `
+      <div class="weather-card">
+        <div class="weather-date-cond">
+          <span>${it.date || ''}</span>
+          <span style="color: #fbbf24;">${it.cond || ''}</span>
+        </div>
+        <div class="weather-temp">${it.temp || ''}</div>
+        <div class="weather-pop">${it.pop || ''}</div>
+      </div>
+    `).join('');
+  } catch (err) {
+    console.warn("weather bar notice:", err);
+  }
+}
+try {
+  renderWeatherBar();
+} catch (e) {
+  console.warn("weather bar init notice:", e);
+}
+
+function unescapeText(val) {
+  return String(val == null ? '' : val)
+    .replace(/\\+r\\+n/g, '\n')
+    .replace(/\\+[nr]/g, '\n')
+    .replace(/\\+t/g, ' ')
+    .replace(/\\+(["'])/g, '$1')
+    .replace(/\r\n/g, '\n')
+    .replace(/\r/g, '\n');
+}
+
+function splitParas(val) {
+  const raw = Array.isArray(val) ? val : [val];
+  const out = [];
+  for (const chunk of raw) {
+    const cleaned = unescapeText(chunk).trim();
+    if (!cleaned) continue;
+    const parts = cleaned.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+    if (parts.length === 1 && parts[0].includes('\n')) {
+      for (const ln of parts[0].split('\n').map(s => s.trim()).filter(Boolean)) out.push(ln);
+    } else {
+      for (const p of parts) out.push(p);
+    }
+  }
+  return out;
+}
+
+function renderParagraphsHtml(val) {
+  return splitParas(val).map(p => `<p>${p}</p>`).join('');
+}
+
+function dedupeDeckBody(deck, bodyVal) {
+  const cleanDeck = unescapeText(deck || '').trim();
+  const paras = splitParas(bodyVal);
+  const norm = s => String(s || '').toLowerCase().replace(/[^\w\u0600-\u06FF]+/g, ' ').trim();
+  if (cleanDeck && paras.length > 0) {
+    const dn = norm(cleanDeck);
+    const p0n = norm(paras[0]);
+    if (dn === p0n || (dn.length >= 24 && p0n.startsWith(dn)) || (p0n.length >= 24 && dn.startsWith(p0n))) {
+      if (paras.length >= 2) {
+        return { deck: paras[0].length >= cleanDeck.length ? paras[0] : cleanDeck, body: paras.slice(1) };
+      }
+      return { deck: '', body: [paras[0].length >= cleanDeck.length ? paras[0] : cleanDeck] };
+    }
+  }
+  return { deck: cleanDeck, body: paras };
+}
+
+function buildUrduDeskCardHtml(d, showNav = true) {
+  const heroSplit = dedupeDeckBody(d.deck, d.body);
+  let editorialHtml = '';
+  if (d.editorial) {
+    const edSplit = dedupeDeckBody(d.editorial.deck, d.editorial.paragraphs);
+    editorialHtml = `
+      <section class="editorial-special" aria-label="اداریہ">
+        <div class="editorial-special-kicker" style="font-size: 12px; font-weight: 700; color: #9a6b16; margin-bottom: 6px;">اداریہ</div>
+        <div class="editorial-special-title">${unescapeText(d.editorial.title)}</div>
+        ${edSplit.deck ? `<div class="editorial-special-deck">${edSplit.deck}</div>` : ''}
+        <div class="editorial-special-body">
+          ${edSplit.body.map(p => `<p>${p}</p>`).join('')}
+        </div>
+      </section>
+    `;
+  }
+
+  let secondaryHtml = '';
+  if (d.secondary_items && d.secondary_items.length > 0) {
+    secondaryHtml = `
+      <div class="secondary-section">
+        <div class="secondary-heading">${d.secondary_title}</div>
+        <div class="secondary-grid">
+          ${d.secondary_items.map(it => `
+            <div class="secondary-card" ${it.url ? `onclick="window.open('${it.url}', '_blank', 'noopener,noreferrer')"` : ''} style="${it.url ? 'cursor: pointer;' : ''}" title="اصل ماخذ دیکھیں">
+              <div>
+                <div class="card-head">
+                  ${it.url ? `<a href="${it.url}" target="_blank" rel="noopener noreferrer" class="card-head-link" onclick="event.stopPropagation()">${unescapeText(it.head)} <span class="ext-link-arrow">↗</span></a>` : unescapeText(it.head)}
+                </div>
+                <div class="card-body">${renderParagraphsHtml(it.body)}</div>
+              </div>
+              <div class="card-source">${it.url ? `<a href="${it.url}" target="_blank" rel="noopener noreferrer" class="source-link" onclick="event.stopPropagation()">${it.source} ↗</a>` : it.source}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  let buildersHtml = '';
+  if (d.from_the_builders && d.from_the_builders.items && d.from_the_builders.items.length > 0) {
+    buildersHtml = `
+      <section class="from-the-builders-box" aria-label="بلڈرز کی دنیا سے" dir="rtl" style="margin-top: 28px; padding: 22px 24px; border-radius: 14px; border: 1px solid rgba(217, 119, 6, 0.34); background: linear-gradient(180deg, rgba(13, 27, 56, 0.72) 0%, rgba(6, 11, 24, 0.92) 100%);">
+        <div style="font-size: 15px; font-weight: 700; color: #fbbf24; margin-bottom: 14px;">
+          ${d.from_the_builders.title || 'بلڈرز کی دنیا سے'}
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+          ${d.from_the_builders.items.slice(0, 3).map(b => `
+            <div style="padding: 16px 18px; border-radius: 10px; border: 1px solid rgba(251, 191, 36, 0.2); background: rgba(9, 16, 36, 0.82); display: flex; flex-direction: column; justify-content: space-between; gap: 10px;">
+              <div>
+                <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; font-size: 12px;">
+                  ${b.release_status_label_ur ? `<span style="padding: 2px 10px; border-radius: 999px; background: rgba(251, 191, 36, 0.16); color: #fbbf24; font-weight: 600;">${b.release_status_label_ur}</span>` : ''}
+                  ${b.version_or_date ? `<span dir="ltr" style="padding: 2px 10px; border-radius: 999px; background: rgba(148, 163, 184, 0.14); color: #cbd5e1; font-weight: 600; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">${b.version_or_date}</span>` : ''}
+                </div>
+                <div class="card-head" style="margin-bottom: 8px;">
+                  ${b.url ? `<a href="${b.url}" target="_blank" rel="noopener noreferrer" class="card-head-link">${unescapeText(b.headline)} <span class="ext-link-arrow">↗</span></a>` : unescapeText(b.headline)}
+                </div>
+                <div class="card-body">${renderParagraphsHtml(b.body)}</div>
+              </div>
+              <div class="card-source">${b.url ? `<a href="${b.url}" target="_blank" rel="noopener noreferrer" class="source-link">${b.source || 'ماخذ'} ↗</a>` : (b.source || '')}</div>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+    `;
+  }
+
+  return `
+    <article class="desk-card" id="deskCard-${d.id}">
+      <div class="meta-row">
+        <span class="tag-pill">${d.desk}</span>
+        <span class="category-pill">${d.category}</span>
+        <span class="date-text">${d.date} • ${d.readTime}</span>
+      </div>
+
+      <section class="hero-story-block" aria-label="اہم خبر">
+        <h2 class="hero-headline">${d.hero_url ? `<a href="${d.hero_url}" target="_blank" rel="noopener noreferrer" class="hero-headline-link" title="اصل رپورٹ پڑھیں">${unescapeText(d.headline)} <span class="ext-link-arrow">↗</span></a>` : unescapeText(d.headline)}</h2>
+        ${heroSplit.deck ? `<p class="hero-deck">${heroSplit.deck}</p>` : ''}
+
+        <div class="hero-body">
+          ${heroSplit.body.map(p => `<p>${p}</p>`).join('')}
+        </div>
+
+        ${d.hero_source ? `
+        <div class="hero-source" style="margin: -10px 0 24px 0; font-size: 13px; color: #a1a1aa; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+          ماخذ: ${d.hero_url ? `<a href="${d.hero_url}" target="_blank" rel="noopener noreferrer" style="color: #cda851; text-decoration: none; border-bottom: 1px dotted rgba(205,168,81,0.6); font-weight: 600;">${d.hero_source} ↗</a>` : d.hero_source}
+        </div>
+        ` : ''}
+
+        <blockquote class="quote-box">
+          <p class="quote-text">${d.quote}</p>
+          <cite class="quote-author">— ${d.author} (${d.authorRole})</cite>
+        </blockquote>
+      </section>
+
+      ${editorialHtml}
+
+      ${secondaryHtml}
+
+      ${buildersHtml}
+
+      ${d.id === 6 ? `
+      <section class="legal-disclaimer-card">
+        <div class="legal-disclaimer-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          قانونی انتباہ، ادارتی وضاحت و لا محدودیتِ ذمہ داری (Disclaimer)
+        </div>
+        <p class="legal-disclaimer-text">
+          <b>مکمل طور پر مصنوعی ذہانت سے تیار کردہ:</b> روزنامہ <i>بھوانہ ٹریبیون</i> ایک غیر تجارتی، علمی و تحقیقی اشاعت ہے جو مکمل طور پر خودکار ملٹی ایجنٹ اے آئی پائپ لائنز کے ذریعے بغیر کسی انسانی ترمیم، حذف و اضافے یا پیشگی ادارتی سنسرشپ کے تیار کی جاتی ہے۔
+        </p>
+        <p class="legal-disclaimer-text">
+          <b>ماخذ کی تصدیق و احتیاطی انتباہ:</b> تمام خبروں، ریگولیٹری فیصلوں، قانونی گزٹ اور سائنسی رپورٹس کے اصل ماخذ کو دیانتداری کے ساتھ براہ راست تصدیق شدہ ہائپر لنکس کے ذریعے شامل کیا گیا ہے۔ کسی بھی خبر، اعداد و شمار یا ایس آر او پر عمل درآمد سے قبل قارئین اور متعلقہ تجارتی اداروں کو ہدایت کی جاتی ہے کہ وہ آفیشل سرکاری گزٹ سے اس کی آزادانہ تصدیق فرما لیں۔
+        </p>
+        <p class="legal-disclaimer-text">
+          <b>غیر تجارتی و عوامی آگاہی اسٹیٹس:</b> یہ اشاعت خالصتاً عوامی آگاہی، قانونی تعلیم، اور جدید ٹیکنالوجی کے تحقیقی مقاصد کے لیے جاری کی جاتی ہے۔
+        </p>
+
+        <div style="margin-top: 24px; padding-top: 20px; border-top: 1px dashed rgba(217, 119, 6, 0.3);">
+          <div class="legal-disclaimer-title" style="font-size: 17px;">
+            پرو بونو کسٹمز و ٹیکس پیئر ایڈوائزری ڈیسک · محمد اقبال بھوانہ
+          </div>
+          <p class="legal-disclaimer-text">
+            <b>مفت قانونی و ٹیکس رہنمائی:</b> کوئی بھی ٹیکس دہندہ، درآمد کنندہ، برآمد کنندہ، صنعت کار یا کلیئرنگ ایجنٹ جسے پاکستان کسٹمز یا وفاقی و صوبائی ٹیکس معاملات (بشمول شوکاز نوٹسز، ڈیمانڈ نوٹسز، ویلیو ایشن تنازعات، ان پٹ ایڈجسٹمنٹ یا قانونی اپیلوں) میں کسی قسم کا مسئلہ درپیش ہو، وہ رہنمائی کے لیے بلا جھجھک محمد اقبال بھوانہ سے براہِ راست رابطہ کر سکتا ہے۔
+          </p>
+          <div class="advisory-gratis-pill">۱۰۰٪ بلا معاوضہ · خالصتاً پرو بونو · کبھی کوئی فیس یا معاوضہ طلب نہیں کیا جاتا</div>
+          <div class="legal-contacts-row">
+            <span><b>واٹس ایپ:</b> <a href="https://wa.me/923007698209" target="_blank">+92 300 7698209</a> &nbsp;|&nbsp; <a href="https://wa.me/923219211243" target="_blank">+92 321 9211243</a></span>
+            <span><b>ای میل:</b> <a href="mailto:iqbalbhawana@gmail.com">iqbalbhawana@gmail.com</a></span>
+            <span><b>مقصد:</b> شفاف ٹیکس نظام، آئینی بالادستی اور عوامی قانونی آگاہی کے لیے وقف۔</span>
+          </div>
+        </div>
+      </section>
+      ` : ''}
+
+      ${showNav ? `
+      <div style="display: flex; justify-content: space-between; margin-top: 36px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08);">
+        <button class="nav-btn" onclick="renderDesk(${d.id === 1 ? 6 : d.id - 1})">
+          ← پچھلا ڈیسک (ڈیسک ۰${d.id === 1 ? 6 : d.id - 1})
+        </button>
+        <button class="nav-btn" onclick="renderDesk(${d.id === 6 ? 1 : d.id + 1})">
+          اگلا ڈیسک (ڈیسک ۰${d.id === 6 ? 1 : d.id + 1}) →
+        </button>
+      </div>
+      ` : ''}
+    </article>
+  `;
+}
+
+function renderDesk(id) {
+  try {
+    activeDeskId = id;
+    const engLink = document.getElementById('engSwitchLink');
+    if (engLink) {
+      engLink.href = `./index.html?desk=${id}`;
+    }
+
+    // Update pills
+    const pillsContainer = document.getElementById('deskPills');
+    if (pillsContainer) {
+      const deskButtons = DESKS.map(item => `
+        <button class="desk-pill ${item.id === id ? 'active' : ''}" onclick="renderDesk(${item.id})">
+          ${item.desk.split(':')[0]} • ${item.category}
+        </button>
+      `).join('');
+      const allButton = `
+        <button class="desk-pill ${id === 'all' ? 'active' : ''}" onclick="renderDesk('all')" style="border-color: #d97706; background: ${id === 'all' ? '#d97706' : 'rgba(217,119,6,0.15)'}; color: ${id === 'all' ? '#000' : '#fbbf24'}; font-weight: 800;">
+          ✦ تمام ۶ صفحات (مکمل ایڈیشن)
+        </button>
+      `;
+      pillsContainer.innerHTML = deskButtons + allButton;
+    }
+
+    const stage = document.getElementById('deskStage');
+    if (!stage) return;
+
+    if (id === 'all') {
+      stage.innerHTML = DESKS.map(d => buildUrduDeskCardHtml(d, false)).join('<div style="height: 32px; border-bottom: 2px dashed rgba(217, 119, 6, 0.35); margin-bottom: 32px;"></div>');
+    } else {
+      const numId = typeof id === 'number' ? id : parseInt(id, 10);
+      const d = DESKS.find(item => item.id === numId) || DESKS[0];
+      stage.innerHTML = buildUrduDeskCardHtml(d, true);
+    }
+  } catch (err) {
+    console.error("Critical error in Urdu renderDesk:", err);
+  }
+}
+
+// Initialize with URL parameter support
+try {
+  const urlParams = new URLSearchParams(window.location.search);
+  const paramDesk = urlParams.get('desk');
+  if (paramDesk === 'all') {
+    activeDeskId = 'all';
+  } else {
+    const parsed = parseInt(paramDesk || '1', 10);
+    if (!isNaN(parsed) && parsed >= 1 && parsed <= 6) {
+      activeDeskId = parsed;
+    }
+  }
+  renderDesk(activeDeskId);
+} catch (e) {
+  console.error("Initialization error in Urdu:", e);
+  renderDesk(1);
+}
+</script>
+
+</body>
+</html>
